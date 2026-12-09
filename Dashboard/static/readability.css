@@ -1,0 +1,436 @@
+/* Readability targets: WCAG 2.2 SC 1.4.3 and 1.4.4. This is not a claim
+   of complete WCAG conformance or a prescribed projector font size. */
+:root {
+  --text-primary: #f1f5f9;
+  --text-muted: #b7c9d8;
+  --accent-red: #ff8fa3;
+  --accent-orange: #ffba6b;
+  --critical: #ff8fa3;
+  --high: #ffba6b;
+  --border: #426078;
+}
+body {
+  font-size: 18px;
+  line-height: 1.55;
+}
+body,
+body * {
+  font-family: 'Segoe UI', Arial, sans-serif !important;
+}
+code,
+pre,
+kbd,
+samp {
+  font-family: Consolas, monospace !important;
+}
+body::before,
+.scanline {
+  display: none;
+}
+.sidebar {
+  overflow-y: auto;
+}
+.sidebar-nav {
+  flex: 1 0 auto;
+}
+.sidebar-logo .logo-title {
+  font-size: 24px;
+  letter-spacing: 0.04em;
+  text-shadow: none;
+}
+.sidebar-logo .logo-sub,
+.sidebar-logo .logo-badge,
+.nav-section-label,
+.sidebar-status .status-text {
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+.nav-link {
+  font-size: 17px;
+  letter-spacing: 0;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+.topbar {
+  height: auto;
+  min-height: 76px;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-block: 16px;
+}
+.topbar-right {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.topbar-title {
+  font-size: 23px;
+  letter-spacing: 0.02em;
+}
+.topbar-time,
+.topbar-badge {
+  font-size: 14px;
+  letter-spacing: 0;
+}
+.panel-title,
+.section-title,
+.card-title {
+  font-size: 19px;
+  letter-spacing: 0.02em;
+  font-weight: 700;
+}
+.stat-label,
+.stat-sub,
+.stat-subtitle {
+  font-size: 15px;
+  letter-spacing: 0.02em;
+}
+.stat-value {
+  font-variant-numeric: tabular-nums;
+}
+.section-heading {
+  font-size: 20px;
+  letter-spacing: 0.02em;
+}
+.risk-val {
+  font-size: 18px;
+  min-width: 38px;
+}
+.filter-btn {
+  font-size: 16px;
+  min-height: 44px;
+  letter-spacing: 0;
+}
+table th,
+table thead th {
+  font-size: 15px !important;
+  letter-spacing: 0.02em !important;
+}
+table td,
+table tbody td {
+  font-size: 16px !important;
+  line-height: 1.5;
+}
+table th,
+table td {
+  padding-block: 13px !important;
+}
+.badge,
+[class*='badge-'],
+.zone-OT,
+.zone-IT {
+  font-size: 14px !important;
+  letter-spacing: 0 !important;
+}
+.btn,
+input,
+select,
+textarea,
+label,
+.form-control,
+.form-select {
+  font-size: 16px !important;
+}
+input,
+select,
+textarea {
+  min-height: 44px;
+}
+input[type='checkbox'],
+input[type='radio'] {
+  min-height: auto;
+}
+.text-muted {
+  color: var(--text-muted) !important;
+}
+/* Existing templates contain small inline metadata sizes. Raise only those
+   sizes; leave large counts and charts intact. */
+[style*='font-size:9px'],
+[style*='font-size: 9px'],
+[style*='font-size:10px'],
+[style*='font-size: 10px'],
+[style*='font-size:11px'],
+[style*='font-size: 11px'],
+[style*='font-size:12px'],
+[style*='font-size: 12px'],
+[style*='font-size:13px'],
+[style*='font-size: 13px'] {
+  font-size: 15px !important;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #ffd700;
+  outline-offset: 3px;
+}
+.table-responsive {
+  overflow-x: auto;
+}
+body.projection-mode {
+  font-size: 20px;
+}
+body.projection-mode .nav-link {
+  font-size: 19px;
+}
+body.projection-mode .risk-val {
+  font-size: 20px;
+}
+body.projection-mode .filter-btn {
+  font-size: 18px;
+}
+body.projection-mode table td,
+body.projection-mode table th,
+body.projection-mode .btn,
+body.projection-mode label,
+body.projection-mode input,
+body.projection-mode select,
+body.projection-mode textarea {
+  font-size: 18px !important;
+}
+body.projection-mode .panel-title,
+body.projection-mode .section-title {
+  font-size: 22px;
+}
+body.projection-mode .badge,
+body.projection-mode [style*='font-size:'] {
+  font-size: 17px !important;
+}
+body.projection-mode .stat-value {
+  font-size: 48px !important;
+}
+@media (min-width: 769px) {
+  .sidebar {
+    width: 270px;
+  }
+  .main-content {
+    margin-left: 270px;
+  }
+}
+@media (max-width: 768px) {
+  body {
+    font-size: 17px;
+  }
+  .topbar,
+  .page-content {
+    padding-inline: 14px;
+  }
+  .topbar-title {
+    font-size: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Security console: flat surfaces, restrained accents, readable data. */
+body {
+  background: #0b1119;
+}
+body::before,
+.sidebar::after {
+  display: none;
+}
+.main-content {
+  position: relative;
+}
+.sidebar {
+  background: #111b27;
+  border-right-color: #314253;
+  box-shadow: none;
+}
+.sidebar-logo {
+  padding: 24px;
+  background: none;
+}
+.sidebar-logo .logo-title {
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-shadow: none;
+}
+.sidebar-logo .logo-sub {
+  margin-top: 8px;
+  line-height: 1.5;
+}
+.sidebar-logo .logo-badge {
+  margin-top: 10px;
+  border-radius: 3px;
+}
+.nav-section-label {
+  padding: 10px 24px;
+  font-weight: 600;
+}
+.nav-link {
+  margin: 2px 10px;
+  padding: 11px 12px;
+  border-radius: 3px;
+  border-left-width: 3px;
+}
+.nav-link.active {
+  background: #1a3042;
+  box-shadow: none;
+}
+.nav-link:hover {
+  background-color: #1a2735;
+}
+.topbar {
+  background: #111b27;
+  border-bottom-color: #314253;
+}
+.topbar-title {
+  font-weight: 650;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.topbar-title::before {
+  display: none;
+}
+#projection-toggle {
+  border-radius: 3px;
+  border-color: #4b677f;
+  color: #d5e5f1;
+}
+#projection-toggle[aria-pressed='true'] {
+  background: #20394b;
+  border-color: #80c8df;
+}
+#data-state-banner {
+  border-radius: 3px;
+  background: #141f2b;
+  border-color: #3a4c60 !important;
+}
+.stat-card {
+  background: #152130;
+  border-color: #34475b;
+  border-radius: 4px;
+  padding: 20px;
+  box-shadow: none;
+  height: 100%;
+}
+.stat-card::before {
+  display: none;
+}
+.stat-card:hover {
+  border-color: #607990;
+  transform: none;
+  box-shadow: none;
+}
+.stat-card .stat-label {
+  color: #c2d3e3;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.stat-card .stat-value {
+  font-size: 38px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  margin: 12px 0;
+  text-shadow: none;
+}
+.stat-card .stat-icon {
+  display: none;
+}
+.stat-card .stat-sub {
+  color: var(--text-muted);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.stat-card.cyan .stat-value {
+  color: #91edff;
+}
+.stat-card.orange .stat-value {
+  color: #ffd29a;
+}
+.stat-card.green .stat-value {
+  color: #a0f5ce;
+}
+.stat-card.purple .stat-value {
+  color: #ddc7ff;
+}
+.stat-card.red .stat-value {
+  color: #ffb3c1;
+}
+.kev-details {
+  margin-top: 10px;
+  font-size: 15px;
+}
+.kev-details summary {
+  color: #a0e6f5;
+  cursor: pointer;
+}
+.kev-details[open] {
+  max-height: 240px;
+  overflow-y: auto;
+}
+.panel {
+  border-radius: 4px;
+  border-color: #34475b;
+  background: #121e2c;
+  box-shadow: none;
+  overflow: hidden;
+}
+.panel-header {
+  background: #182636;
+  border-bottom-color: #34475b;
+  padding: 16px 20px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.panel-title {
+  color: #edf3f8;
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 600;
+}
+.panel-body {
+  padding: 20px;
+}
+.ot-table thead {
+  background: #182636;
+}
+.ot-table tbody tr:hover {
+  background: #1b2b3c;
+}
+.filter-btn {
+  border-radius: 3px;
+}
+body.projection-mode .panel,
+body.projection-mode .stat-card {
+  border-color: #56718a;
+}
+body.projection-mode .stat-card .stat-sub {
+  font-size: 17px;
+}
+#stat-cards {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+#stat-cards > div {
+  width: auto;
+}
+@media (max-width: 1350px) {
+  #stat-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 768px) {
+  .nav-link {
+    margin-inline: 3px;
+    padding-inline: 10px;
+  }
+  #stat-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 480px) {
+  #stat-cards {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "hero": "Dashboard",
+  "body_font": "20px",
+  "projection_enabled": true,
+  "horizontal_overflow": false,
+  "errors": [],
+  "mobile_horizontal_overflow": false
+}

@@ -1,0 +1,18 @@
+{
+  "verified": true,
+  "mode": "Real LLM call; deliberately synthetic asset and CVE; disposable PostgreSQL schema",
+  "production_records_changed": false,
+  "evidence_saved": true,
+  "model": "qwen/qwen3.8-27b",
+  "summary_words": 69,
+  "gatekeeper_verdict": "ALLOW",
+  "review_http_status": 200,
+  "decision_audit_rows": 1,
+  "recommendation": "Verify with Demo Vendor whether a firmware update or advisory exists for CVE-2099-9999 affecting firmware 1.0, as no patch is provided in the evidence. If no patch is available, implement compensating controls by restricting Modbus port 502 access to authorized engineering workstations only via network segmentation. Schedule a tested maintenance window with process-owner approval to apply any verified fix or configuration change, ensuring a rollback plan is in place.",
+  "rationale": "The CVE is marked as a synthetic demonstration with no real vendor patch supplied. Per project policy, we cannot invent a patch. The risk is CRITICAL (CVSS 9.8), so immediate compensating segmentation is required to mitigate exposure while awaiting vendor confirmation. The maintenance window requirement ensures safety and compliance with plant policy.",
+  "ot_safety_note": "Do not disable or power off the PLC. Any network segmentation changes must be tested in a non-production environment first and approved by the process owner to avoid disrupting water treatment operations.",
+  "cited_references": [
+    "CVE-2099-9999",
+    "caveot://plant-policy/maintenance"
+  ]
+}

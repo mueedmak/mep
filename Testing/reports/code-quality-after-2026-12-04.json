@@ -1,0 +1,830 @@
+{
+  "scope": "Owned source and selected static checks; not a complete maintainability or security certification",
+  "python_modules": 156,
+  "modules_with_docstrings": 156,
+  "module_inventory": [
+    {
+      "path": "Dashboard/background_services.py",
+      "module_docstring": true,
+      "lines": 90
+    },
+    {
+      "path": "Dashboard/evidence_api.py",
+      "module_docstring": true,
+      "lines": 204
+    },
+    {
+      "path": "Dashboard/manage_users.py",
+      "module_docstring": true,
+      "lines": 27
+    },
+    {
+      "path": "Dashboard/process_lock.py",
+      "module_docstring": true,
+      "lines": 28
+    },
+    {
+      "path": "Dashboard/security.py",
+      "module_docstring": true,
+      "lines": 359
+    },
+    {
+      "path": "Database/backup_service.py",
+      "module_docstring": true,
+      "lines": 183
+    },
+    {
+      "path": "Database/evidence_store.py",
+      "module_docstring": true,
+      "lines": 531
+    },
+    {
+      "path": "Database/graph_projection.py",
+      "module_docstring": true,
+      "lines": 37
+    },
+    {
+      "path": "Remediation/refresh_sources.py",
+      "module_docstring": true,
+      "lines": 64
+    },
+    {
+      "path": "Remediation/retrieval.py",
+      "module_docstring": true,
+      "lines": 116
+    },
+    {
+      "path": "Remediation/source_records.py",
+      "module_docstring": true,
+      "lines": 92
+    },
+    {
+      "path": "Testing/auth_helpers.py",
+      "module_docstring": true,
+      "lines": 52
+    },
+    {
+      "path": "Testing/benchmark_runtime.py",
+      "module_docstring": true,
+      "lines": 77
+    },
+    {
+      "path": "Testing/run_remediation_demo.py",
+      "module_docstring": true,
+      "lines": 143
+    },
+    {
+      "path": "Testing/verify_ai_remediation.py",
+      "module_docstring": true,
+      "lines": 172
+    },
+    {
+      "path": "Testing/verify_refactor_equivalence.py",
+      "module_docstring": true,
+      "lines": 128
+    },
+    {
+      "path": "tests/test_evidence_database.py",
+      "module_docstring": true,
+      "lines": 283
+    },
+    {
+      "path": "tests/test_new_workflows.py",
+      "module_docstring": true,
+      "lines": 68
+    },
+    {
+      "path": "tests/test_remediation_ui.py",
+      "module_docstring": true,
+      "lines": 24
+    },
+    {
+      "path": "tests/test_security.py",
+      "module_docstring": true,
+      "lines": 93
+    },
+    {
+      "path": "tools/build_source_index.py",
+      "module_docstring": true,
+      "lines": 73
+    },
+    {
+      "path": "tools/check_quality.py",
+      "module_docstring": true,
+      "lines": 83
+    },
+    {
+      "path": "Assets/check_output.py",
+      "module_docstring": true,
+      "lines": 34
+    },
+    {
+      "path": "CVE_Pipeline/cve_mapper.py",
+      "module_docstring": true,
+      "lines": 190
+    },
+    {
+      "path": "CVE_Pipeline/discover.py",
+      "module_docstring": true,
+      "lines": 117
+    },
+    {
+      "path": "CVE_Pipeline/query_all_cves.py",
+      "module_docstring": true,
+      "lines": 40
+    },
+    {
+      "path": "CVE_Pipeline/query_multiple_assets.py",
+      "module_docstring": true,
+      "lines": 72
+    },
+    {
+      "path": "CVE_Pipeline/risk_scorer.py",
+      "module_docstring": true,
+      "lines": 169
+    },
+    {
+      "path": "CVE_Pipeline/risk_scorer_v2.py",
+      "module_docstring": true,
+      "lines": 196
+    },
+    {
+      "path": "Dashboard/app.py",
+      "module_docstring": true,
+      "lines": 896
+    },
+    {
+      "path": "Dashboard/monitoring_view.py",
+      "module_docstring": true,
+      "lines": 55
+    },
+    {
+      "path": "Dashboard/patch_css.py",
+      "module_docstring": true,
+      "lines": 9
+    },
+    {
+      "path": "Dashboard/policy_api.py",
+      "module_docstring": true,
+      "lines": 401
+    },
+    {
+      "path": "Dashboard/remediation_api.py",
+      "module_docstring": true,
+      "lines": 663
+    },
+    {
+      "path": "Data_Processing/data_processor.py",
+      "module_docstring": true,
+      "lines": 536
+    },
+    {
+      "path": "Data_Processing/datacleaner.py",
+      "module_docstring": true,
+      "lines": 437
+    },
+    {
+      "path": "Data_Processing/ot_cleaner.py",
+      "module_docstring": true,
+      "lines": 470
+    },
+    {
+      "path": "Data_Processing/update_cve_data.py",
+      "module_docstring": true,
+      "lines": 418
+    },
+    {
+      "path": "Database/create_db.py",
+      "module_docstring": true,
+      "lines": 26
+    },
+    {
+      "path": "Database/db_ingestor.py",
+      "module_docstring": true,
+      "lines": 187
+    },
+    {
+      "path": "Database/db_manager.py",
+      "module_docstring": true,
+      "lines": 370
+    },
+    {
+      "path": "Database/db_policy_setup.py",
+      "module_docstring": true,
+      "lines": 75
+    },
+    {
+      "path": "Database/db_query.py",
+      "module_docstring": true,
+      "lines": 123
+    },
+    {
+      "path": "Database/db_remediation_setup.py",
+      "module_docstring": true,
+      "lines": 72
+    },
+    {
+      "path": "Database/db_setup.py",
+      "module_docstring": true,
+      "lines": 55
+    },
+    {
+      "path": "Database/migrate_audit_fixes.py",
+      "module_docstring": true,
+      "lines": 106
+    },
+    {
+      "path": "Database/migrate_policy_reviews.py",
+      "module_docstring": true,
+      "lines": 24
+    },
+    {
+      "path": "Database/request_connection.py",
+      "module_docstring": true,
+      "lines": 19
+    },
+    {
+      "path": "Database/runtime_constraints.py",
+      "module_docstring": true,
+      "lines": 54
+    },
+    {
+      "path": "Database/sync_db.py",
+      "module_docstring": true,
+      "lines": 790
+    },
+    {
+      "path": "Database/verify_tables.py",
+      "module_docstring": true,
+      "lines": 31
+    },
+    {
+      "path": "Model_Evaluation/check_setup.py",
+      "module_docstring": true,
+      "lines": 149
+    },
+    {
+      "path": "Model_Evaluation/comprehensive_evaluator.py",
+      "module_docstring": true,
+      "lines": 579
+    },
+    {
+      "path": "Model_Evaluation/detailed_metrics_calculator.py",
+      "module_docstring": true,
+      "lines": 326
+    },
+    {
+      "path": "Model_Evaluation/model_evaluator.py",
+      "module_docstring": true,
+      "lines": 271
+    },
+    {
+      "path": "Model_Evaluation/proper_evaluator.py",
+      "module_docstring": true,
+      "lines": 267
+    },
+    {
+      "path": "Model_Evaluation/proper_evaluator_fixed.py",
+      "module_docstring": true,
+      "lines": 296
+    },
+    {
+      "path": "Model_Evaluation/test_pipeline.py",
+      "module_docstring": true,
+      "lines": 138
+    },
+    {
+      "path": "Model_Training/model_trainer.py",
+      "module_docstring": true,
+      "lines": 151
+    },
+    {
+      "path": "Model_Training/model_trainer_proper.py",
+      "module_docstring": true,
+      "lines": 99
+    },
+    {
+      "path": "Model_Training/proper_train_test_split.py",
+      "module_docstring": true,
+      "lines": 64
+    },
+    {
+      "path": "Model_Training/rebuild_from_corpus.py",
+      "module_docstring": true,
+      "lines": 101
+    },
+    {
+      "path": "Model_Training/train_and_evaluate.py",
+      "module_docstring": true,
+      "lines": 368
+    },
+    {
+      "path": "Policy_Compliance/analyze_dataset.py",
+      "module_docstring": true,
+      "lines": 121
+    },
+    {
+      "path": "Policy_Compliance/policy_engine.py",
+      "module_docstring": true,
+      "lines": 267
+    },
+    {
+      "path": "Policy_Compliance/policy_gatekeeper.py",
+      "module_docstring": true,
+      "lines": 351
+    },
+    {
+      "path": "Policy_Compliance/policy_integrator.py",
+      "module_docstring": true,
+      "lines": 22
+    },
+    {
+      "path": "Policy_Compliance/policy_model_trainer.py",
+      "module_docstring": true,
+      "lines": 258
+    },
+    {
+      "path": "Policy_Compliance/policy_model_trainer_improved.py",
+      "module_docstring": true,
+      "lines": 401
+    },
+    {
+      "path": "Policy_Compliance/policy_predictor.py",
+      "module_docstring": true,
+      "lines": 505
+    },
+    {
+      "path": "Policy_Compliance/policy_predictor_updated.py",
+      "module_docstring": true,
+      "lines": 516
+    },
+    {
+      "path": "Policy_Compliance/policy_preprocessor.py",
+      "module_docstring": true,
+      "lines": 179
+    },
+    {
+      "path": "Policy_Compliance/policy_reviews.py",
+      "module_docstring": true,
+      "lines": 172
+    },
+    {
+      "path": "Policy_Compliance/policy_service.py",
+      "module_docstring": true,
+      "lines": 83
+    },
+    {
+      "path": "Remediation/remediation_advisor.py",
+      "module_docstring": true,
+      "lines": 314
+    },
+    {
+      "path": "Remediation/verify_provider.py",
+      "module_docstring": true,
+      "lines": 70
+    },
+    {
+      "path": "Testing/ids_live_probe.py",
+      "module_docstring": true,
+      "lines": 43
+    },
+    {
+      "path": "Testing/ids_offline_rule_probe.py",
+      "module_docstring": true,
+      "lines": 64
+    },
+    {
+      "path": "Testing/replay_end_to_end.py",
+      "module_docstring": true,
+      "lines": 174
+    },
+    {
+      "path": "Testing/run_tests.py",
+      "module_docstring": true,
+      "lines": 177
+    },
+    {
+      "path": "Testing/test_data/check_dataset.py",
+      "module_docstring": true,
+      "lines": 42
+    },
+    {
+      "path": "Testing/test_data/check_policy_tables.py",
+      "module_docstring": true,
+      "lines": 70
+    },
+    {
+      "path": "Testing/test_data/test_model_features.py",
+      "module_docstring": true,
+      "lines": 78
+    },
+    {
+      "path": "Testing/unit_tests/test_risk_scoring.py",
+      "module_docstring": true,
+      "lines": 20
+    },
+    {
+      "path": "Testing/verify_live_monitoring.py",
+      "module_docstring": true,
+      "lines": 125
+    },
+    {
+      "path": "anomaly_detector.py",
+      "module_docstring": true,
+      "lines": 177
+    },
+    {
+      "path": "attack_path.py",
+      "module_docstring": true,
+      "lines": 716
+    },
+    {
+      "path": "cave_monitor.py",
+      "module_docstring": true,
+      "lines": 1009
+    },
+    {
+      "path": "check_database.py",
+      "module_docstring": true,
+      "lines": 156
+    },
+    {
+      "path": "check_database_fixed.py",
+      "module_docstring": true,
+      "lines": 220
+    },
+    {
+      "path": "check_db.py",
+      "module_docstring": true,
+      "lines": 37
+    },
+    {
+      "path": "contextual_risk.py",
+      "module_docstring": true,
+      "lines": 127
+    },
+    {
+      "path": "convert_to_scan_results.py",
+      "module_docstring": true,
+      "lines": 75
+    },
+    {
+      "path": "create_model_input.py",
+      "module_docstring": true,
+      "lines": 34
+    },
+    {
+      "path": "cve_applicability.py",
+      "module_docstring": true,
+      "lines": 233
+    },
+    {
+      "path": "cve_discovery.py",
+      "module_docstring": true,
+      "lines": 249
+    },
+    {
+      "path": "cvss31.py",
+      "module_docstring": true,
+      "lines": 142
+    },
+    {
+      "path": "docker/engine/verify_wheels.py",
+      "module_docstring": true,
+      "lines": 27
+    },
+    {
+      "path": "docker/honeypot/listener.py",
+      "module_docstring": true,
+      "lines": 122
+    },
+    {
+      "path": "docker_backend.py",
+      "module_docstring": true,
+      "lines": 143
+    },
+    {
+      "path": "file_watcher.py",
+      "module_docstring": true,
+      "lines": 79
+    },
+    {
+      "path": "ids_context.py",
+      "module_docstring": true,
+      "lines": 81
+    },
+    {
+      "path": "pipeline_paths.py",
+      "module_docstring": true,
+      "lines": 65
+    },
+    {
+      "path": "risk_policy.py",
+      "module_docstring": true,
+      "lines": 24
+    },
+    {
+      "path": "shared folder/alert_ingester.py",
+      "module_docstring": true,
+      "lines": 108
+    },
+    {
+      "path": "shared folder/backup_hmi_traffic.py",
+      "module_docstring": true,
+      "lines": 18
+    },
+    {
+      "path": "shared folder/bacnet_traffic.py",
+      "module_docstring": true,
+      "lines": 37
+    },
+    {
+      "path": "shared folder/booster_traffic.py",
+      "module_docstring": true,
+      "lines": 47
+    },
+    {
+      "path": "shared folder/cave_monitor.py",
+      "module_docstring": true,
+      "lines": 913
+    },
+    {
+      "path": "shared folder/coordinator.py",
+      "module_docstring": true,
+      "lines": 112
+    },
+    {
+      "path": "shared folder/cve_discovery.py",
+      "module_docstring": true,
+      "lines": 138
+    },
+    {
+      "path": "shared folder/discover.py",
+      "module_docstring": true,
+      "lines": 113
+    },
+    {
+      "path": "shared folder/discover_old.py",
+      "module_docstring": true,
+      "lines": 177
+    },
+    {
+      "path": "shared folder/dnp3_traffic.py",
+      "module_docstring": true,
+      "lines": 60
+    },
+    {
+      "path": "shared folder/final_tui.py",
+      "module_docstring": true,
+      "lines": 554
+    },
+    {
+      "path": "shared folder/flowmeter_traffic.py",
+      "module_docstring": true,
+      "lines": 40
+    },
+    {
+      "path": "shared folder/hmi_traffic.py",
+      "module_docstring": true,
+      "lines": 39
+    },
+    {
+      "path": "shared folder/live_comms.py",
+      "module_docstring": true,
+      "lines": 246
+    },
+    {
+      "path": "shared folder/new_tui.py",
+      "module_docstring": true,
+      "lines": 578
+    },
+    {
+      "path": "shared folder/newdiscover.py",
+      "module_docstring": true,
+      "lines": 203
+    },
+    {
+      "path": "shared folder/reservoir_traffic.py",
+      "module_docstring": true,
+      "lines": 47
+    },
+    {
+      "path": "shared folder/risk_scorer_v2.py",
+      "module_docstring": true,
+      "lines": 196
+    },
+    {
+      "path": "shared folder/s7_traffic.py",
+      "module_docstring": true,
+      "lines": 57
+    },
+    {
+      "path": "shared folder/smart_discover.py",
+      "module_docstring": true,
+      "lines": 336
+    },
+    {
+      "path": "shared folder/traffic.py",
+      "module_docstring": true,
+      "lines": 56
+    },
+    {
+      "path": "shared folder/tui_pipeline.py",
+      "module_docstring": true,
+      "lines": 465
+    },
+    {
+      "path": "shared folder/turbidity_traffic.py",
+      "module_docstring": true,
+      "lines": 4
+    },
+    {
+      "path": "shared folder/uv_traffic.py",
+      "module_docstring": true,
+      "lines": 19
+    },
+    {
+      "path": "shared folder/waterquality_traffic.py",
+      "module_docstring": true,
+      "lines": 45
+    },
+    {
+      "path": "smart_discover.py",
+      "module_docstring": true,
+      "lines": 379
+    },
+    {
+      "path": "snapshot_io.py",
+      "module_docstring": true,
+      "lines": 76
+    },
+    {
+      "path": "test_api.py",
+      "module_docstring": true,
+      "lines": 38
+    },
+    {
+      "path": "test_policy.py",
+      "module_docstring": true,
+      "lines": 24
+    },
+    {
+      "path": "tests/__init__.py",
+      "module_docstring": true,
+      "lines": 3
+    },
+    {
+      "path": "tests/conftest.py",
+      "module_docstring": true,
+      "lines": 114
+    },
+    {
+      "path": "tests/test_alert_graph_ui.py",
+      "module_docstring": true,
+      "lines": 21
+    },
+    {
+      "path": "tests/test_attack_path.py",
+      "module_docstring": true,
+      "lines": 457
+    },
+    {
+      "path": "tests/test_attack_path_integration.py",
+      "module_docstring": true,
+      "lines": 249
+    },
+    {
+      "path": "tests/test_attack_path_props.py",
+      "module_docstring": true,
+      "lines": 361
+    },
+    {
+      "path": "tests/test_cve_matching.py",
+      "module_docstring": true,
+      "lines": 222
+    },
+    {
+      "path": "tests/test_docker_backend.py",
+      "module_docstring": true,
+      "lines": 92
+    },
+    {
+      "path": "tests/test_evidence_flow.py",
+      "module_docstring": true,
+      "lines": 283
+    },
+    {
+      "path": "tests/test_ids_evidence.py",
+      "module_docstring": true,
+      "lines": 81
+    },
+    {
+      "path": "tests/test_monitoring_view.py",
+      "module_docstring": true,
+      "lines": 47
+    },
+    {
+      "path": "tests/test_policy_database_flow.py",
+      "module_docstring": true,
+      "lines": 261
+    },
+    {
+      "path": "tests/test_policy_manual_review.py",
+      "module_docstring": true,
+      "lines": 63
+    },
+    {
+      "path": "tests/test_risk_formula.py",
+      "module_docstring": true,
+      "lines": 455
+    },
+    {
+      "path": "tests/test_risk_standards.py",
+      "module_docstring": true,
+      "lines": 291
+    },
+    {
+      "path": "tests/test_scan_controls.py",
+      "module_docstring": true,
+      "lines": 128
+    },
+    {
+      "path": "tests/test_sync_db_attack_paths.py",
+      "module_docstring": true,
+      "lines": 165
+    },
+    {
+      "path": "tests/test_unassessed_path_cost.py",
+      "module_docstring": true,
+      "lines": 19
+    },
+    {
+      "path": "tests/test_vulnerability_cards.py",
+      "module_docstring": true,
+      "lines": 24
+    },
+    {
+      "path": "validation.py",
+      "module_docstring": true,
+      "lines": 76
+    },
+    {
+      "path": "verify_nfrs.py",
+      "module_docstring": true,
+      "lines": 21
+    },
+    {
+      "path": "verify_project.py",
+      "module_docstring": true,
+      "lines": 162
+    },
+    {
+      "path": "vm_extra/dataset_fixer.py",
+      "module_docstring": true,
+      "lines": 704
+    }
+  ],
+  "selected_complexity": {
+    "Policy_Compliance/policy_engine.py": {
+      "before": {
+        "evaluate": 82
+      },
+      "after": {
+        "_scope_result": 16,
+        "_check_encryption": 3,
+        "_check_protocol": 7,
+        "_check_patch_age": 6,
+        "_check_lifecycle": 3,
+        "_check_severity": 13,
+        "_evaluate_rule": 2,
+        "evaluate": 35
+      }
+    },
+    "cve_applicability.py": {
+      "before": {
+        "identity": 2,
+        "known": 1,
+        "product_identity": 6,
+        "product_match": 17,
+        "version": 3,
+        "compare": 3,
+        "_firmware_note": 5,
+        "evaluate": 53
+      },
+      "after": {
+        "identity": 2,
+        "known": 1,
+        "product_identity": 6,
+        "product_match": 17,
+        "version": 3,
+        "compare": 3,
+        "_firmware_note": 5,
+        "_read_cpe_matches": 4,
+        "_firmware_matches_constraints": 7,
+        "_assess_preserved_matches": 16,
+        "_assess_legacy_record": 27,
+        "evaluate": 4
+      }
+    }
+  }
+}

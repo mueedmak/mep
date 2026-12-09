@@ -1,0 +1,205 @@
+
+\chapter{Introduction}
+\label{sec:introduction}
+
+Industrial environments increasingly rely on interconnected Information Technology (IT) and Operational Technology (OT) systems to support monitoring, automation, and control of critical industrial processes. IT systems are primarily responsible for managing information and enterprise operations, whereas OT systems interact with physical equipment and industrial processes through technologies such as Programmable Logic Controllers (PLCs), Supervisory Control and Data Acquisition (SCADA) systems, and Human-Machine Interfaces (HMIs). The convergence of these two environments improves operational efficiency and connectivity; however, it also introduces cybersecurity challenges by expanding the potential attack surface of industrial networks.
+
+Unlike conventional enterprise IT environments, industrial OT networks have strict requirements for availability, reliability, and safety. Security incidents affecting these environments may interrupt essential operations and, in critical infrastructure such as water treatment facilities, may have consequences beyond financial loss. Therefore, cybersecurity measures must account not only for the technical severity of vulnerabilities but also for the operational importance of affected assets and the potential consequences of security-related actions. Guidance for securing industrial control systems emphasizes the importance of protecting these environments while maintaining their operational requirements \cite{nistics}.
+
+Traditional vulnerability management approaches commonly use the Common Vulnerability Scoring System (CVSS) to represent the severity of reported vulnerabilities. Although CVSS provides a standardized method for assessing vulnerability severity, a severity score alone does not fully describe the risk that a vulnerability poses to a particular industrial asset. Factors such as exploit likelihood, asset criticality, network position, and operational impact can influence the actual priority of a vulnerability. Furthermore, security teams may receive large numbers of vulnerability findings without sufficient information to determine which issues present the greatest risk to critical systems. Understanding possible attack paths across interconnected IT and OT networks is also important because an attacker may use weaknesses in one part of the environment to reach more sensitive industrial assets.
+
+To address these challenges, this project presents \textbf{CAVE-OT (Context-Aware Vulnerability Engine for OT)}, an AI-driven decision-support system designed to support vulnerability assessment and security analysis in industrial IT/OT environments. The project focuses on a simulated water-treatment plant environment containing representative industrial components, including PLCs and SCADA-related systems. It brings together passive network monitoring, asset identification, vulnerability analysis, contextual risk prioritization, industrial policy evaluation, and attack path analysis within an integrated platform.
+
+CAVE-OT processes observed network information and asset context to identify devices and assess potential vulnerabilities. It applies contextual risk analysis to prioritize findings according to vulnerability-related information and the characteristics of affected assets. The system also evaluates industrial security policies, analyzes potential routes through the configured network topology, and presents relevant findings through a web-based dashboard. Where applicable, it provides remediation recommendations subject to safety checks and human review. These recommendations are intended to support security personnel rather than automatically modify or patch industrial devices.
+
+The system follows a safety-oriented approach by using a simulated environment and passive monitoring rather than conducting intrusive vulnerability scans against operational industrial equipment. Its analysis is intended to assist security analysts and OT personnel in understanding security findings, evaluating their operational relevance, and making informed decisions. In this way, CAVE-OT aims to bridge the gap between conventional vulnerability assessment and the context-aware security requirements of industrial IT/OT environments.
+
+
+\section{Existing Solutions}
+\label{sec:existing_solutions}
+
+Several industrial cybersecurity platforms and vulnerability management approaches have been developed to help organizations identify assets, monitor industrial networks, and assess security weaknesses. These solutions provide important capabilities for improving network visibility, detecting threats, and managing cybersecurity risks. However, identifying vulnerabilities alone is not sufficient for industrial environments, where asset criticality, operational availability, network connectivity, and safety requirements must also be considered. The following sections discuss existing solutions and approaches relevant to the development of CAVE-OT.
+
+\subsection{Nozomi Networks}
+
+Nozomi Networks provides cybersecurity and operational visibility solutions for industrial control systems and Internet of Things (IoT) environments. Its platform supports asset discovery, network monitoring, threat detection, and security visibility across industrial networks. These capabilities help organizations understand their industrial environments, identify connected devices, and detect suspicious activities \cite{nozomi}.
+
+One of its major strengths is its focus on industrial environments and continuous visibility into OT network activities. However, deploying and operating a comprehensive commercial platform may require organizational resources and infrastructure. CAVE-OT explores a focused academic implementation that combines observed asset information with vulnerability assessment, contextual risk prioritization, and attack path analysis within a simulated industrial environment \cite{nozomi}.
+
+
+\subsection{Tenable OT Security}
+
+Tenable OT Security provides asset discovery, vulnerability identification, and security monitoring capabilities for operational technology environments. It helps organizations identify vulnerable industrial assets and understand potential security exposures within their networks. Its capabilities also support vulnerability prioritization and the analysis of security risks affecting connected industrial systems \cite{tenable}.
+
+A key strength of Tenable OT Security is its integration of OT asset visibility with vulnerability and exposure management. However, it is a commercial enterprise solution with a broad product scope. CAVE-OT takes a narrower approach by implementing its own vulnerability assessment pipeline, contextual risk prioritization, industrial policy evaluation, and potential attack path analysis for a controlled water-treatment plant testbed.
+
+\subsection{Traditional CVSS-Based Vulnerability Management}
+
+The Common Vulnerability Scoring System (CVSS) provides a standardized framework for evaluating the technical severity of vulnerabilities. It assigns severity scores based on defined vulnerability characteristics and helps organizations establish a common basis for vulnerability assessment and prioritization \cite{cvss}.
+
+However, CVSS severity alone does not determine whether a vulnerability is likely to be exploited or how significantly it may affect a particular industrial asset. For example, a vulnerability affecting a critical OT device may require greater attention than a vulnerability with a higher technical severity affecting a less important system. The Exploit Prediction Scoring System (EPSS) provides estimates of the likelihood of vulnerability exploitation, while the Cybersecurity and Infrastructure Security Agency (CISA) Known Exploited Vulnerabilities (KEV) Catalog identifies vulnerabilities known to have been exploited in the wild \cite{epss,cisa}. These sources provide complementary information, but they do not independently represent the complete operational context or connectivity of a particular industrial environment.
+
+CAVE-OT builds on these established vulnerability assessment approaches by considering vulnerability information alongside asset context, industrial policy results, and potential network attack paths. Its contextual prioritization is intended to support security analysis rather than replace standardized vulnerability severity metrics.
+
+\subsection{Comparison of Existing Solutions}
+
+Table~\ref{tab:system_comparison} summarizes the capabilities of the selected solutions and the considerations that motivate the development of CAVE-OT.
+
+\begin{table}[H]
+\centering
+\caption{Comparison of Existing Solutions}
+\label{tab:system_comparison}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|p{3cm}|p{5.5cm}|p{5.5cm}|}
+\hline
+\textbf{System Name} & \textbf{System Overview} & \textbf{System Limitations and Considerations} \\ \hline
+
+Nozomi Networks &
+Provides OT asset discovery, network monitoring, threat detection, and industrial cybersecurity visibility. &
+A comprehensive commercial platform that may require organizational resources and infrastructure. CAVE-OT instead focuses on a smaller, independently implemented academic prototype and controlled testbed. \\ \hline
+
+Tenable OT Security &
+Provides OT asset discovery, vulnerability identification, security monitoring, and exposure management. &
+Offers a broad commercial enterprise solution. CAVE-OT focuses on implementing a specific vulnerability analysis and decision-support workflow within a simulated industrial environment. \\ \hline
+
+Traditional CVSS-Based Vulnerability Management &
+Uses standardized vulnerability severity metrics to assess and prioritize security weaknesses. EPSS and CISA KEV provide additional exploitation-related information. &
+Severity and exploitation information alone do not fully represent asset criticality, industrial operational impact, or potential attack paths within a specific network. \\ \hline
+
+\end{tabular}
+\end{table}
+
+The reviewed solutions demonstrate the importance of asset visibility, vulnerability assessment, and risk prioritization in industrial cybersecurity. They also provide a foundation for identifying areas that require further contextual analysis. CAVE-OT addresses this project scope by integrating passive monitoring of a simulated industrial network, vulnerability applicability assessment, contextual risk prioritization, deterministic industrial policy evaluation, and potential attack path analysis. It further supports human-reviewed remediation recommendations rather than automatically modifying industrial devices. The project is therefore intended as a focused academic decision-support prototype, not a replacement for established commercial cybersecurity platforms.
+
+\section{Problem Statement}
+\label{sec:problem_statement}
+
+The increasing convergence of Information Technology (IT) and Operational Technology (OT) networks has expanded the cybersecurity attack surface of industrial environments. Industrial control systems, including Programmable Logic Controllers (PLCs) and Supervisory Control and Data Acquisition (SCADA) systems, are responsible for monitoring and controlling critical industrial processes, making their availability and reliability essential. However, identifying and managing vulnerabilities in these environments remains challenging because conventional vulnerability assessment approaches often prioritize weaknesses based primarily on technical severity. A high vulnerability score does not necessarily indicate the actual risk to a particular industrial asset, as factors such as asset criticality, operational importance, and network connectivity also influence its potential impact. Furthermore, security teams may receive numerous vulnerability findings without sufficient contextual information to determine which weaknesses require immediate attention. Although exploitation-related information from sources such as EPSS and the CISA Known Exploited Vulnerabilities (KEV) Catalog can improve vulnerability assessment, it does not independently represent the operational context of an industrial network.
+
+Another challenge is understanding how vulnerabilities and network connectivity may combine to create potential attack paths toward critical industrial assets. Security teams also need to evaluate whether observed network configurations comply with industrial security policies and whether remediation actions could affect operational availability. Conventional active scanning techniques may introduce additional risks in sensitive OT environments where unexpected network activity can disrupt industrial operations. Therefore, there is a need for a security analysis approach that combines passive monitoring, vulnerability assessment, contextual risk prioritization, policy evaluation, and attack path analysis while maintaining human oversight of remediation decisions.
+
+This project addresses these challenges through the development of CAVE-OT (Context-Aware Vulnerability Engine for OT), a decision-support prototype designed for a simulated industrial water-treatment environment. The system aims to provide security personnel with a consolidated view of observed assets, potential vulnerabilities, contextual risk levels, policy compliance findings, and possible attack paths. It also supports remediation recommendations through deterministic safety checks and human review, without automatically modifying industrial devices.
+
+\section{Scope}
+\label{sec:scope}
+
+The scope of CAVE-OT is limited to the development of an integrated cybersecurity decision-support prototype for a simulated industrial water-treatment environment. The project focuses on identifying observed network assets, assessing potential vulnerabilities, prioritizing security risks, evaluating industrial security policies, and analyzing possible attack paths within the configured network topology. The system uses passive network monitoring to observe communication activities and collect information about connected devices without relying on intrusive vulnerability scanning against operational equipment. It processes the collected network information and maintains asset and vulnerability records in a PostgreSQL database. Vulnerability assessment includes retrieving candidate vulnerabilities and evaluating their applicability using available product, vendor, and firmware information. The system applies a contextual risk prioritization approach that considers vulnerability-related information and relevant asset characteristics. It also incorporates exploitation-related information and network security events to provide additional context for security analysis. An anomaly detection component analyzes observed activity against previously accepted network baselines. Furthermore, the system evaluates configured industrial security policies and identifies compliance results, including failed checks and cases where sufficient evidence is unavailable. NetworkX is used to represent configured network connectivity and analyze potential attack paths toward critical assets. A web-based dashboard developed using Flask provides access to asset information, vulnerability findings, risk assessments, policy results, and attack path analysis. The system also supports remediation recommendations through locally retrieved vulnerability context, deterministic safety checks, and human review.
+
+The project does not perform intrusive vulnerability scanning or penetration testing against real operational industrial networks. It does not provide autonomous vulnerability patching, device configuration changes, or automatic enforcement of network restrictions. The simulated industrial environment does not reproduce every behavior or operational condition of a real industrial facility. Attack paths represent potential routes based on configured network connectivity and analysis assumptions; they do not establish actual exploitability or guarantee successful attacks. The accuracy of vulnerability applicability assessments depends on the availability and reliability of asset identification and vulnerability information. Similarly, policy results may remain unknown when the required configuration or operational evidence is unavailable. The system is intended for academic demonstration and cybersecurity decision support rather than production deployment or certification of industrial security compliance.
+
+
+\section{Modules}
+\label{sec:modules}
+
+CAVE-OT is organized into seven functional modules that work together to provide cybersecurity analysis and decision support for the simulated industrial environment. Each module performs a specific task, while exchanging relevant information with other modules to support the overall system workflow.
+
+\subsection{Network Monitoring and Asset Discovery Module}
+
+This module monitors network communication within the simulated OT environment and identifies devices based on observed network activity. It collects endpoint and service information and transfers monitoring results to the host system for further processing.
+
+\begin{enumerate}
+    \item Passive monitoring of simulated industrial network traffic.
+    \item Identification and recording of observed network endpoints and services.
+    \item Collection and transfer of monitoring results through structured snapshots.
+\end{enumerate}
+
+\subsection{Vulnerability Discovery and Applicability Assessment Module}
+
+This module identifies potential vulnerabilities associated with discovered assets by retrieving candidate CVEs and evaluating their applicability using available product, vendor, and firmware information. It uses vulnerability data and text-based candidate retrieval to support the assessment process while distinguishing potential matches from confirmed applicability.
+
+\begin{enumerate}
+    \item Retrieval of candidate CVEs using vulnerability information and trained text-based retrieval models.
+    \item Assessment of vulnerability applicability using available product, vendor, firmware, and version constraints.
+    \item Identification of uncertain or insufficient vulnerability evidence for further review.
+\end{enumerate}
+
+\subsection{Contextual Risk Analysis and Anomaly Detection Module}
+
+This module evaluates vulnerability-related risks by considering technical vulnerability information and relevant asset context. It also analyzes network activity against previously accepted baselines and incorporates relevant security events to provide additional context for prioritization.
+
+\begin{enumerate}
+    \item Calculation of contextual vulnerability prioritization scores.
+    \item Incorporation of available CVSS, EPSS, asset, and recent security event information.
+    \item Detection of unusual network activity using Isolation Forest.
+    \item Identification of security findings that require further investigation.
+\end{enumerate}
+
+\subsection{Industrial Policy Compliance Evaluation Module}
+
+This module evaluates configured industrial security policies against available asset and network evidence. It applies deterministic policy rules and records individual compliance results to help analysts identify policy violations and missing security information.
+
+\begin{enumerate}
+    \item Evaluation of configured industrial security policies.
+    \item Classification of policy results as pass, fail, unknown, or not applicable.
+    \item Generation of policy-related recommendations such as approval, restriction, remediation, or further review.
+    \item Maintenance of analyst review decisions and supporting justifications.
+\end{enumerate}
+
+\subsection{Attack Path Analysis Module}
+
+This module represents the configured network topology as a graph and analyzes potential paths between connected assets. It uses network connectivity and available risk information to help identify possible routes toward critical industrial devices.
+
+\begin{enumerate}
+    \item Representation of network assets and their configured connections using NetworkX.
+    \item Analysis of potential multi-step paths through the network.
+    \item Calculation of heuristic path costs using available asset risk information.
+    \item Identification and presentation of potential paths toward critical assets.
+\end{enumerate}
+
+\subsection{Remediation Advisory and Human Review Module}
+
+This module supports the generation and review of vulnerability remediation recommendations. It uses confirmed vulnerability applicability, locally retrieved CVE information, external language model assistance, and deterministic safety checks before recommendations can be approved by an analyst.
+
+\begin{enumerate}
+    \item Retrieval of relevant local vulnerability context for remediation assistance.
+    \item Generation of remediation recommendations using the Groq API.
+    \item Application of deterministic safety checks before approval.
+    \item Support for human review, approval decisions, and recorded justifications.
+\end{enumerate}
+
+\subsection{Dashboard and Reporting Module}
+
+This module provides a centralized web-based interface for accessing and reviewing the information produced by the other modules. It retrieves stored information from the PostgreSQL database and presents asset details, vulnerability findings, risk assessments, policy results, attack paths, and remediation review information.
+
+\begin{enumerate}
+    \item Visualization of discovered assets and associated vulnerability information.
+    \item Display of contextual risk assessments and anomaly-related findings.
+    \item Presentation of industrial policy compliance results and potential attack paths.
+    \item Access to remediation recommendations and analyst review information.
+\end{enumerate}
+
+\section{Work Division}
+\label{sec:work_division}
+
+The project is developed collaboratively by three team members, with responsibilities distributed across the major functional components of CAVE-OT. Each member contributes to specific development tasks according to the assigned responsibilities. System integration, testing, documentation, and final evaluation are carried out collaboratively to ensure that all components function as a unified system.
+
+\begin{table}[H]
+\centering
+\caption{Work Division Among Team Members}
+\label{tab:work_division}
+\small
+\renewcommand{\arraystretch}{1.4}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|p{3cm}|p{2cm}|p{10cm}|}
+\hline
+\textbf{Team Member} &
+\textbf{Registration} &
+\textbf{Responsibilities} \\ \hline
+
+Amna Asif &
+22I-8777 &
+Database design and PostgreSQL integration; asset inventory management; integration of monitoring data with the database; development of the Flask dashboard; and integration of the remediation advisory and human-review functionality. \\ \hline
+
+Abdul Mueed Malik &
+22I-1622 &
+Vulnerability data processing and CVE discovery; development of vulnerability candidate retrieval and applicability assessment; implementation of contextual risk analysis; and graph-based attack path analysis using NetworkX. \\ \hline
+
+M. Nameer Khan &
+22I-1695 &
+Asset criticality analysis and OT-specific risk considerations; feature engineering and validation of risk assessment results; implementation and evaluation of industrial policy compliance checks; and contribution to remediation safety checks and system integration. \\ \hline
+
+\end{tabular}%
+}
+\end{table}
+
+In addition to their assigned responsibilities, all team members contribute to integration testing, debugging, technical documentation, and overall system evaluation. This collaborative approach ensures coordination between the individual modules and supports the successful development of the complete CAVE-OT system.

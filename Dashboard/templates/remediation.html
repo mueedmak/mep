@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+{% block title %}Remediation Advisor{% endblock %}
+{% block page_heading %}Remediation Advisor{% endblock %}
+{% block content %}
+    {% if config.get('DEMO_MODE') %}
+        <div role="status"
+             style="padding:16px;
+                    border:1px solid var(--accent-orange);
+                    margin-bottom:16px;
+                    color:var(--accent-orange)">
+            <strong>Isolated demonstration</strong> — the device and CVE are fictional. AI generation uses the real provider. Review decisions affect only this demo database.
+            <button class="btn-ot ms-3"
+                    onclick="fetch('/api/demo/reset',{method:'POST'}).then(()=>loadAll())">
+                RESET DEMO
+            </button>
+        </div>
+    {% endif %}
+    <p>
+        <a href="/evidence">Review identity and CVE evidence</a> before generating new advice.
+    </p>
+    <div class="section-heading">
+        Remediation review — confirmed applicability, preserved evidence, safety checks, and analyst decisions. No device changes are applied.
+    </div>
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-xl-3">
+            <div class="stat-card cyan">
+                <div class="stat-label">Total Recommendations</div>
+                <div class="stat-value cyan" id="rm-total">—</div>
+                <div class="stat-sub" id="rm-blocked-sub">— blocked by gatekeeper</div>
+                <i class="bi bi-robot stat-icon" style="color:var(--accent-cyan)"></i>
+            </div>
+        </div>
+        <div class="col-6 col-xl-3">
+            <div class="stat-card orange">
+                <div class="stat-label">Pending Review</div>
+                <div class="stat-value orange" id="rm-pending">—</div>
+                <div class="stat-sub">awaiting your decision</div>
+                <i class="bi bi-hourglass-split stat-icon"
+                   style="color:var(--accent-orange)"></i>
+            </div>
+        </div>
+        <div class="col-6 col-xl-3">
+            <div class="stat-card green">
+                <div class="stat-label">Approved</div>
+                <div class="stat-value green" id="rm-approved">—</div>
+                <div class="stat-sub" id="rm-rejected-sub">— rejected</div>
+                <i class="bi bi-check-circle stat-icon"
+                   style="color:var(--accent-green)"></i>
+            </div>
+        </div>
+        <div class="col-6 col-xl-3">
+            <div class="stat-card red">
+                <div class="stat-label">Blocked by Gatekeeper</div>
+                <div class="stat-value red" id="rm-blocked">—</div>
+                <div class="stat-sub">never reached you — see below</div>
+                <i class="bi bi-shield-x stat-icon" style="color:var(--accent-red)"></i>
+            </div>
+        </div>
+    </div>
+    <div class="panel mb-4">
+        <div class="panel-header">
+            <span class="panel-title">Actions</span>
+            <div class="d-flex gap-2 align-items-center">
+                <label style="font-family:'Share Tech Mono',monospace;
+                              font-size:10px;
+                              color:var(--text-muted);
+                              display:flex;
+                              align-items:center;
+                              gap:6px;
+                              margin:0">
+                    <input type="checkbox" id="rm-show-blocked" onchange="loadRecommendations()">
+                    SHOW BLOCKED
+                </label>
+                <button class="btn-ot" id="rm-generate-all-btn" onclick="generateAll()">
+                    <i class="bi bi-magic"></i> GENERATE FOR ALL CRITICAL DEVICES
+                </button>
+                <button class="btn-ot"
+                        style="background:transparent;
+                               border-color:var(--border)"
+                        onclick="loadAll()">
+                    <i class="bi bi-arrow-clockwise"></i> REFRESH
+                </button>
+            </div>
+        </div>
+        <div class="panel-body"
+             id="rm-progress-wrap"
+             style="display:none;
+                    padding:12px 20px">
+            <div style="background:var(--bg-dark);
+                        border-radius:4px;
+                        height:6px;
+                        overflow:hidden">
+                <div id="rm-progress-bar"
+                     style="height:100%;
+                            width:0%;
+                            background:var(--accent-cyan);
+                            transition:width 0.4s"></div>
+            </div>
+            <div id="rm-progress-status"
+                 style="font-family:'Share Tech Mono',monospace;
+                        font-size:11px;
+                        color:var(--text-muted);
+                        margin-top:8px">Running...</div>
+        </div>
+    </div>
+    <div class="panel mb-4">
+        <div class="panel-header">
+            <span class="panel-title">Confirmed high/critical findings needing current advice</span>
+            <span id="rm-candidates-count"
+                  style="font-family:'Share Tech Mono',monospace;
+                         font-size:11px;
+                         color:var(--text-muted)"></span>
+        </div>
+        <div id="rm-candidates-loading" class="text-center py-4">
+            <div class="ot-spinner"></div>
+        </div>
+        <div id="rm-candidates-wrap" style="display:none;overflow-x:auto">
+            <table class="ot-table">
+                <thead>
+                    <tr>
+                        <th>Device</th>
+                        <th>Zone</th>
+                        <th>CVE</th>
+                        <th>CVSS</th>
+                        <th>Risk</th>
+                        <th>Tier</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="rm-candidates-tbody">
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="panel">
+        <div class="panel-header">
+            <span class="panel-title">Recommendations</span>
+            <span id="rm-rec-count"
+                  style="font-family:'Share Tech Mono',monospace;
+                         font-size:11px;
+                         color:var(--text-muted)"></span>
+        </div>
+        <div id="rm-rec-loading" class="text-center py-4">
+            <div class="ot-spinner"></div>
+        </div>
+        <div id="rm-rec-wrap" style="display:none;overflow-x:auto">
+            <table class="ot-table">
+                <thead>
+                    <tr>
+                        <th>Device</th>
+                        <th>CVE / Risk</th>
+                        <th>Recommendation</th>
+                        <th>Maint. Window</th>
+                        <th>Gatekeeper</th>
+                        <th>Status</th>
+                        <th>Decision</th>
+                    </tr>
+                </thead>
+                <tbody id="rm-rec-tbody">
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}
+{% block scripts %}<script src="/static/pages/remediation.js"></script>{% endblock %}

@@ -1,0 +1,6 @@
+-r requirements.txt
+pytest==9.1.1
+hypothesis==6.156.6
+scapy==2.7.0
+ruff==0.17.6
+djlint==1.36.4

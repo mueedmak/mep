@@ -1,0 +1,50 @@
+\chapter{Conclusions and Future Work}
+
+\section{Conclusion}
+
+CAVE-OT (Context-Aware Vulnerability Engine for OT) was developed as an AI-driven security decision-support system for vulnerability management and attack path analysis in industrial Information Technology (IT) and Operational Technology (OT) environments. The project addresses the limitations of conventional vulnerability management approaches by considering not only vulnerability severity but also asset context, exploitation information, operational importance, and network connectivity.
+
+The system was implemented and evaluated in a simulated industrial water treatment environment. It integrates passive network monitoring and asset discovery with TF-IDF-based CVE candidate retrieval and vulnerability applicability assessment. Furthermore, contextual risk scoring, Isolation Forest-based anomaly detection, deterministic industrial policy compliance evaluation, and NetworkX-based attack path analysis provide complementary capabilities for identifying and prioritizing potential security concerns.
+
+A centralized PostgreSQL database supports the storage and management of asset and security assessment information, while the Flask-based dashboard provides a unified interface for viewing analysis results. The AI-assisted remediation advisory component uses the Groq service to generate recommendations, which are subjected to deterministic safety validation and human review before decisions are recorded.
+
+One of the key design considerations of CAVE-OT is the protection of industrial operational continuity. The system follows a passive monitoring approach and does not perform active vulnerability scanning or automatically modify or patch industrial devices. It is intended to assist security analysts and OT personnel in understanding potential vulnerabilities, evaluating their significance, and making informed remediation decisions.
+
+Overall, CAVE-OT demonstrates how vulnerability intelligence, contextual risk analysis, anomaly detection, policy evaluation, and graph-based network analysis can be integrated into a unified decision-support platform for industrial environments. Although the current implementation is based on a simulated testbed, it provides a foundation for further research and development in context-aware security management for IT/OT networks.
+
+\section{Future Work}
+
+Although CAVE-OT provides an integrated approach to vulnerability management and attack path analysis, several improvements can be considered for future development.
+
+\begin{itemize}
+
+    \item \textbf{Real-World Industrial Deployment:}
+    The current implementation is evaluated in a simulated industrial water treatment environment. Future work could involve controlled deployment in a real industrial testbed to evaluate the system under more realistic network conditions and operational constraints.
+
+    \item \textbf{Improved Asset Identification:}
+    Future versions could incorporate additional passive asset identification techniques to improve the accuracy of vendor, product, firmware, and service information collected from industrial devices.
+
+    \item \textbf{Enhanced Vulnerability Matching:}
+    The CVE retrieval and applicability assessment process could be improved through more advanced semantic retrieval techniques and expanded industrial vulnerability datasets to reduce irrelevant candidate matches and improve identification accuracy.
+
+    \item \textbf{Advanced Risk Assessment:}
+    The contextual risk scoring approach could be further refined by incorporating additional industrial impact factors, improved asset criticality information, and more comprehensive exploitation intelligence.
+
+    \item \textbf{Improved Anomaly Detection:}
+    Future development could explore additional machine learning approaches and larger industrial network datasets to improve anomaly detection accuracy and reduce false positive results.
+
+    \item \textbf{Expanded Industrial Policy Coverage:}
+    The policy compliance module could be extended with additional security rules based on industrial cybersecurity standards and guidelines, allowing broader assessment of OT security requirements.
+
+    \item \textbf{Advanced Attack Path Analysis:}
+    Future versions could incorporate more detailed network relationships, protocol-aware communication information, and additional risk factors to improve the identification and prioritization of potential attack paths.
+
+    \item \textbf{Remediation Advisory Improvements:}
+    The AI-assisted remediation component could be enhanced through more comprehensive industrial safety constraints, improved recommendation evaluation, and additional human review workflows. Integration with change-management processes could also be explored without enabling automatic device modification.
+
+    \item \textbf{Scalability and Performance:}
+    The system could be optimized to support larger industrial networks, higher volumes of monitoring events, and more extensive vulnerability datasets while maintaining reliable processing and dashboard responsiveness.
+
+\end{itemize}
+
+Future development will focus on improving the accuracy, scalability, and practical applicability of CAVE-OT while maintaining its passive monitoring and human-in-the-loop design principles.

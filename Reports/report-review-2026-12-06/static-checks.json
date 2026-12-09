@@ -1,0 +1,47 @@
+{
+  "tex_files": 7,
+  "citation_keys": [
+    "cisa",
+    "cvss",
+    "epss",
+    "iec62443",
+    "isolationforest",
+    "networkx",
+    "nistics",
+    "nozomi",
+    "tenable",
+    "tfidf"
+  ],
+  "missing_citation_keys": [],
+  "uncited_bibliography_keys": [
+    "bootstrap",
+    "chartjs",
+    "epss_paper",
+    "flask",
+    "groq",
+    "nvd",
+    "postgresql",
+    "scikitlearn",
+    "suricata"
+  ],
+  "missing_reference_labels": [],
+  "duplicate_labels": [],
+  "missing_images": [],
+  "referenced_images": [
+    "images/cave_ot_box_line.png",
+    "images/cave_ot_layered.png",
+    "images/cave_ot_activity.png",
+    "images/cave_ot_dfd_level0.png",
+    "images/cave_ot_dfd_level1.png",
+    "images/cave_ot_sequence.png",
+    "images/cave_ot_state.png",
+    "images/cave_ot_component.png",
+    "images/cave_ot_domain_model.png"
+  ],
+  "latex_tools": {
+    "pdflatex": null,
+    "latexmk": null,
+    "tectonic": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\native\\tectonic\\tectonic.EXE"
+  },
+  "scope": "Static source checks only; no final thesis PDF present and no LaTeX toolchain found unless listed"
+}

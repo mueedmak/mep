@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Alerts{% endblock %}
+{% block page_heading %}Alerts{% endblock %}
+{% block content %}
+    <div class="section-heading">Security alerts — Suricata and policy findings</div>
+    <p style="color:var(--text-muted);font-size:12px">
+        Counts include repeated rule matches. A signature match indicates observed traffic matching a rule, not confirmed compromise. Policy rows report failed plant checks.
+    </p>
+    <!-- Alert stats -->
+    <div class="row g-3 mb-4" id="alert-stats">
+        <div class="col-6 col-md-3">
+            <div class="stat-card red">
+                <div class="stat-label">Recorded Alert Events</div>
+                <div class="stat-value red" id="as-total">—</div>
+                <i class="bi bi-bell-fill stat-icon" style="color:var(--accent-red)"></i>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="stat-card orange">
+                <div class="stat-label">Attack-Signature Events</div>
+                <div class="stat-value orange" id="as-attacks">—</div>
+                <i class="bi bi-lightning-fill stat-icon"
+                   style="color:var(--accent-orange)"></i>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="stat-card cyan">
+                <div class="stat-label">Assets with Alerts</div>
+                <div class="stat-value cyan" id="as-assets">—</div>
+                <i class="bi bi-hdd-network stat-icon" style="color:var(--accent-cyan)"></i>
+            </div>
+        </div>
+    </div>
+    <!-- Alerts table -->
+    <div class="panel">
+        <div class="panel-header">
+            <span class="panel-title">Alert Feed</span>
+            <button class="btn-ot"
+                    onclick="refreshAlerts()"
+                    style="font-size:11px;
+                           padding:5px 14px">
+                <i class="bi bi-arrow-clockwise"></i> REFRESH
+            </button>
+        </div>
+        <div id="alerts-loading" class="text-center py-5">
+            <div class="ot-spinner" style="width:32px;height:32px;border-width:3px"></div>
+            <div style="font-family:'Share Tech Mono',monospace;
+                        font-size:11px;
+                        color:var(--text-muted);
+                        margin-top:12px">LOADING ALERTS...</div>
+        </div>
+        <div id="alerts-content" style="display:none">
+            <!-- Empty state shown when no alerts -->
+            <div id="alerts-empty" class="empty-state" style="display:none">
+                <i class="bi bi-shield-check"></i>
+                <p>NO ALERTS DETECTED</p>
+                <p style="font-size:11px;margin-top:4px">
+                    Alerts will appear here when Suricata detects suspicious activity
+                </p>
+            </div>
+            <!-- Table shown when alerts exist -->
+            <div id="alerts-table-wrap" style="display:none;overflow-x:auto">
+                <table class="ot-table">
+                    <thead>
+                        <tr>
+                            <th>Severity</th>
+                            <th>Signature</th>
+                            <th>Asset</th>
+                            <th>Zone</th>
+                            <th>Protocol</th>
+                            <th>Source</th>
+                            <th>Destination</th>
+                            <th>Signature evidence</th>
+                            <th>Count</th>
+                            <th>Detected</th>
+                        </tr>
+                    </thead>
+                    <tbody id="alerts-tbody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+{% block scripts %}<script src="/static/pages/alerts.js"></script>{% endblock %}

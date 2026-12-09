@@ -1,0 +1,85 @@
+{
+  "scope": "16 defined opaque palette pairs only; not a full rendered-page accessibility audit",
+  "checks": [
+    {
+      "foreground": "#f1f5f9",
+      "background": "#050a0f",
+      "contrast_ratio": 18.14
+    },
+    {
+      "foreground": "#f1f5f9",
+      "background": "#0a1520",
+      "contrast_ratio": 16.8
+    },
+    {
+      "foreground": "#f1f5f9",
+      "background": "#0d1e2e",
+      "contrast_ratio": 15.43
+    },
+    {
+      "foreground": "#f1f5f9",
+      "background": "#0f2235",
+      "contrast_ratio": 14.74
+    },
+    {
+      "foreground": "#b7c9d8",
+      "background": "#050a0f",
+      "contrast_ratio": 11.7
+    },
+    {
+      "foreground": "#b7c9d8",
+      "background": "#0a1520",
+      "contrast_ratio": 10.83
+    },
+    {
+      "foreground": "#b7c9d8",
+      "background": "#0d1e2e",
+      "contrast_ratio": 9.95
+    },
+    {
+      "foreground": "#b7c9d8",
+      "background": "#0f2235",
+      "contrast_ratio": 9.5
+    },
+    {
+      "foreground": "#ff8fa3",
+      "background": "#050a0f",
+      "contrast_ratio": 9.19
+    },
+    {
+      "foreground": "#ff8fa3",
+      "background": "#0a1520",
+      "contrast_ratio": 8.51
+    },
+    {
+      "foreground": "#ff8fa3",
+      "background": "#0d1e2e",
+      "contrast_ratio": 7.82
+    },
+    {
+      "foreground": "#ff8fa3",
+      "background": "#0f2235",
+      "contrast_ratio": 7.47
+    },
+    {
+      "foreground": "#ffba6b",
+      "background": "#050a0f",
+      "contrast_ratio": 11.82
+    },
+    {
+      "foreground": "#ffba6b",
+      "background": "#0a1520",
+      "contrast_ratio": 10.94
+    },
+    {
+      "foreground": "#ffba6b",
+      "background": "#0d1e2e",
+      "contrast_ratio": 10.05
+    },
+    {
+      "foreground": "#ffba6b",
+      "background": "#0f2235",
+      "contrast_ratio": 9.6
+    }
+  ]
+}

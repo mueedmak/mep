@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block title %}Assets{% endblock %}
+{% block page_heading %}Assets{% endblock %}
+{% block content %}
+    <div class="section-heading">OT/IT Asset Inventory</div>
+    <!-- Filter bar -->
+    <div class="filter-bar mb-3">
+        <button class="filter-btn active" onclick="filterAssets('ALL', this)">ALL</button>
+        <button class="filter-btn" onclick="filterAssets('ACTIVE', this)">ACTIVE</button>
+        <button class="filter-btn" onclick="filterAssets('NOT_MONITORED', this)">NOT MONITORED</button>
+        <button class="filter-btn" onclick="filterAssets('OT', this)">OT ZONE</button>
+        <button class="filter-btn" onclick="filterAssets('IT', this)">IT ZONE</button>
+        <input class="ot-search ms-auto"
+               type="text"
+               id="asset-search"
+               placeholder="Search vendor / product / IP..."
+               oninput="searchAssets(this.value)"
+               style="width:260px">
+    </div>
+    <!-- Assets grid -->
+    <div id="assets-loading" class="text-center py-5">
+        <div class="ot-spinner" style="width:32px;height:32px;border-width:3px"></div>
+        <div style="font-family:'Share Tech Mono',monospace;
+                    font-size:11px;
+                    color:var(--text-muted);
+                    margin-top:12px">LOADING ASSETS...</div>
+    </div>
+    <div id="assets-grid" class="row g-3" style="display:none"></div>
+    <!-- Asset detail modal -->
+    <div id="assetModal"
+         tabindex="-1"
+         style="display:none;
+                position:fixed;
+                top:0;
+                left:0;
+                right:0;
+                bottom:0;
+                z-index:9999;
+                overflow-y:auto;
+                padding:30px 16px;
+                box-sizing:border-box">
+        <div style="width:100%;
+                    max-width:900px;
+                    margin:0 auto;
+                    background:var(--bg-panel);
+                    border:1px solid var(--border);
+                    border-radius:6px;
+                    box-shadow:0 20px 60px rgba(0,0,0,0.7)">
+            <!-- Header -->
+            <div style="display:flex;
+                        justify-content:space-between;
+                        align-items:center;
+                        background:var(--bg-dark);
+                        border-bottom:1px solid var(--border);
+                        padding:14px 18px;
+                        border-radius:6px 6px 0 0;
+                        gap:12px">
+                <h5 id="modal-asset-title"
+                    style="font-family:'Orbitron',monospace;
+                           font-size:13px;
+                           color:var(--accent-cyan);
+                           margin:0;
+                           word-break:break-word">ASSET DETAIL</h5>
+                <button onclick="closeAssetModal()"
+                        style="background:transparent;
+                               border:1px solid var(--border);
+                               color:var(--text-muted);
+                               min-width:28px;
+                               height:28px;
+                               border-radius:4px;
+                               cursor:pointer;
+                               font-size:16px;
+                               display:flex;
+                               align-items:center;
+                               justify-content:center;
+                               flex-shrink:0">✕</button>
+            </div>
+            <!-- Body -->
+            <div style="padding:18px;overflow-x:auto">
+                <div class="row g-3 mb-4" id="modal-asset-info"></div>
+                <div class="section-heading">Mapped Vulnerabilities</div>
+                <div id="modal-cves-loading" class="text-center py-3">
+                    <div class="ot-spinner"></div>
+                </div>
+                <div id="modal-cves-wrap" style="display:none;overflow-x:auto;width:100%">
+                    <table class="ot-table" style="min-width:600px">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>CVE ID</th>
+                                <th>CVSS</th>
+                                <th>EPSS</th>
+                                <th>Risk Score</th>
+                                <th>Tier</th>
+                                <th>CIA</th>
+                            </tr>
+                        </thead>
+                        <tbody id="modal-cves-body">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal backdrop -->
+    <div id="modal-backdrop"
+         onclick="closeAssetModal()"
+         style="display:none;
+                position:fixed;
+                top:0;
+                left:0;
+                right:0;
+                bottom:0;
+                background:rgba(0,0,0,0.75);
+                z-index:9998"></div>
+{% endblock %}
+{% block scripts %}<script src="/static/pages/assets.js"></script>{% endblock %}

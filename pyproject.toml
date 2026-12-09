@@ -1,0 +1,26 @@
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+extend-exclude = [
+    ".local", ".git", ".agents", ".codex", ".aws", ".venv", "venv", "env",
+    "node_modules", "Datasets", "NVD_Data", "model", "output",
+]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B006", "W605"]
+# Existing standalone Windows/VM entry points add the repository root to
+# sys.path before importing sibling modules. Keep that bootstrap order intact.
+ignore = ["E402"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
+
+[tool.djlint]
+profile = "jinja"
+indent = 4
+max_line_length = 100
+format_js = false
+format_css = false
+

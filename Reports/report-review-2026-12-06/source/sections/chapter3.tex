@@ -1,0 +1,435 @@
+
+\chapter{System Overview}
+\label{chap:system_overview}
+
+This chapter provides an overview of CAVE-OT (Context-Aware Vulnerability Engine for OT), an AI-driven vulnerability management and attack path analysis system designed for simulated industrial Information Technology (IT) and Operational Technology (OT) networks. The project addresses the challenges of identifying and prioritizing security risks in industrial environments, where conventional vulnerability assessment approaches may not adequately represent asset criticality, operational context, and network connectivity.
+
+CAVE-OT operates within a simulated water treatment plant environment containing representative industrial devices and network services. The system uses passive network monitoring to observe simulated communication, identify network endpoints, collect available asset information, and maintain an inventory of discovered devices. The collected observations are processed and stored in a PostgreSQL database, providing a centralized source of information for subsequent security assessments.
+
+The system integrates multiple security analysis components to evaluate the security posture of the monitored environment. Its vulnerability assessment component retrieves candidate Common Vulnerabilities and Exposures (CVEs) and evaluates their applicability using available asset information, including vendor, product, and version details. A contextual risk analysis component calculates project-specific risk scores by considering vulnerability information, asset context, and relevant security evidence. In addition, anomaly detection analyzes observed network activity against an established baseline to identify potentially unusual behavior.
+
+CAVE-OT also includes an industrial policy compliance component that evaluates assets against configured security policies and classifies the results as pass, fail, unknown, or not applicable. For network-level investigation, the system represents the configured topology as a graph and uses NetworkX to identify potential attack paths based on connectivity and available risk information.
+
+To support security decision-making, CAVE-OT provides remediation advisory functionality. For eligible vulnerability findings, the system can request recommendations from a configured external AI service. These recommendations are subjected to deterministic safety checks and presented for human review. The system records review decisions but does not automatically patch, reconfigure, or modify industrial devices. This human-in-the-loop approach helps preserve operational safety within the simulated environment.
+
+The overall system is accessible through a web-based dashboard developed using Flask. The dashboard presents discovered assets, vulnerability findings, contextual risk information, policy compliance results, potential attack paths, and remediation review information. PostgreSQL provides persistent storage for the information generated and processed by the system.
+
+The design of CAVE-OT follows a modular architecture in which monitoring, asset management, vulnerability assessment, risk analysis, policy evaluation, attack path analysis, and remediation advisory operate as interconnected components. This modular structure supports the integration of different security assessment capabilities while maintaining a clear separation between automated analysis and human decision-making. The following sections describe the system architecture, major components, and interactions in greater detail.
+
+%================================================
+\section{Architectural Design}
+\label{sec:architectural_design}
+%================================================
+
+CAVE-OT follows a modular, layered client-server architectural approach. The architecture separates network monitoring, data processing, security analysis, data storage, and user interaction into distinct components. This decomposition allows each component to perform a specific responsibility while communicating with other components to provide the complete functionality of the system.
+
+The architecture is designed around the requirements of the simulated industrial IT/OT environment. Network monitoring components collect observations from the simulated network, while the processing components validate and organize the collected information. The resulting data is stored in a centralized PostgreSQL database and used by different security analysis components. These components perform vulnerability assessment, contextual risk analysis, anomaly detection, industrial policy evaluation, and attack path analysis.
+
+A Flask-based web application provides the user interface through which stakeholders can access the processed information. The remediation advisory component also interacts with a configured external AI service to generate recommendations for eligible vulnerability findings. These recommendations undergo deterministic safety checks and are presented for human review before a decision is recorded.
+
+The architecture maintains a separation between automated security analysis and human decision-making. Monitoring and assessment components generate security information, whereas reviewers examine findings and make decisions regarding remediation recommendations. The system does not automatically modify or patch industrial devices.
+
+%------------------------------------------------
+\subsection{Box-and-Line Architectural Diagram}
+%------------------------------------------------
+
+Figure~\ref{fig:cave_ot_box_line} presents the high-level box-and-line representation of CAVE-OT. It illustrates the major subsystems and the flow of information between them.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[
+        width=0.90\textwidth,
+        height=0.55\textheight,
+        keepaspectratio
+    ]{images/cave_ot_box_line.png}
+    \caption{High-Level Box-and-Line Architecture of CAVE-OT}
+    \label{fig:cave_ot_box_line}
+\end{figure}
+
+As illustrated in Figure~\ref{fig:cave_ot_box_line}, the monitoring subsystem collects observations from the simulated industrial network and publishes structured snapshots. The snapshot processing component validates and ingests the collected information into the PostgreSQL database. The vulnerability discovery, contextual risk analysis, anomaly detection, industrial policy compliance, and attack path analysis components use the available information to produce security assessment results.
+
+The Flask dashboard provides access to the stored information and analysis results. The remediation advisory component uses available vulnerability context to request recommendations from the external AI service. The recommendations are subjected to deterministic safety checks and submitted for human review, with review decisions retained in the database.
+
+%------------------------------------------------
+\subsection{Layered Architectural Design}
+%------------------------------------------------
+
+CAVE-OT follows a layered architectural approach in which the system components are organized according to their responsibilities. The architecture consists of five main layers: the Presentation Layer, Application Layer, Security Analysis Layer, Data Layer, and Industrial Environment and External Services. This organization separates user interaction, application processing, security assessment, persistent data management, and external monitoring and information sources.
+
+Figure~\ref{fig:cave_ot_layered} illustrates the layered architectural organization of CAVE-OT. It provides an overview of how the different components interact to support vulnerability management and attack path analysis within the simulated industrial IT/OT environment.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[
+        width=0.90\textwidth,
+        height=0.55\textheight,
+        keepaspectratio
+    ]{images/cave_ot_layered.png}
+    \caption{Layered Architectural Organization of CAVE-OT}
+    \label{fig:cave_ot_layered}
+\end{figure}
+
+\FloatBarrier
+
+The five architectural layers have the following responsibilities:
+
+\begin{enumerate}
+    \setlength{\itemsep}{4pt}
+    \setlength{\parskip}{0pt}
+    \setlength{\parsep}{0pt}
+
+    \item \textbf{Presentation Layer:}
+    Provides the Flask-based web dashboard through which users interact with CAVE-OT. It presents asset inventory information, vulnerability findings, contextual risk results, anomaly information, industrial policy compliance results, and attack path visualizations. It also provides an interface for reviewing remediation recommendations and recording human decisions.
+
+    \item \textbf{Application Layer:}
+    Coordinates the main application workflows, including snapshot processing, asset management, vulnerability assessment coordination, and remediation advisory. It also manages deterministic safety validation and the human review workflow. This layer connects the presentation interface with the underlying security analysis and data management components.
+
+    \item \textbf{Security Analysis Layer:}
+    Contains the primary security assessment components of CAVE-OT. These include TF-IDF-based CVE candidate retrieval and vulnerability applicability assessment, contextual risk scoring using vulnerability and asset information, Isolation Forest-based anomaly detection, deterministic industrial policy compliance evaluation, and NetworkX-based attack path analysis. The components use available asset, monitoring, vulnerability, and network topology information to generate security assessment results.
+
+    \item \textbf{Data Layer:}
+    Provides centralized and persistent data storage through PostgreSQL. It maintains asset inventory information, monitoring snapshots, vulnerability findings, contextual risk results, anomaly findings, policy evaluation results, attack path information, and remediation review records. The database is shared by the application and security analysis components.
+
+    \item \textbf{Industrial Environment and External Services:}
+    Represents the simulated water treatment plant IT/OT network and the external services used by CAVE-OT. It includes the industrial devices and services, passive network monitoring, Suricata intrusion detection events, NVD vulnerability information, EPSS exploitation probability data, and the external Groq AI service used to generate remediation recommendations.
+\end{enumerate}
+
+The layers communicate to support the overall system workflow. Monitoring observations from the simulated industrial environment are processed into structured snapshots and ingested into the database. The security analysis components use the stored information and external vulnerability data to perform their respective assessments. The resulting findings are stored in PostgreSQL and made available through the Flask dashboard. For eligible vulnerability findings, the remediation advisory component can request recommendations from the external AI service. These recommendations undergo deterministic safety validation and human review before decisions are recorded. CAVE-OT provides decision support and does not automatically patch or modify industrial devices.
+
+%------------------------------------------------
+\subsection{Mapping of Modules to Architectural Layers}
+%------------------------------------------------
+
+Table~\ref{tab:architecture_mapping} presents the mapping of the major CAVE-OT modules and components to their corresponding architectural layers. It also summarizes the primary responsibility of each component within the overall system.
+
+\begin{table}[H]
+    \centering
+    \caption{Mapping of CAVE-OT Modules to Architectural Layers}
+    \label{tab:architecture_mapping}
+    \footnotesize
+    \renewcommand{\arraystretch}{1.1}
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabularx}{\textwidth}{|p{0.27\textwidth}|p{0.23\textwidth}|X|}
+        \hline
+        \textbf{Module / Component} &
+        \textbf{Architectural Layer} &
+        \textbf{Main Responsibility} \\
+        \hline
+        Flask Dashboard and User Interface
+        & Presentation Layer
+        & Provides access to asset information, vulnerability findings, security analysis results, attack paths, and remediation review functionality. \\
+        \hline
+        Snapshot Processing and Asset Management
+        & Application Layer
+        & Validates monitoring snapshots, processes asset information, and coordinates asset data ingestion. \\
+        \hline
+        Vulnerability Assessment Coordination
+        & Application Layer
+        & Coordinates CVE candidate retrieval and vulnerability applicability assessment for discovered assets. \\
+        \hline
+        Remediation Advisory and Human Review
+        & Application Layer
+        & Coordinates AI-assisted recommendations, deterministic safety validation, and human review decisions. \\
+        \hline
+        Vulnerability Discovery and Applicability Assessment
+        & Security Analysis Layer
+        & Uses TF-IDF-based candidate retrieval and product, vendor, and version information to assess potential CVE applicability. \\
+        \hline
+        Contextual Risk Analysis and Anomaly Detection
+        & Security Analysis Layer
+        & Calculates contextual risk using vulnerability, asset, and security event information, and identifies anomalous observations using Isolation Forest. \\
+        \hline
+        Industrial Policy Compliance Evaluation
+        & Security Analysis Layer
+        & Evaluates assets against configured industrial security policies using deterministic rules. \\
+        \hline
+        Attack Path Analysis
+        & Security Analysis Layer
+        & Uses NetworkX graph analysis and configured network topology to identify potential attack paths. \\
+        \hline
+        PostgreSQL Database
+        & Data Layer
+        & Maintains centralized asset, monitoring, vulnerability, risk, policy, attack path, and remediation review information. \\
+        \hline
+        Network Monitoring and Asset Discovery
+        & Industrial Environment and External Services
+        & Observes the simulated industrial network, identifies endpoints and services, and collects monitoring information and Suricata IDS events. \\
+        \hline
+        NVD, EPSS, and Groq AI Services
+        & Industrial Environment and External Services
+        & Supply vulnerability and exploitation information and support external AI-assisted remediation recommendation generation. \\
+        \hline
+    \end{tabularx}
+\end{table}
+
+\normalsize
+\FloatBarrier
+
+%------------------------------------------------
+\subsection{Architectural Design Summary}
+%------------------------------------------------
+
+The architecture of CAVE-OT is based on a modular and layered design that integrates passive network monitoring, asset management, vulnerability assessment, contextual security analysis, and human-reviewed remediation advisory. The system is divided into components with specific responsibilities, allowing monitoring information to be processed, analyzed, stored, and presented through a centralized application.
+
+CAVE-OT follows a hybrid modular development approach that combines object-oriented and procedural programming practices. Its Python-based backend is organized into independent modules that perform monitoring data processing, vulnerability assessment, contextual risk analysis, anomaly detection, industrial policy compliance evaluation, and attack path analysis. These modules coordinate through the application layer and use a centralized PostgreSQL database for persistent storage. The Flask-based dashboard provides users with access to the resulting security information and review functionality.
+
+The architecture also incorporates external services and information sources, including NVD vulnerability information, FIRST EPSS exploitation probability data, CISA Known Exploited Vulnerabilities (KEV) information, Suricata monitoring events, and the Groq AI service for remediation recommendation generation. A deterministic safety validation process and human review are applied to remediation recommendations before decisions are recorded. CAVE-OT is designed as a passive security decision-support system and does not automatically patch or modify industrial devices.
+
+%------------------------------------------------
+\subsubsection{Design Models Used in CAVE-OT}
+%------------------------------------------------
+
+To represent the system's structure, workflows, data movement, and interactions, the following design models are used:
+
+\begin{itemize}
+    \setlength{\itemsep}{2pt}
+    \setlength{\parskip}{0pt}
+    \setlength{\parsep}{0pt}
+    \setlength{\topsep}{3pt}
+    \setlength{\partopsep}{0pt}
+
+    \item \textbf{Activity Diagram:}
+    Represents the overall workflow of CAVE-OT, from passive network monitoring and asset processing to vulnerability assessment, security analysis, and human-reviewed remediation.
+
+    \item \textbf{Data Flow Diagram (DFD):}
+    Illustrates the flow of monitoring data, asset information, vulnerability findings, risk results, policy evaluation results, attack path information, and remediation decisions between system processes, external entities, and the PostgreSQL database. The Level 0 diagram presents the overall system context, while the Level 1 diagram provides a more detailed representation of internal processes and data stores.
+
+    \item \textbf{System-Level Sequence Diagram:}
+    Shows the sequence of interactions between the simulated industrial environment, monitoring components, application modules, security analysis components, PostgreSQL database, external services, and system users.
+
+    \item \textbf{State Transition Diagram:}
+    Represents the state changes associated with vulnerability findings and remediation recommendations during assessment, safety validation, and human review.
+
+    \item \textbf{Component Diagram:}
+    Illustrates the major software components of CAVE-OT, including the Flask dashboard, application processing modules, security analysis modules, PostgreSQL database, and external service integrations, together with their relationships.
+\end{itemize}
+
+%------------------------------------------------
+\subsubsection{Activity Diagram}
+%------------------------------------------------
+
+The activity diagram illustrates the overall operational workflow of CAVE-OT, showing how passive monitoring information is processed through asset discovery, vulnerability assessment, security analysis, and remediation advisory.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[
+        width=\textwidth,
+        height=0.78\textheight,
+        keepaspectratio
+    ]{images/cave_ot_activity.png}
+    \caption{Activity Diagram of CAVE-OT}
+    \label{fig:cave_ot_activity}
+\end{figure}
+
+%------------------------------------------------
+\subsubsection{Data Flow Diagram}
+%------------------------------------------------
+
+The Data Flow Diagrams illustrate how information moves between external entities, internal system processes, and data stores within CAVE-OT. Two levels of DFD are used to represent the system at different levels of detail.
+
+\medskip
+\noindent\textbf{DFD Level 0 -- Context Diagram}
+
+The Level 0 Data Flow Diagram presents CAVE-OT as a single system process and illustrates its interactions with the external monitoring source, vulnerability intelligence services, Groq API, and system users.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[
+        width=\textwidth,
+        height=0.72\textheight,
+        keepaspectratio
+    ]{images/cave_ot_dfd_level0.png}
+    \caption{Level 0 Data Flow Diagram (Context Diagram) of CAVE-OT}
+    \label{fig:cave_ot_dfd_level0}
+\end{figure}
+
+\medskip
+\vspace{10cm}
+
+\noindent\textbf{DFD Level 1 -- Detailed Data Flow Diagram} 
+
+The Level 1 Data Flow Diagram expands the main CAVE-OT process into its major functional processes, including asset discovery, vulnerability assessment, security analysis, remediation advisory, and dashboard reporting. It also illustrates the logical data stores maintained within the shared PostgreSQL database.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[
+        width=\textwidth,
+        height=0.72\textheight,
+        keepaspectratio
+    ]{images/cave_ot_dfd_level1.png}
+    \caption{Level 1 Data Flow Diagram of CAVE-OT}
+    \label{fig:cave_ot_dfd_level1}
+\end{figure}
+
+\vspace{10cm}
+%------------------------------------------------
+\subsubsection{System-Level Sequence Diagram}
+%------------------------------------------------
+
+The system-level sequence diagram illustrates the interactions between CAVE-OT users, the Flask dashboard, backend processing modules, monitoring sources, external vulnerability intelligence services, Groq API, and PostgreSQL database. It presents the order in which requests, data exchanges, processing operations, and responses occur during the system's operation.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[
+        width=\textwidth,
+        height=0.72\textheight,
+        keepaspectratio
+    ]{images/cave_ot_sequence.png}
+    \caption{System-Level Sequence Diagram of CAVE-OT}
+    \label{fig:cave_ot_sequence}
+\end{figure}
+
+%------------------------------------------------
+\subsubsection{State Transition Diagram}
+%------------------------------------------------
+
+The state transition diagram represents the lifecycle of a security finding in CAVE-OT. It illustrates the transitions from network observation and vulnerability assessment to security analysis, remediation recommendation generation, safety validation, and human review. It also distinguishes between applicable, uncertain, and non-applicable vulnerability assessment outcomes.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[
+        width=\textwidth,
+        height=0.78\textheight,
+        keepaspectratio
+    ]{images/cave_ot_state.png}
+    \caption{Security Finding State Transition Diagram of CAVE-OT}
+    \label{fig:cave_ot_state}
+\end{figure}
+
+%------------------------------------------------
+\subsubsection{Component Diagram}
+%------------------------------------------------
+
+The component diagram presents the structural organization of CAVE-OT by illustrating its major software components and their dependencies. It shows the relationship between the presentation layer, application processing modules, security analysis components, shared PostgreSQL database, and external services.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[
+        width=\textwidth,
+        height=0.78\textheight,
+        keepaspectratio
+    ]{images/cave_ot_component.png}
+    \caption{UML Component Diagram of CAVE-OT}
+    \label{fig:cave_ot_component}
+\end{figure}
+
+\FloatBarrier
+
+%================================================
+\section{Data Design}
+\label{sec:data_design}
+%================================================
+
+The data design of CAVE-OT describes how information collected and generated by the system is organized, processed, and stored. Since CAVE-OT performs passive monitoring and context-aware vulnerability assessment in a simulated industrial environment, it handles different types of information, including asset details, network observations, vulnerability records, security analysis results, and remediation review information.
+
+CAVE-OT uses a centralized PostgreSQL relational database named \texttt{cave\_ot} for persistent data storage. The database provides a structured way to organize information and maintain relationships between discovered industrial assets, their associated vulnerability findings, security assessment results, and human review records. The major categories of information handled by the system are:
+
+\begin{itemize}
+    \setlength{\itemsep}{2pt}
+    \setlength{\parskip}{0pt}
+
+    \item \textbf{Asset Information:}
+    Contains details about discovered industrial devices, including their network identity and available asset attributes. This information supports asset inventory management and vulnerability assessment.
+
+    \item \textbf{Monitoring Information:}
+    Contains observations collected through passive monitoring components, including Suricata and the host watcher. These observations are processed to identify devices and update asset information.
+
+    \item \textbf{Vulnerability Information:}
+    Contains potential CVE candidates, retrieved vulnerability metadata, applicability assessment results, and available exploitation intelligence from NVD, FIRST EPSS, and CISA KEV.
+
+    \item \textbf{Risk Assessment Information:}
+    Stores or represents the results of contextual risk assessment, including relevant vulnerability and asset context. CVSS severity and contextual risk are treated as distinct assessment values.
+
+    \item \textbf{Security Analysis Information:}
+    Includes anomaly detection results, industrial policy compliance outcomes, and potential attack path analysis results.
+
+    \item \textbf{Remediation and Review Information:}
+    Contains AI-generated remediation recommendations, safety validation outcomes, and decisions made by the SOC Analyst or OT Engineer.
+\end{itemize}
+
+The system processes information through its backend modules before storing or presenting the resulting information. Monitoring observations are processed to maintain the asset inventory, while vulnerability candidates are assessed using available asset information. The security analysis modules then evaluate contextual risk, anomalies, policy compliance, and potential attack paths. The Flask dashboard retrieves relevant information from the database and presents it to users for security assessment and review.
+
+CAVE-OT also integrates external information sources and services, including NVD, FIRST EPSS, CISA KEV, and the Groq API. These services provide vulnerability intelligence and remediation recommendations. Their information is processed by the relevant application modules rather than being treated as separate databases maintained by CAVE-OT.
+
+%------------------------------------------------
+\subsection{Database and Storage}
+\label{subsec:database_storage}
+%------------------------------------------------
+
+The primary persistent data storage used in CAVE-OT is:
+
+\begin{itemize}
+    \setlength{\itemsep}{2pt}
+    \setlength{\parskip}{0pt}
+
+    \item \textbf{PostgreSQL (\texttt{cave\_ot}):}
+    The centralized relational database used to store asset information, vulnerability assessment records, security analysis results, and remediation review information.
+\end{itemize}
+
+The database is shared by the system modules. Different information categories represent logical data groupings within the centralized storage rather than separate databases. This design supports consistent information management and allows the dashboard and backend modules to access relevant system data.
+
+%================================================
+\section{Domain Model}
+\label{sec:domain_model}
+%================================================
+
+The domain model of CAVE-OT provides a conceptual representation of the main entities involved in industrial asset monitoring, vulnerability management, security analysis, and remediation review. It describes the important entities, their attributes, and the relationships between them. The domain model helps explain how information is organized and how different parts of the system interact.
+
+The major entities represented in the CAVE-OT domain model are:
+
+\begin{itemize}
+    \setlength{\itemsep}{2pt}
+    \setlength{\parskip}{0pt}
+
+    \item \textbf{Industrial Asset:}
+    Represents a discovered device within the simulated industrial network. It contains available information such as the device's network identity and asset attributes.
+
+    \item \textbf{Network Observation:}
+    Represents information collected through passive monitoring components, including Suricata and the host watcher. These observations support asset identification and inventory updates.
+
+    \item \textbf{Vulnerability Candidate:}
+    Represents a potential CVE associated with an industrial asset through TF-IDF-based candidate retrieval. A candidate is not considered a confirmed vulnerability until its applicability has been assessed.
+
+    \item \textbf{Vulnerability Finding:}
+    Represents a vulnerability determined to be applicable to an asset based on the available assessment evidence.
+
+    \item \textbf{Risk Assessment:}
+    Represents the contextual risk evaluation performed using vulnerability information, exploitation context, and asset-related information.
+
+    \item \textbf{Anomaly Result:}
+    Represents the outcome of anomaly detection performed using the Isolation Forest model.
+
+    \item \textbf{Policy Evaluation:}
+    Represents the outcome of deterministic industrial security policy checks, including PASS, FAIL, UNKNOWN, and NOT APPLICABLE results.
+
+    \item \textbf{Attack Path:}
+    Represents a potential path between network assets identified through NetworkX using the configured network topology.
+
+    \item \textbf{Remediation Recommendation:}
+    Represents a remediation suggestion generated through the Groq API when advisory generation is required and eligible.
+
+    \item \textbf{Safety Validation:}
+    Represents the result of deterministic safety checks applied to a remediation recommendation before human review.
+
+    \item \textbf{Review Decision:}
+    Represents the decision recorded by the SOC Analyst or OT Engineer after reviewing a remediation recommendation. Possible decisions include APPROVE, RESTRICT, REMEDIATE, and NEEDS\_REVIEW.
+\end{itemize}
+
+The entities are connected through relationships that represent the flow of information within CAVE-OT. Network observations support the identification and updating of industrial assets. An asset may be associated with multiple vulnerability candidates and confirmed vulnerability findings. Asset and vulnerability information supports contextual risk assessment, while anomaly detection, policy evaluation, and attack path analysis provide additional security information.
+
+When remediation advisory is eligible, a recommendation is generated and subjected to safety validation before being presented for human review. The resulting review decision is recorded as part of the remediation review process.
+
+The domain model provides an overview of the information handled by CAVE-OT and illustrates the relationships between asset management, vulnerability assessment, security analysis, and human-reviewed remediation.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[
+        width=\textwidth,
+        height=0.78\textheight,
+        keepaspectratio
+    ]{images/cave_ot_domain_model.png}
+    \caption{Domain Model of CAVE-OT}
+    \label{fig:cave_ot_domain_model}
+\end{figure}
+
+\FloatBarrier

@@ -1,0 +1,5 @@
+# CAVE-OT verification status
+
+Completed source fixes: deterministic policy evaluation shared by monitoring and API; evidence coverage and unknown states; isolated PostgreSQL integration tests; applicability safeguards; contextual risk input validation; remediation return contract and server approval enforcement; orphan/duplicate repair with preserved before-images; removal of artificial padding; atomic monitoring cycles; retrying watcher; previous-baseline anomaly evaluation; honest graph assumptions; corrected training token weighting/preprocessing; policy review UI.
+
+Environment/evidence requirements: a working Docker engine is required to verify fresh Suricata capture. Original policy labels and complete affected-product configurations cannot be reconstructed from legacy artifacts; preserve UNKNOWN/POTENTIAL rather than invent evidence. Evaluate any new model accuracy claim on an independently labeled benchmark. Confirm model availability through the configured external LLM provider before a live remediation demo.

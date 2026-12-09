@@ -1,0 +1,1073 @@
+[
+  {
+    "path": "Dashboard/background_services.py",
+    "lines": 69,
+    "public_symbols": 5,
+    "documented_symbols": 0,
+    "module_docstring": true
+  },
+  {
+    "path": "Dashboard/evidence_api.py",
+    "lines": 149,
+    "public_symbols": 6,
+    "documented_symbols": 0,
+    "module_docstring": true
+  },
+  {
+    "path": "Dashboard/manage_users.py",
+    "lines": 20,
+    "public_symbols": 0,
+    "documented_symbols": 0,
+    "module_docstring": true
+  },
+  {
+    "path": "Dashboard/process_lock.py",
+    "lines": 22,
+    "public_symbols": 1,
+    "documented_symbols": 0,
+    "module_docstring": true
+  },
+  {
+    "path": "Dashboard/security.py",
+    "lines": 249,
+    "public_symbols": 19,
+    "documented_symbols": 1,
+    "module_docstring": true
+  },
+  {
+    "path": "Database/backup_service.py",
+    "lines": 102,
+    "public_symbols": 5,
+    "documented_symbols": 0,
+    "module_docstring": true
+  },
+  {
+    "path": "Database/evidence_store.py",
+    "lines": 301,
+    "public_symbols": 9,
+    "documented_symbols": 2,
+    "module_docstring": true
+  },
+  {
+    "path": "Database/graph_projection.py",
+    "lines": 22,
+    "public_symbols": 1,
+    "documented_symbols": 0,
+    "module_docstring": true
+  },
+  {
+    "path": "Remediation/refresh_sources.py",
+    "lines": 44,
+    "public_symbols": 1,
+    "documented_symbols": 0,
+    "module_docstring": true
+  },
+  {
+    "path": "Remediation/retrieval.py",
+    "lines": 47,
+    "public_symbols": 2,
+    "documented_symbols": 0,
+    "module_docstring": true
+  },
+  {
+    "path": "Remediation/source_records.py",
+    "lines": 68,
+    "public_symbols": 4,
+    "documented_symbols": 1,
+    "module_docstring": true
+  },
+  {
+    "path": "Testing/auth_helpers.py",
+    "lines": 43,
+    "public_symbols": 1,
+    "documented_symbols": 0,
+    "module_docstring": true
+  },
+  {
+    "path": "Testing/benchmark_runtime.py",
+    "lines": 43,
+    "public_symbols": 1,
+    "documented_symbols": 0,
+    "module_docstring": true
+  },
+  {
+    "path": "Testing/run_remediation_demo.py",
+    "lines": 91,
+    "public_symbols": 3,
+    "documented_symbols": 0,
+    "module_docstring": true
+  },
+  {
+    "path": "Testing/verify_ai_remediation.py",
+    "lines": 98,
+    "public_symbols": 4,
+    "documented_symbols": 0,
+    "module_docstring": true
+  },
+  {
+    "path": "tests/test_evidence_database.py",
+    "lines": 168,
+    "public_symbols": 15,
+    "documented_symbols": 0,
+    "module_docstring": false
+  },
+  {
+    "path": "tests/test_new_workflows.py",
+    "lines": 45,
+    "public_symbols": 4,
+    "documented_symbols": 0,
+    "module_docstring": false
+  },
+  {
+    "path": "tests/test_remediation_ui.py",
+    "lines": 12,
+    "public_symbols": 1,
+    "documented_symbols": 0,
+    "module_docstring": false
+  },
+  {
+    "path": "tests/test_security.py",
+    "lines": 68,
+    "public_symbols": 5,
+    "documented_symbols": 0,
+    "module_docstring": false
+  },
+  {
+    "path": "Assets/check_output.py",
+    "lines": 13,
+    "public_symbols": 0,
+    "documented_symbols": 0,
+    "module_docstring": false
+  },
+  {
+    "path": "CVE_Pipeline/cve_mapper.py",
+    "lines": 182,
+    "public_symbols": 4,
+    "documented_symbols": 3,
+    "module_docstring": true
+  },
+  {
+    "path": "CVE_Pipeline/discover.py",
+    "lines": 116,
+    "public_symbols": 0,
+    "documented_symbols": 0,
+    "module_docstring": true
+  },
+  {
+    "path": "CVE_Pipeline/query_all_cves.py",
+    "lines": 39,
+    "public_symbols": 0,
+    "documented_symbols": 0,
+    "module_docstring": true
+  },
+  {
+    "path": "CVE_Pipeline/query_multiple_assets.py",
+    "lines": 71,
+    "public_symbols": 0,
+    "documented_symbols": 0,
+    "module_docstring": true
+  },
+  {
+    "path": "CVE_Pipeline/risk_scorer.py",
+    "lines": 153,
+    "public_symbols": 4,
+    "documented_symbols": 2,
+    "module_docstring": true
+  },
+  {
+    "path": "CVE_Pipeline/risk_scorer_v2.py",
+    "lines": 188,
+    "public_symbols": 4,
+    "documented_symbols": 0,
+    "module_docstring": true
+  },
+  {
+    "path": "Dashboard/app.py",
+    "lines": 800,
+    "public_symbols": 31,
+    "documented_symbols": 4,
+    "module_docstring": false
+  },
+  {
+    "path": "Dashboard/monitoring_view.py",
+    "lines": 28,
+    "public_symbols": 2,
+    "documented_symbols": 0,
+    "module_docstring": true
+  },
+  {
+    "path": "Dashboard/patch_css.py",
+    "lines": 7,
+    "public_symbols": 0,
+    "documented_symbols": 0,
+    "module_docstring": false
+  },
+  {
+    "path": "Dashboard/policy_api.py",
+    "lines": 347,
+    "public_symbols": 10,
+    "documented_symbols": 6,
+    "module_docstring": false
+  },
+  {
+    "path": "Dashboard/remediation_api.py",
+    "lines": 461,
+    "public_symbols": 20,
+    "documented_symbols": 2,
+    "module_docstring": false
+  },
+  {
+    "path": "Data_Processing/data_processor.py",
+    "lines": 457,
+    "public_symbols": 9,
+    "documented_symbols": 1,
+    "module_docstring": true
+  },
+  {
+    "path": "Data_Processing/datacleaner.py",
+    "lines": 436,
+    "public_symbols": 7,
+    "documented_symbols": 6,
+    "module_docstring": true
+  },
+  {
+    "path": "Data_Processing/ot_cleaner.py",
+    "lines": 487,
+    "public_symbols": 2,
+    "documented_symbols": 1,
+    "module_docstring": true
+  },
+  {
+    "path": "Data_Processing/update_cve_data.py",
+    "lines": 377,
+    "public_symbols": 17,
+    "documented_symbols": 6,
+    "module_docstring": true
+  },
+  {
+    "path": "Database/create_db.py",
+    "lines": 23,
+    "public_symbols": 0,
+    "documented_symbols": 0,
+    "module_docstring": false
+  },
+  {
+    "path": "Database/db_ingestor.py",
+    "lines": 169,
+    "public_symbols": 4,
+    "documented_symbols": 3,
+    "module_docstring": true
+  },
+  {
+    "path": "Database/db_manager.py",
+    "lines": 367,
+    "public_symbols": 11,
+    "documented_symbols": 11,
+    "module_docstring": false
+  },
+  {
+    "path": "Database/db_policy_setup.py",
+    "lines": 72,
+    "public_symbols": 1,
+    "documented_symbols": 0,
+    "module_docstring": true
+  },
+  {
+    "path": "Database/db_query.py",
+    "lines": 115,
+    "public_symbols": 5,
+    "documented_symbols": 0,
+    "module_docstring": true
+  },
+  {
+    "path": "Database/db_remediation_setup.py",
+    "lines": 69,
+    "public_symbols": 1,
+    "documented_symbols": 0,
+    "module_docstring": true
+  },
+  {
+    "path": "Database/db_setup.py",
+    "lines": 50,
+    "public_symbols": 1,
+    "documented_symbols": 0,
+    "module_docstring": false
+  },
+  {
+    "path": "Database/migrate_audit_fixes.py",
+    "lines": 60,
+    "public_symbols": 1,
+    "documented_symbols": 0,
+    "module_docstring": true
+  },
+  {
+    "path": "Database/migrate_policy_reviews.py",
+    "lines": 15,
+    "public_symbols": 1,
+    "documented_symbols": 0,
+    "module_docstring": true
+  },
+  {
+    "path": "Database/request_connection.py",
+    "lines": 12,
+    "public_symbols": 2,
+    "documented_symbols": 0,
+    "module_docstring": true
+  },
+  {
+    "path": "Database/runtime_constraints.py",
+    "lines": 34,
+    "public_symbols": 1,
+    "documented_symbols": 0,
+    "module_docstring": true
+  },
+  {
+    "path": "Database/sync_db.py",
+    "lines": 572,
+    "public_symbols": 8,
+    "documented_symbols": 3,
+    "module_docstring": false
+  },
+  {
+    "path": "Database/verify_tables.py",
+    "lines": 21,
+    "public_symbols": 0,
+    "documented_symbols": 0,
+    "module_docstring": false
+  },
+  {
+    "path": "Model_Evaluation/check_setup.py",
+    "lines": 150,
+    "public_symbols": 6,
+    "documented_symbols": 5,
+    "module_docstring": true
+  },
+  {
+    "path": "Model_Evaluation/comprehensive_evaluator.py",
+    "lines": 523,
+    "public_symbols": 17,
+    "documented_symbols": 16,
+    "module_docstring": true
+  },
+  {
+    "path": "Model_Evaluation/detailed_metrics_calculator.py",
+    "lines": 271,
+    "public_symbols": 6,
+    "documented_symbols": 5,
+    "module_docstring": true
+  },
+  {
+    "path": "Model_Evaluation/model_evaluator.py",
+    "lines": 251,
+    "public_symbols": 5,
+    "documented_symbols": 4,
+    "module_docstring": true
+  },
+  {
+    "path": "Model_Evaluation/proper_evaluator.py",
+    "lines": 259,
+    "public_symbols": 6,
+    "documented_symbols": 5,
+    "module_docstring": true
+  },
+  {
+    "path": "Model_Evaluation/proper_evaluator_fixed.py",
+    "lines": 274,
+    "public_symbols": 6,
+    "documented_symbols": 5,
+    "module_docstring": true
+  },
+  {
+    "path": "Model_Evaluation/test_pipeline.py",
+    "lines": 131,
+    "public_symbols": 4,
+    "documented_symbols": 3,
+    "module_docstring": true
+  },
+  {
+    "path": "Model_Training/model_trainer.py",
+    "lines": 151,
+    "public_symbols": 3,
+    "documented_symbols": 2,
+    "module_docstring": true
+  },
+  {
+    "path": "Model_Training/model_trainer_proper.py",
+    "lines": 97,
+    "public_symbols": 2,
+    "documented_symbols": 1,
+    "module_docstring": true
+  },
+  {
+    "path": "Model_Training/proper_train_test_split.py",
+    "lines": 69,
+    "public_symbols": 2,
+    "documented_symbols": 1,
+    "module_docstring": true
+  },
+  {
+    "path": "Model_Training/rebuild_from_corpus.py",
+    "lines": 42,
+    "public_symbols": 2,
+    "documented_symbols": 0,
+    "module_docstring": true
+  },
+  {
+    "path": "Model_Training/train_and_evaluate.py",
+    "lines": 360,
+    "public_symbols": 1,
+    "documented_symbols": 1,
+    "module_docstring": true
+  },
+  {
+    "path": "Policy_Compliance/analyze_dataset.py",
+    "lines": 117,
+    "public_symbols": 0,
+    "documented_symbols": 0,
+    "module_docstring": true
+  },
+  {
+    "path": "Policy_Compliance/policy_engine.py",
+    "lines": 95,
+    "public_symbols": 1,
+    "documented_symbols": 0,
+    "module_docstring": true
+  },
+  {
+    "path": "Policy_Compliance/policy_gatekeeper.py",
+    "lines": 221,
+    "public_symbols": 7,
+    "documented_symbols": 2,
+    "module_docstring": true
+  },
+  {
+    "path": "Policy_Compliance/policy_integrator.py",
+    "lines": 14,
+    "public_symbols": 2,
+    "documented_symbols": 0,
+    "module_docstring": true
+  },
+  {
+    "path": "Policy_Compliance/policy_model_trainer.py",
+    "lines": 252,
+    "public_symbols": 3,
+    "documented_symbols": 3,
+    "module_docstring": true
+  },
+  {
+    "path": "Policy_Compliance/policy_model_trainer_improved.py",
+    "lines": 384,
+    "public_symbols": 4,
+    "documented_symbols": 4,
+    "module_docstring": true
+  },
+  {
+    "path": "Policy_Compliance/policy_predictor.py",
+    "lines": 473,
+    "public_symbols": 9,
+    "documented_symbols": 9,
+    "module_docstring": true
+  },
+  {
+    "path": "Policy_Compliance/policy_predictor_updated.py",
+    "lines": 476,
+    "public_symbols": 9,
+    "documented_symbols": 9,
+    "module_docstring": true
+  },
+  {
+    "path": "Policy_Compliance/policy_preprocessor.py",
+    "lines": 141,
+    "public_symbols": 2,
+    "documented_symbols": 2,
+    "module_docstring": true
+  },
+  {
+    "path": "Policy_Compliance/policy_reviews.py",
+    "lines": 96,
+    "public_symbols": 6,
+    "documented_symbols": 0,
+    "module_docstring": true
+  },
+  {
+    "path": "Policy_Compliance/policy_service.py",
+    "lines": 38,
+    "public_symbols": 2,
+    "documented_symbols": 0,
+    "module_docstring": true
+  },
+  {
+    "path": "Remediation/remediation_advisor.py",
+    "lines": 268,
+    "public_symbols": 10,
+    "documented_symbols": 4,
+    "module_docstring": true
+  },
+  {
+    "path": "Remediation/verify_provider.py",
+    "lines": 40,
+    "public_symbols": 2,
+    "documented_symbols": 0,
+    "module_docstring": true
+  },
+  {
+    "path": "Testing/ids_live_probe.py",
+    "lines": 18,
+    "public_symbols": 2,
+    "documented_symbols": 0,
+    "module_docstring": true
+  },
+  {
+    "path": "Testing/ids_offline_rule_probe.py",
+    "lines": 12,
+    "public_symbols": 0,
+    "documented_symbols": 0,
+    "module_docstring": true
+  },
+  {
+    "path": "Testing/replay_end_to_end.py",
+    "lines": 55,
+    "public_symbols": 0,
+    "documented_symbols": 0,
+    "module_docstring": true
+  },
+  {
+    "path": "Testing/run_tests.py",
+    "lines": 165,
+    "public_symbols": 6,
+    "documented_symbols": 5,
+    "module_docstring": true
+  },
+  {
+    "path": "Testing/test_data/check_dataset.py",
+    "lines": 39,
+    "public_symbols": 0,
+    "documented_symbols": 0,
+    "module_docstring": true
+  },
+  {
+    "path": "Testing/test_data/check_policy_tables.py",
+    "lines": 67,
+    "public_symbols": 1,
+    "documented_symbols": 0,
+    "module_docstring": true
+  },
+  {
+    "path": "Testing/test_data/test_model_features.py",
+    "lines": 69,
+    "public_symbols": 0,
+    "documented_symbols": 0,
+    "module_docstring": true
+  },
+  {
+    "path": "Testing/unit_tests/test_risk_scoring.py",
+    "lines": 6,
+    "public_symbols": 0,
+    "documented_symbols": 0,
+    "module_docstring": true
+  },
+  {
+    "path": "Testing/verify_live_monitoring.py",
+    "lines": 52,
+    "public_symbols": 2,
+    "documented_symbols": 0,
+    "module_docstring": true
+  },
+  {
+    "path": "anomaly_detector.py",
+    "lines": 165,
+    "public_symbols": 6,
+    "documented_symbols": 0,
+    "module_docstring": true
+  },
+  {
+    "path": "attack_path.py",
+    "lines": 588,
+    "public_symbols": 12,
+    "documented_symbols": 12,
+    "module_docstring": true
+  },
+  {
+    "path": "cave_monitor.py",
+    "lines": 771,
+    "public_symbols": 22,
+    "documented_symbols": 4,
+    "module_docstring": false
+  },
+  {
+    "path": "check_database.py",
+    "lines": 152,
+    "public_symbols": 1,
+    "documented_symbols": 1,
+    "module_docstring": true
+  },
+  {
+    "path": "check_database_fixed.py",
+    "lines": 215,
+    "public_symbols": 1,
+    "documented_symbols": 1,
+    "module_docstring": true
+  },
+  {
+    "path": "check_db.py",
+    "lines": 35,
+    "public_symbols": 0,
+    "documented_symbols": 0,
+    "module_docstring": false
+  },
+  {
+    "path": "contextual_risk.py",
+    "lines": 63,
+    "public_symbols": 3,
+    "documented_symbols": 0,
+    "module_docstring": true
+  },
+  {
+    "path": "convert_to_scan_results.py",
+    "lines": 74,
+    "public_symbols": 0,
+    "documented_symbols": 0,
+    "module_docstring": false
+  },
+  {
+    "path": "create_model_input.py",
+    "lines": 33,
+    "public_symbols": 0,
+    "documented_symbols": 0,
+    "module_docstring": false
+  },
+  {
+    "path": "cve_applicability.py",
+    "lines": 172,
+    "public_symbols": 8,
+    "documented_symbols": 1,
+    "module_docstring": true
+  },
+  {
+    "path": "cve_discovery.py",
+    "lines": 188,
+    "public_symbols": 7,
+    "documented_symbols": 1,
+    "module_docstring": true
+  },
+  {
+    "path": "cvss31.py",
+    "lines": 62,
+    "public_symbols": 8,
+    "documented_symbols": 0,
+    "module_docstring": true
+  },
+  {
+    "path": "docker/engine/verify_wheels.py",
+    "lines": 17,
+    "public_symbols": 0,
+    "documented_symbols": 0,
+    "module_docstring": true
+  },
+  {
+    "path": "docker/honeypot/listener.py",
+    "lines": 112,
+    "public_symbols": 4,
+    "documented_symbols": 0,
+    "module_docstring": true
+  },
+  {
+    "path": "docker_backend.py",
+    "lines": 72,
+    "public_symbols": 7,
+    "documented_symbols": 0,
+    "module_docstring": true
+  },
+  {
+    "path": "file_watcher.py",
+    "lines": 44,
+    "public_symbols": 3,
+    "documented_symbols": 0,
+    "module_docstring": true
+  },
+  {
+    "path": "ids_context.py",
+    "lines": 50,
+    "public_symbols": 4,
+    "documented_symbols": 0,
+    "module_docstring": true
+  },
+  {
+    "path": "pipeline_paths.py",
+    "lines": 53,
+    "public_symbols": 1,
+    "documented_symbols": 1,
+    "module_docstring": true
+  },
+  {
+    "path": "risk_policy.py",
+    "lines": 19,
+    "public_symbols": 0,
+    "documented_symbols": 0,
+    "module_docstring": true
+  },
+  {
+    "path": "shared folder/alert_ingester.py",
+    "lines": 105,
+    "public_symbols": 3,
+    "documented_symbols": 0,
+    "module_docstring": false
+  },
+  {
+    "path": "shared folder/backup_hmi_traffic.py",
+    "lines": 12,
+    "public_symbols": 0,
+    "documented_symbols": 0,
+    "module_docstring": false
+  },
+  {
+    "path": "shared folder/bacnet_traffic.py",
+    "lines": 34,
+    "public_symbols": 1,
+    "documented_symbols": 0,
+    "module_docstring": false
+  },
+  {
+    "path": "shared folder/booster_traffic.py",
+    "lines": 15,
+    "public_symbols": 0,
+    "documented_symbols": 0,
+    "module_docstring": false
+  },
+  {
+    "path": "shared folder/cave_monitor.py",
+    "lines": 700,
+    "public_symbols": 23,
+    "documented_symbols": 2,
+    "module_docstring": false
+  },
+  {
+    "path": "shared folder/coordinator.py",
+    "lines": 59,
+    "public_symbols": 1,
+    "documented_symbols": 0,
+    "module_docstring": false
+  },
+  {
+    "path": "shared folder/cve_discovery.py",
+    "lines": 130,
+    "public_symbols": 3,
+    "documented_symbols": 0,
+    "module_docstring": true
+  },
+  {
+    "path": "shared folder/discover.py",
+    "lines": 112,
+    "public_symbols": 0,
+    "documented_symbols": 0,
+    "module_docstring": true
+  },
+  {
+    "path": "shared folder/discover_old.py",
+    "lines": 167,
+    "public_symbols": 4,
+    "documented_symbols": 0,
+    "module_docstring": false
+  },
+  {
+    "path": "shared folder/dnp3_traffic.py",
+    "lines": 43,
+    "public_symbols": 1,
+    "documented_symbols": 0,
+    "module_docstring": false
+  },
+  {
+    "path": "shared folder/final_tui.py",
+    "lines": 398,
+    "public_symbols": 16,
+    "documented_symbols": 0,
+    "module_docstring": false
+  },
+  {
+    "path": "shared folder/flowmeter_traffic.py",
+    "lines": 13,
+    "public_symbols": 0,
+    "documented_symbols": 0,
+    "module_docstring": false
+  },
+  {
+    "path": "shared folder/hmi_traffic.py",
+    "lines": 32,
+    "public_symbols": 1,
+    "documented_symbols": 0,
+    "module_docstring": false
+  },
+  {
+    "path": "shared folder/live_comms.py",
+    "lines": 164,
+    "public_symbols": 3,
+    "documented_symbols": 0,
+    "module_docstring": false
+  },
+  {
+    "path": "shared folder/new_tui.py",
+    "lines": 417,
+    "public_symbols": 13,
+    "documented_symbols": 0,
+    "module_docstring": false
+  },
+  {
+    "path": "shared folder/newdiscover.py",
+    "lines": 195,
+    "public_symbols": 4,
+    "documented_symbols": 0,
+    "module_docstring": false
+  },
+  {
+    "path": "shared folder/reservoir_traffic.py",
+    "lines": 15,
+    "public_symbols": 0,
+    "documented_symbols": 0,
+    "module_docstring": false
+  },
+  {
+    "path": "shared folder/risk_scorer_v2.py",
+    "lines": 188,
+    "public_symbols": 4,
+    "documented_symbols": 0,
+    "module_docstring": true
+  },
+  {
+    "path": "shared folder/s7_traffic.py",
+    "lines": 33,
+    "public_symbols": 1,
+    "documented_symbols": 0,
+    "module_docstring": false
+  },
+  {
+    "path": "shared folder/smart_discover.py",
+    "lines": 315,
+    "public_symbols": 4,
+    "documented_symbols": 1,
+    "module_docstring": false
+  },
+  {
+    "path": "shared folder/traffic.py",
+    "lines": 48,
+    "public_symbols": 1,
+    "documented_symbols": 0,
+    "module_docstring": false
+  },
+  {
+    "path": "shared folder/tui_pipeline.py",
+    "lines": 360,
+    "public_symbols": 9,
+    "documented_symbols": 0,
+    "module_docstring": false
+  },
+  {
+    "path": "shared folder/turbidity_traffic.py",
+    "lines": 0,
+    "public_symbols": 0,
+    "documented_symbols": 0,
+    "module_docstring": false
+  },
+  {
+    "path": "shared folder/uv_traffic.py",
+    "lines": 12,
+    "public_symbols": 0,
+    "documented_symbols": 0,
+    "module_docstring": false
+  },
+  {
+    "path": "shared folder/waterquality_traffic.py",
+    "lines": 37,
+    "public_symbols": 1,
+    "documented_symbols": 0,
+    "module_docstring": false
+  },
+  {
+    "path": "smart_discover.py",
+    "lines": 340,
+    "public_symbols": 4,
+    "documented_symbols": 1,
+    "module_docstring": false
+  },
+  {
+    "path": "snapshot_io.py",
+    "lines": 42,
+    "public_symbols": 3,
+    "documented_symbols": 0,
+    "module_docstring": true
+  },
+  {
+    "path": "test_api.py",
+    "lines": 37,
+    "public_symbols": 0,
+    "documented_symbols": 0,
+    "module_docstring": false
+  },
+  {
+    "path": "test_policy.py",
+    "lines": 11,
+    "public_symbols": 0,
+    "documented_symbols": 0,
+    "module_docstring": true
+  },
+  {
+    "path": "tests/__init__.py",
+    "lines": 1,
+    "public_symbols": 0,
+    "documented_symbols": 0,
+    "module_docstring": false
+  },
+  {
+    "path": "tests/conftest.py",
+    "lines": 64,
+    "public_symbols": 1,
+    "documented_symbols": 1,
+    "module_docstring": true
+  },
+  {
+    "path": "tests/test_alert_graph_ui.py",
+    "lines": 11,
+    "public_symbols": 1,
+    "documented_symbols": 0,
+    "module_docstring": false
+  },
+  {
+    "path": "tests/test_attack_path.py",
+    "lines": 416,
+    "public_symbols": 13,
+    "documented_symbols": 13,
+    "module_docstring": true
+  },
+  {
+    "path": "tests/test_attack_path_integration.py",
+    "lines": 235,
+    "public_symbols": 3,
+    "documented_symbols": 3,
+    "module_docstring": true
+  },
+  {
+    "path": "tests/test_attack_path_props.py",
+    "lines": 348,
+    "public_symbols": 7,
+    "documented_symbols": 7,
+    "module_docstring": true
+  },
+  {
+    "path": "tests/test_cve_matching.py",
+    "lines": 127,
+    "public_symbols": 16,
+    "documented_symbols": 0,
+    "module_docstring": false
+  },
+  {
+    "path": "tests/test_docker_backend.py",
+    "lines": 49,
+    "public_symbols": 7,
+    "documented_symbols": 0,
+    "module_docstring": false
+  },
+  {
+    "path": "tests/test_evidence_flow.py",
+    "lines": 111,
+    "public_symbols": 22,
+    "documented_symbols": 0,
+    "module_docstring": false
+  },
+  {
+    "path": "tests/test_ids_evidence.py",
+    "lines": 33,
+    "public_symbols": 3,
+    "documented_symbols": 0,
+    "module_docstring": false
+  },
+  {
+    "path": "tests/test_monitoring_view.py",
+    "lines": 20,
+    "public_symbols": 3,
+    "documented_symbols": 0,
+    "module_docstring": false
+  },
+  {
+    "path": "tests/test_policy_database_flow.py",
+    "lines": 166,
+    "public_symbols": 23,
+    "documented_symbols": 0,
+    "module_docstring": true
+  },
+  {
+    "path": "tests/test_policy_manual_review.py",
+    "lines": 27,
+    "public_symbols": 3,
+    "documented_symbols": 0,
+    "module_docstring": true
+  },
+  {
+    "path": "tests/test_risk_formula.py",
+    "lines": 417,
+    "public_symbols": 66,
+    "documented_symbols": 9,
+    "module_docstring": true
+  },
+  {
+    "path": "tests/test_risk_standards.py",
+    "lines": 160,
+    "public_symbols": 18,
+    "documented_symbols": 0,
+    "module_docstring": false
+  },
+  {
+    "path": "tests/test_scan_controls.py",
+    "lines": 99,
+    "public_symbols": 13,
+    "documented_symbols": 0,
+    "module_docstring": false
+  },
+  {
+    "path": "tests/test_sync_db_attack_paths.py",
+    "lines": 150,
+    "public_symbols": 5,
+    "documented_symbols": 4,
+    "module_docstring": true
+  },
+  {
+    "path": "tests/test_unassessed_path_cost.py",
+    "lines": 15,
+    "public_symbols": 1,
+    "documented_symbols": 0,
+    "module_docstring": false
+  },
+  {
+    "path": "tests/test_vulnerability_cards.py",
+    "lines": 9,
+    "public_symbols": 1,
+    "documented_symbols": 0,
+    "module_docstring": false
+  },
+  {
+    "path": "validation.py",
+    "lines": 55,
+    "public_symbols": 3,
+    "documented_symbols": 0,
+    "module_docstring": true
+  },
+  {
+    "path": "verify_nfrs.py",
+    "lines": 7,
+    "public_symbols": 0,
+    "documented_symbols": 0,
+    "module_docstring": true
+  },
+  {
+    "path": "verify_project.py",
+    "lines": 149,
+    "public_symbols": 5,
+    "documented_symbols": 1,
+    "module_docstring": false
+  },
+  {
+    "path": "vm_extra/dataset_fixer.py",
+    "lines": 550,
+    "public_symbols": 5,
+    "documented_symbols": 4,
+    "module_docstring": true
+  }
+]

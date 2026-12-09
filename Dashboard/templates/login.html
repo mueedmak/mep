@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>CAVE-OT sign in</title>
+        <link rel="stylesheet" href="/static/bootstrap.min.css">
+    </head>
+    <body style="background:#07121d;color:#d6edf7">
+        <main class="container" style="max-width:440px;padding-top:12vh">
+            <h1>CAVE-OT</h1>
+            <p>Sign in to review plant evidence and remediation.</p>
+            {% if error %}<p role="alert" class="alert alert-danger">{{ error }}</p>{% endif %}
+            <form method="post">
+                <input type="hidden" name="csrf_token" value="{{ session.csrf_token }}">
+                <label class="form-label" for="username">Username</label>
+                <input class="form-control mb-3"
+                       name="username"
+                       id="username"
+                       autocomplete="username"
+                       required
+                       maxlength="80">
+                <label class="form-label" for="password">Password</label>
+                <input class="form-control mb-3"
+                       name="password"
+                       id="password"
+                       type="password"
+                       autocomplete="current-password"
+                       required
+                       maxlength="1000">
+                <label class="form-label" for="otp">Authenticator code</label>
+                <input class="form-control mb-3"
+                       name="otp"
+                       id="otp"
+                       inputmode="numeric"
+                       autocomplete="one-time-code"
+                       pattern="[0-9]{6}"
+                       maxlength="6">
+                <button class="btn btn-info w-100" type="submit">Sign in</button>
+            </form>
+        </main>
+    </body>
+</html>

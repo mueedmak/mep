@@ -1,0 +1,268 @@
+\chapter{Implementation and Testing}
+
+CAVE-OT (Context-Aware Vulnerability Engine for OT) is an AI-driven security decision-support system designed to identify, assess, and prioritize potential vulnerabilities in industrial Information Technology (IT) and Operational Technology (OT) environments. The project is developed around a simulated industrial water treatment environment containing network-connected components such as Programmable Logic Controllers (PLCs), sensors, and other industrial devices. Since these systems support critical operational processes, security monitoring must be performed without disrupting their normal operation.
+
+CAVE-OT follows a passive monitoring approach to collect network observations and identify devices within the simulated environment. The collected information is processed to maintain an asset inventory and support vulnerability assessment. The system uses TF-IDF-based candidate retrieval and vulnerability applicability assessment to associate potential Common Vulnerabilities and Exposures (CVEs) with identified assets. It further evaluates security risks by considering vulnerability information, exploitation probability, asset context, and operational importance.
+
+In addition to vulnerability assessment, CAVE-OT incorporates Isolation Forest-based anomaly detection, deterministic industrial policy compliance evaluation, and NetworkX-based attack path analysis. These capabilities provide security professionals with a broader understanding of potential threats and weaknesses within the industrial network. The system stores relevant information in a centralized PostgreSQL database and presents the results through a Flask-based web dashboard.
+
+The project also includes an AI-assisted remediation advisory component that uses the Groq service to generate remediation recommendations. These recommendations undergo deterministic safety validation and human review before a decision is recorded. CAVE-OT is designed to support informed security decision-making rather than perform automatic changes to industrial devices. Therefore, the system does not conduct active vulnerability scanning or automatically apply patches.
+
+This chapter presents the implementation of the major system modules, the technologies and tools used in their development, and the testing activities performed to evaluate the functionality and behavior of the implemented system.
+
+\section{Algorithm Design}
+
+CAVE-OT uses a combination of information retrieval, machine learning, rule-based evaluation, and graph analysis algorithms to perform context-aware vulnerability management in industrial IT/OT environments. These algorithms support the major modules of the system, starting from vulnerability identification and proceeding to risk assessment, anomaly detection, policy compliance evaluation, and attack path analysis. The system also incorporates an AI-assisted remediation workflow in which generated recommendations are validated and reviewed by a human before a decision is recorded.
+
+The following algorithms describe the logical functioning of the major components of CAVE-OT.
+
+\subsection{CVE Candidate Retrieval and Applicability Assessment}
+
+CAVE-OT uses TF-IDF (Term Frequency-Inverse Document Frequency) to retrieve potential CVE candidates for discovered industrial assets. The asset's available vendor, product, and firmware information is transformed into a feature vector and compared with the indexed CVE descriptions using cosine similarity. The retrieved candidates are then subjected to applicability assessment. A similarity match alone is not considered sufficient evidence that a vulnerability affects an asset. Uncertain findings are retained for further review \cite{tfidf}.
+
+\begin{algorithm}[H]
+\caption{TF-IDF-Based CVE Candidate Retrieval and Applicability Assessment}
+\label{alg:cve_retrieval}
+\begin{algorithmic}[1]
+\Require Asset inventory $A$, TF-IDF vectorizer $V$, CVE feature matrix $M$, CVE records $D$, candidate limit $K$
+\Ensure Candidate CVE mappings and applicability results $R$
+
+\State $R \gets \emptyset$
+\ForAll{assets $a \in A$}
+    \State $q \gets \text{Combine}(a.vendor, a.product, a.firmware)$
+    \State $q \gets \text{Normalize}(q)$
+    \State $\vec{q} \gets V.\text{Transform}(q)$
+    \State $S \gets \text{CosineSimilarity}(\vec{q}, M)$
+    \State $I \gets \text{TopKIndices}(S, K)$
+    \State $C \gets D[I]$
+    \State $E \gets \emptyset$
+    \ForAll{candidate CVEs $c \in C$}
+        \State $status \gets \text{AssessApplicability}(a,c)$
+        \State $E \gets E \cup \{(c,status)\}$
+    \EndFor
+    \State $R \gets R \cup \{(a,E)\}$
+\EndFor
+\State \Return $R$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Contextual Risk Scoring}
+
+The contextual risk scoring algorithm prioritizes vulnerabilities by considering more than their base severity. It combines vulnerability-related information, exploitation probability, asset context, and operational importance to calculate a contextual risk score. This score supports the prioritization of vulnerabilities according to their potential impact on the industrial environment. The resulting contextual score is maintained separately from the original CVSS score \cite{cvss,epss,cisa}.
+
+\begin{algorithm}[H]
+\caption{Contextual Risk Scoring}
+\label{alg:contextual_risk}
+\begin{algorithmic}[1]
+\Require Vulnerability information $v$, asset information $a$, exploitation context $e$, alert context $n$
+\Ensure Contextual risk score $r$ and risk classification $t$
+
+\ForAll{vulnerabilities $v$ associated with asset $a$}
+    \State $cvss \gets \text{GetCVSS}(v)$
+    \State $epss \gets \text{GetEPSS}(v)$
+    \State $kev \gets \text{GetKEVStatus}(v)$
+    \State $criticality \gets \text{GetAssetContext}(a)$
+    \State $alerts \gets \text{GetAlertContext}(a,n)$
+    \State $r \gets \text{CalculateContextualRisk}(cvss,epss,kev,criticality,alerts)$
+    \State $t \gets \text{ClassifyRisk}(r)$
+    \State $\text{StoreRiskResult}(a,v,r,t)$
+\EndFor
+\State \Return risk scores and classifications
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Anomaly Detection}
+
+CAVE-OT uses the Isolation Forest algorithm to identify unusual observations in the monitored industrial environment. The algorithm evaluates collected observations against an established baseline and assigns anomaly scores. Observations identified as unusual are flagged for further analysis. An anomaly detection result is treated as supporting evidence and does not automatically establish that an attack has occurred \cite{isolationforest}.
+
+\begin{algorithm}[H]
+\caption{Isolation Forest-Based Anomaly Detection}
+\label{alg:anomaly_detection}
+\begin{algorithmic}[1]
+\Require Feature observations $X$, trained Isolation Forest model $F$
+\Ensure Anomaly results $O$
+
+\State $O \gets \emptyset$
+\ForAll{observations $x \in X$}
+    \State $s \gets F.\text{DecisionFunction}(x)$
+    \State $p \gets F.\text{Predict}(x)$
+    \If{$p = -1$}
+        \State $status \gets \text{ANOMALY}$
+    \Else
+        \State $status \gets \text{NORMAL}$
+    \EndIf
+    \State $O \gets O \cup \{(x,s,status)\}$
+\EndFor
+\State \Return $O$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Industrial Policy Compliance Evaluation}
+
+The industrial policy compliance module evaluates asset and network observations against predefined security policies. Unlike probabilistic machine learning methods, this component applies deterministic rules. Each policy is evaluated using the available evidence and assigned a result of PASS, FAIL, UNKNOWN, or NOT APPLICABLE. Missing or insufficient information is not automatically treated as a policy violation \cite{nistics,iec62443}.
+
+\begin{algorithm}[H]
+\caption{Deterministic Industrial Policy Compliance Evaluation}
+\label{alg:policy_evaluation}
+\begin{algorithmic}[1]
+\Require Asset information $A$, network observations $N$, policy rules $P$
+\Ensure Policy evaluation results $R$
+
+\State $R \gets \emptyset$
+\ForAll{assets $a \in A$}
+    \ForAll{policies $p \in P$}
+        \State $e \gets \text{CollectEvidence}(a,N,p)$
+        \If{$\text{NotApplicable}(a,p)$}
+            \State $status \gets \text{NOT APPLICABLE}$
+        \ElsIf{$\text{InsufficientEvidence}(e)$}
+            \State $status \gets \text{UNKNOWN}$
+        \ElsIf{$\text{EvaluateRule}(p,e)$}
+            \State $status \gets \text{PASS}$
+        \Else
+            \State $status \gets \text{FAIL}$
+        \EndIf
+        \State $R \gets R \cup \{(a,p,status)\}$
+    \EndFor
+\EndFor
+\State \Return $R$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Attack Path Analysis}
+
+CAVE-OT uses NetworkX to represent the configured industrial network topology as a graph. Devices are represented as nodes, while configured network relationships are represented as edges. The graph is analyzed to identify potential paths between relevant assets. These paths help security analysts understand possible routes through the network and identify assets that may be exposed through network connectivity. The identified paths represent potential reachability and do not confirm successful exploitation \cite{networkx}.
+
+\begin{algorithm}[H]
+\caption{NetworkX-Based Attack Path Analysis}
+\label{alg:attack_paths}
+\begin{algorithmic}[1]
+\Require Asset inventory $A$, configured network relationships $E$, source nodes $S$, target nodes $T$
+\Ensure Potential attack paths $P$
+
+\State $G \gets \text{CreateGraph}()$
+\ForAll{assets $a \in A$}
+    \State $\text{AddNode}(G,a)$
+\EndFor
+\ForAll{relationships $(u,v) \in E$}
+    \State $\text{AddEdge}(G,u,v)$
+\EndFor
+\State $P \gets \emptyset$
+\ForAll{source nodes $s \in S$}
+    \ForAll{target nodes $t \in T$}
+        \If{$s \neq t$}
+            \State $paths \gets \text{FindPotentialPaths}(G,s,t)$
+            \State $P \gets P \cup \text{EvaluatePaths}(paths)$
+        \EndIf
+    \EndFor
+\EndFor
+\State \Return $P$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{AI-Assisted Remediation and Human Review}
+
+The remediation advisory module uses the Groq service to generate recommendations based on vulnerability and asset context. The generated recommendations are passed through deterministic safety validation before being presented for human review. The reviewer can approve, restrict, request remediation, or mark a recommendation as requiring further review. The final decision is recorded in the system, and no recommendation is automatically applied to an industrial device.
+
+\begin{algorithm}[H]
+\caption{AI-Assisted Remediation and Human Review}
+\label{alg:remediation_review}
+\begin{algorithmic}[1]
+\Require Vulnerability details $v$, asset context $a$, Groq service $G$
+\Ensure Validated recommendation and recorded review decision $d$
+
+\State $context \gets \text{PrepareContext}(v,a)$
+\State $recommendation \gets G.\text{GenerateRecommendation}(context)$
+\State $validation \gets \text{SafetyValidation}(recommendation,a)$
+\If{$validation = \text{SAFE}$}
+    \State $\text{PresentForReview}(recommendation)$
+    \State $d \gets \text{GetHumanDecision}()$
+    \State $\text{ValidateDecision}(d)$
+    \State $\text{RecordReview}(recommendation,d)$
+\Else
+    \State $\text{FlagForFurtherReview}(recommendation)$
+\EndIf
+\State \Return recommendation and review status
+\end{algorithmic}
+\end{algorithm}
+
+\section{External APIs/SDKs}
+
+CAVE-OT uses third-party APIs, libraries, and frameworks to support vulnerability intelligence collection, security analysis, database operations, and dashboard development. Table~\ref{tab:external_apis} presents the main integrations used in the project.
+
+\begin{table}[H]
+\centering
+\caption{External APIs and SDKs Used in CAVE-OT}
+\label{tab:external_apis}
+\small
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|p{0.22\textwidth}|p{0.38\textwidth}|p{0.30\textwidth}|}
+\hline
+\textbf{API / SDK} & \textbf{Description and Purpose} & \textbf{Function / Endpoint Used} \\ \hline
+
+Groq API & Generates AI-assisted remediation recommendations. & Chat completion interface \\ \hline
+NVD REST API & Provides CVE records and vulnerability information. & \texttt{/rest/json/cves/2.0} \\ \hline
+FIRST EPSS API & Provides exploitation probability scores for CVEs. & \texttt{/data/1.0/epss} \\ \hline
+CISA KEV Catalogue & Identifies known exploited vulnerabilities. & JSON catalogue feed \\ \hline
+Flask & Supports the web dashboard and backend routes. & \texttt{Flask()}, \texttt{@app.route()} \\ \hline
+Scikit-learn & Supports TF-IDF retrieval and anomaly detection. & \texttt{TfidfVectorizer}, \texttt{IsolationForest} \\ \hline
+NetworkX & Builds network graphs and analyzes potential attack paths. & \texttt{Graph()}, \texttt{DiGraph()} \\ \hline
+psycopg2 & Connects the application to PostgreSQL. & \texttt{connect()}, \texttt{execute()} \\ \hline
+Suricata & Monitors network activity and generates security alerts. & EVE JSON event output \\ \hline
+Chart.js & Displays security statistics and analytical charts. & \texttt{new Chart()} \\ \hline
+Bootstrap & Provides responsive dashboard styling and components. & Bootstrap CSS and JavaScript \\ \hline
+
+\end{tabular}
+\end{table}
+
+\section{Testing Details}
+
+After the implementation of CAVE-OT, testing is performed to verify that the system functions according to its intended design and satisfies the functional and non-functional requirements specified earlier in this report. Testing focuses on evaluating the individual modules as well as their integration to ensure that information is processed and exchanged correctly throughout the system.
+
+The testing activities cover the major functionalities of CAVE-OT, including passive network monitoring, asset discovery, CVE candidate retrieval and applicability assessment, contextual risk scoring, anomaly detection, industrial policy compliance evaluation, attack path analysis, and AI-assisted remediation recommendations. The dashboard and PostgreSQL database are also tested to verify the correct storage, retrieval, and presentation of system results.
+
+In addition, testing is performed to identify errors, unexpected behavior, and inconsistencies that may affect the reliability and usability of the system. Particular attention is given to handling incomplete information and uncertain security findings, ensuring that missing evidence is not incorrectly treated as a confirmed vulnerability or policy violation. The remediation workflow is also evaluated to ensure that recommendations undergo safety validation and human review before decisions are recorded.
+
+The following sections describe the testing approaches, test cases, and results used to evaluate the implemented CAVE-OT system.
+
+\subsection{Unit Testing}
+
+Unit testing is performed to evaluate the individual components of CAVE-OT and verify that each module produces the expected output for its intended input. The purpose is to identify functional errors within individual components before evaluating the complete system. Testing focuses on the core processing functions, including asset information processing, CVE candidate retrieval, vulnerability applicability assessment, contextual risk calculation, anomaly detection, policy compliance evaluation, attack path analysis, and remediation safety validation.
+
+Each test case defines the input or condition being evaluated and the expected behavior of the corresponding component. Both valid and edge-case inputs are considered, particularly where asset information or security evidence may be incomplete. This helps ensure that uncertain findings are handled appropriately rather than being incorrectly classified as confirmed security issues.
+
+Table~\ref{tab:unit_testing} presents the unit testing scenarios defined for the major CAVE-OT modules.
+
+\begin{table}[H]
+\centering
+\caption{Unit Testing Scenarios for CAVE-OT}
+\label{tab:unit_testing}
+\small
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|p{0.08\textwidth}|p{0.27\textwidth}|p{0.29\textwidth}|p{0.25\textwidth}|}
+\hline
+\textbf{Test ID} & \textbf{Module} & \textbf{Test Scenario} & \textbf{Expected Result} \\ \hline
+
+UT-01 & Asset Discovery & Process discovered device information. & Asset information is extracted and stored correctly. \\ \hline
+
+UT-02 & CVE Retrieval & Retrieve CVE candidates using asset product information. & Relevant CVE candidates are returned based on TF-IDF similarity. \\ \hline
+
+UT-03 & Vulnerability Applicability & Evaluate a candidate CVE against available asset details. & Applicability status is determined using available evidence. \\ \hline
+
+UT-04 & Contextual Risk Scoring & Calculate risk using vulnerability and asset context. & A contextual risk score and classification are generated. \\ \hline
+
+UT-05 & Anomaly Detection & Evaluate observations using the Isolation Forest model. & Observations are classified as normal or anomalous. \\ \hline
+
+UT-06 & Policy Compliance & Evaluate an asset against a predefined industrial policy. & The result is assigned an appropriate compliance status. \\ \hline
+
+UT-07 & Attack Path Analysis & Analyze configured network relationships between assets. & Potential paths between relevant network nodes are identified. \\ \hline
+
+UT-08 & Remediation Safety & Validate an AI-generated remediation recommendation. & Unsafe or uncertain recommendations are flagged for further review. \\ \hline
+
+UT-09 & Human Review & Record a review decision for a remediation recommendation. & The selected decision is validated and recorded. \\ \hline
+
+UT-10 & Database Operations & Store and retrieve asset and security assessment records. & Records are stored and retrieved correctly. \\ \hline
+
+\end{tabular}
+\end{table}

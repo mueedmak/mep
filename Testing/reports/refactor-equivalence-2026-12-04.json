@@ -1,0 +1,17 @@
+{
+  "scope": "Synthetic behavior preservation only; not independent accuracy validation",
+  "seed": 20261204,
+  "policy_cases": 1000,
+  "applicability_cases": 1000,
+  "mismatches": 0,
+  "source_hashes": {
+    "Policy_Compliance/policy_engine.py": {
+      "before": "530fed7b8fc0e4b988c549125286bbe39e4a89cae40d863eeb6fcba3a9ac420b",
+      "after": "a18a710a8400ae35686d828c13b1e17ef75155b5bd63186852c8d4401b79de9a"
+    },
+    "cve_applicability.py": {
+      "before": "24c2a28d490b28222cf54d3a6fe5d8bded8b09b6e7ceedc7fee0ab7e21c828f8",
+      "after": "582a5d11e2dfe544e9b307bd64663af0f4036e57b63de7bef4eeb12e25006c24"
+    }
+  }
+}

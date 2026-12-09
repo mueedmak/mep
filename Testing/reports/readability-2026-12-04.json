@@ -1,0 +1,8 @@
+{
+  "enabled": true,
+  "pressed": "true",
+  "font": "20px",
+  "nav": "19px",
+  "family": "\"Segoe UI\", Arial, sans-serif",
+  "persists_after_reload": true
+}

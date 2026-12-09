@@ -1,0 +1,140 @@
+{% extends 'base.html' %}
+{% block title %}Evidence review{% endblock %}
+{% block page_heading %}Evidence and inventory review{% endblock %}
+{% block content %}
+    <p>
+        Review device identity against inventory or vendor evidence. The testbed uses simulated endpoints; configured labels alone do not prove a physical device is vulnerable.
+    </p>
+    <div class="panel">
+        <div class="panel-body">
+            <label for="evidence-asset">Asset</label>
+            <select id="evidence-asset" class="form-select" onchange="loadEvidence()"></select>
+            <div id="evidence-message" role="status" class="my-3"></div>
+            <pre id="evidence-identity"
+                 style="color:var(--text-primary);
+                        white-space:pre-wrap"></pre>
+            <form id="evidence-form" onsubmit="saveEvidence(event)">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label for="evidence-vendor">Verified vendor</label>
+                        <input id="evidence-vendor" class="form-control" maxlength="255">
+                    </div>
+                    <div class="col-md-4">
+                        <label for="evidence-product">Verified product or model</label>
+                        <input id="evidence-product" class="form-control" maxlength="255">
+                    </div>
+                    <div class="col-md-4">
+                        <label for="evidence-firmware">Verified firmware</label>
+                        <input id="evidence-firmware" class="form-control" maxlength="255">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="evidence-reviewer">Reviewer</label>
+                        <input id="evidence-reviewer"
+                               class="form-control"
+                               minlength="2"
+                               maxlength="120"
+                               required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="evidence-inventory">Inventory decision</label>
+                        <select id="evidence-inventory" class="form-select">
+                            <option>PENDING</option>
+                            <option>APPROVED</option>
+                            <option>UNAUTHORIZED</option>
+                        </select>
+                    </div>
+                    <div class="col-12">
+                        <label for="evidence-source">Evidence source or document reference</label>
+                        <input id="evidence-source"
+                               class="form-control"
+                               minlength="10"
+                               maxlength="2000"
+                               required>
+                    </div>
+                    <div class="col-12">
+                        <label for="evidence-rationale">Verification rationale and limitations</label>
+                        <textarea id="evidence-rationale"
+                                  class="form-control"
+                                  minlength="20"
+                                  maxlength="4000"
+                                  required></textarea>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="evidence-patch">Verified last patch date (leave blank if unknown)</label>
+                        <input id="evidence-patch" type="date" class="form-control">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="evidence-eol">Vendor lifecycle evidence</label>
+                        <select id="evidence-eol" class="form-select">
+                            <option value="">Unknown</option>
+                            <option value="false">Supported</option>
+                            <option value="true">End of life</option>
+                        </select>
+                    </div>
+                    <div class="col-12">
+                        <label>
+                            <input id="evidence-ack" type="checkbox">
+                            I verified the entered vendor, exact product, and firmware against the cited evidence. Leave unchecked for an inventory-only decision.
+                        </label>
+                    </div>
+                </div>
+                <button class="btn-ot my-3" type="submit">Save evidence and reassess</button>
+            </form>
+        </div>
+    </div>
+    <div class="panel mt-3">
+        <div class="panel-body">
+            <h5>CVE source evidence</h5>
+            <p>
+                Retrieve the NVD record before assessing firmware applicability. Complex configurations require an explicit analyst assessment of all conditions.
+            </p>
+            <form class="d-flex gap-2 mb-3"
+                  onsubmit="event.preventDefault();refreshEvidenceSource(document.getElementById('extra-cve').value,this.querySelector('button'))">
+                <input id="extra-cve"
+                       aria-label="CVE to retrieve"
+                       class="form-control"
+                       placeholder="CVE-2026-12345"
+                       pattern="CVE-[0-9]{4}-[0-9]{4,}"
+                       required>
+                <button class="btn-ot" type="submit">Retrieve CVE</button>
+            </form>
+            <div id="evidence-findings"></div>
+        </div>
+    </div>
+    <div class="panel mt-3">
+        <div class="panel-body">
+            <h5>Identity and inventory review history</h5>
+            <div id="evidence-history"></div>
+        </div>
+    </div>
+    <div class="panel mt-3">
+        <div class="panel-body">
+            <h5>Preserve vendor guidance</h5>
+            <p>
+                Copy a relevant passage from a reference listed in the retrieved NVD record. It will be stored as analyst-preserved text and retrieved for this CVE.
+            </p>
+            <form onsubmit="saveAdvisory(event)">
+                <label for="advisory-cve">CVE</label>
+                <select id="advisory-cve"
+                        class="form-select mb-2"
+                        onchange="advisoryReferences()"></select>
+                <label for="advisory-source">Reference URL</label>
+                <select id="advisory-source" class="form-select mb-2"></select>
+                <label for="advisory-title">Advisory title</label>
+                <input id="advisory-title"
+                       class="form-control mb-2"
+                       minlength="5"
+                       maxlength="200"
+                       required>
+                <label for="advisory-text">Relevant passage</label>
+                <textarea id="advisory-text"
+                          class="form-control mb-2"
+                          minlength="40"
+                          maxlength="16000"
+                          required></textarea>
+                <button type="submit" class="btn-ot">Save passage</button>
+            </form>
+        </div>
+    </div>
+{% endblock %}
+{% block scripts %}<script src="/static/pages/evidence.js"></script>{% endblock %}

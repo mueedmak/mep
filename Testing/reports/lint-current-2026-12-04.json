@@ -1,0 +1,1470 @@
+[
+  {
+    "cell": null,
+    "code": "E722",
+    "end_location": {
+      "column": 15,
+      "row": 64
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\CVE_Pipeline\\cve_mapper.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 64
+    },
+    "message": "Do not use bare `except`",
+    "name": "bare-except",
+    "noqa_row": 64,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/bare-except"
+  },
+  {
+    "cell": null,
+    "code": "F841",
+    "end_location": {
+      "column": 20,
+      "row": 90
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\CVE_Pipeline\\risk_scorer_v2.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 23,
+            "row": 90
+          },
+          "location": {
+            "column": 9,
+            "row": 90
+          }
+        }
+      ],
+      "message": "Remove assignment to unused variable `alert_count`"
+    },
+    "location": {
+      "column": 9,
+      "row": 90
+    },
+    "message": "Local variable `alert_count` is assigned to but never used",
+    "name": "unused-variable",
+    "noqa_row": 90,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-variable"
+  },
+  {
+    "cell": null,
+    "code": "F841",
+    "end_location": {
+      "column": 18,
+      "row": 91
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\CVE_Pipeline\\risk_scorer_v2.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 21,
+            "row": 91
+          },
+          "location": {
+            "column": 9,
+            "row": 91
+          }
+        }
+      ],
+      "message": "Remove assignment to unused variable `alert_sev`"
+    },
+    "location": {
+      "column": 9,
+      "row": 91
+    },
+    "message": "Local variable `alert_sev` is assigned to but never used",
+    "name": "unused-variable",
+    "noqa_row": 91,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-variable"
+  },
+  {
+    "cell": null,
+    "code": "E741",
+    "end_location": {
+      "column": 44,
+      "row": 783
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\Dashboard\\app.py",
+    "fix": null,
+    "location": {
+      "column": 43,
+      "row": 783
+    },
+    "message": "Ambiguous variable name: `l`",
+    "name": "ambiguous-variable-name",
+    "noqa_row": 783,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/ambiguous-variable-name"
+  },
+  {
+    "cell": null,
+    "code": "E712",
+    "end_location": {
+      "column": 38,
+      "row": 418
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\Data_Processing\\ot_cleaner.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "not df[\"_keep\"]",
+          "end_location": {
+            "column": 38,
+            "row": 418
+          },
+          "location": {
+            "column": 18,
+            "row": 418
+          }
+        }
+      ],
+      "message": "Replace with `not df[\"_keep\"]`"
+    },
+    "location": {
+      "column": 18,
+      "row": 418
+    },
+    "message": "Avoid equality comparisons to `False`; use `not df[\"_keep\"]:` for false checks",
+    "name": "true-false-comparison",
+    "noqa_row": 418,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/true-false-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E712",
+    "end_location": {
+      "column": 38,
+      "row": 419
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\Data_Processing\\ot_cleaner.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "df[\"_keep\"]",
+          "end_location": {
+            "column": 38,
+            "row": 419
+          },
+          "location": {
+            "column": 19,
+            "row": 419
+          }
+        }
+      ],
+      "message": "Replace with `df[\"_keep\"]`"
+    },
+    "location": {
+      "column": 19,
+      "row": 419
+    },
+    "message": "Avoid equality comparisons to `True`; use `df[\"_keep\"]:` for truth checks",
+    "name": "true-false-comparison",
+    "noqa_row": 419,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/true-false-comparison"
+  },
+  {
+    "cell": null,
+    "code": "F841",
+    "end_location": {
+      "column": 16,
+      "row": 411
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\Database\\sync_db.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 19,
+            "row": 411
+          },
+          "location": {
+            "column": 5,
+            "row": 411
+          }
+        }
+      ],
+      "message": "Remove assignment to unused variable `is_attacked`"
+    },
+    "location": {
+      "column": 5,
+      "row": 411
+    },
+    "message": "Local variable `is_attacked` is assigned to but never used",
+    "name": "unused-variable",
+    "noqa_row": 411,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-variable"
+  },
+  {
+    "cell": null,
+    "code": "F821",
+    "end_location": {
+      "column": 27,
+      "row": 467
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\Database\\sync_db.py",
+    "fix": null,
+    "location": {
+      "column": 24,
+      "row": 467
+    },
+    "message": "Undefined name `cve`",
+    "name": "undefined-name",
+    "noqa_row": 467,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-name"
+  },
+  {
+    "cell": null,
+    "code": "F821",
+    "end_location": {
+      "column": 22,
+      "row": 468
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\Database\\sync_db.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 468
+    },
+    "message": "Undefined name `risk_info`",
+    "name": "undefined-name",
+    "noqa_row": 468,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-name"
+  },
+  {
+    "cell": null,
+    "code": "F821",
+    "end_location": {
+      "column": 27,
+      "row": 498
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\Database\\sync_db.py",
+    "fix": null,
+    "location": {
+      "column": 18,
+      "row": 498
+    },
+    "message": "Undefined name `risk_info`",
+    "name": "undefined-name",
+    "noqa_row": 498,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-name"
+  },
+  {
+    "cell": null,
+    "code": "F821",
+    "end_location": {
+      "column": 27,
+      "row": 499
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\Database\\sync_db.py",
+    "fix": null,
+    "location": {
+      "column": 18,
+      "row": 499
+    },
+    "message": "Undefined name `risk_info`",
+    "name": "undefined-name",
+    "noqa_row": 499,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-name"
+  },
+  {
+    "cell": null,
+    "code": "F821",
+    "end_location": {
+      "column": 27,
+      "row": 500
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\Database\\sync_db.py",
+    "fix": null,
+    "location": {
+      "column": 18,
+      "row": 500
+    },
+    "message": "Undefined name `risk_info`",
+    "name": "undefined-name",
+    "noqa_row": 500,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-name"
+  },
+  {
+    "cell": null,
+    "code": "F821",
+    "end_location": {
+      "column": 30,
+      "row": 502
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\Database\\sync_db.py",
+    "fix": null,
+    "location": {
+      "column": 21,
+      "row": 502
+    },
+    "message": "Undefined name `risk_info`",
+    "name": "undefined-name",
+    "noqa_row": 502,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-name"
+  },
+  {
+    "cell": null,
+    "code": "F821",
+    "end_location": {
+      "column": 18,
+      "row": 14
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\Model_Evaluation\\detailed_metrics_calculator.py",
+    "fix": null,
+    "location": {
+      "column": 16,
+      "row": 14
+    },
+    "message": "Undefined name `os`",
+    "name": "undefined-name",
+    "noqa_row": 14,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-name"
+  },
+  {
+    "cell": null,
+    "code": "F821",
+    "end_location": {
+      "column": 31,
+      "row": 14
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\Model_Evaluation\\detailed_metrics_calculator.py",
+    "fix": null,
+    "location": {
+      "column": 29,
+      "row": 14
+    },
+    "message": "Undefined name `os`",
+    "name": "undefined-name",
+    "noqa_row": 14,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-name"
+  },
+  {
+    "cell": null,
+    "code": "F821",
+    "end_location": {
+      "column": 47,
+      "row": 14
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\Model_Evaluation\\detailed_metrics_calculator.py",
+    "fix": null,
+    "location": {
+      "column": 45,
+      "row": 14
+    },
+    "message": "Undefined name `os`",
+    "name": "undefined-name",
+    "noqa_row": 14,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-name"
+  },
+  {
+    "cell": null,
+    "code": "F821",
+    "end_location": {
+      "column": 20,
+      "row": 15
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\Model_Evaluation\\detailed_metrics_calculator.py",
+    "fix": null,
+    "location": {
+      "column": 18,
+      "row": 15
+    },
+    "message": "Undefined name `os`",
+    "name": "undefined-name",
+    "noqa_row": 15,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-name"
+  },
+  {
+    "cell": null,
+    "code": "F821",
+    "end_location": {
+      "column": 36,
+      "row": 15
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\Model_Evaluation\\detailed_metrics_calculator.py",
+    "fix": null,
+    "location": {
+      "column": 34,
+      "row": 15
+    },
+    "message": "Undefined name `os`",
+    "name": "undefined-name",
+    "noqa_row": 15,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-name"
+  },
+  {
+    "cell": null,
+    "code": "F821",
+    "end_location": {
+      "column": 18,
+      "row": 14
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\Model_Evaluation\\model_evaluator.py",
+    "fix": null,
+    "location": {
+      "column": 16,
+      "row": 14
+    },
+    "message": "Undefined name `os`",
+    "name": "undefined-name",
+    "noqa_row": 14,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-name"
+  },
+  {
+    "cell": null,
+    "code": "F821",
+    "end_location": {
+      "column": 31,
+      "row": 14
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\Model_Evaluation\\model_evaluator.py",
+    "fix": null,
+    "location": {
+      "column": 29,
+      "row": 14
+    },
+    "message": "Undefined name `os`",
+    "name": "undefined-name",
+    "noqa_row": 14,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-name"
+  },
+  {
+    "cell": null,
+    "code": "F821",
+    "end_location": {
+      "column": 47,
+      "row": 14
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\Model_Evaluation\\model_evaluator.py",
+    "fix": null,
+    "location": {
+      "column": 45,
+      "row": 14
+    },
+    "message": "Undefined name `os`",
+    "name": "undefined-name",
+    "noqa_row": 14,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-name"
+  },
+  {
+    "cell": null,
+    "code": "F821",
+    "end_location": {
+      "column": 20,
+      "row": 15
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\Model_Evaluation\\model_evaluator.py",
+    "fix": null,
+    "location": {
+      "column": 18,
+      "row": 15
+    },
+    "message": "Undefined name `os`",
+    "name": "undefined-name",
+    "noqa_row": 15,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-name"
+  },
+  {
+    "cell": null,
+    "code": "F821",
+    "end_location": {
+      "column": 36,
+      "row": 15
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\Model_Evaluation\\model_evaluator.py",
+    "fix": null,
+    "location": {
+      "column": 34,
+      "row": 15
+    },
+    "message": "Undefined name `os`",
+    "name": "undefined-name",
+    "noqa_row": 15,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-name"
+  },
+  {
+    "cell": null,
+    "code": "B006",
+    "end_location": {
+      "column": 51,
+      "row": 96
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\Model_Evaluation\\model_evaluator.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "None",
+          "end_location": {
+            "column": 51,
+            "row": 96
+          },
+          "location": {
+            "column": 41,
+            "row": 96
+          }
+        },
+        {
+          "content": "    if k_values is None:\n        k_values = [1, 5, 10]\n",
+          "end_location": {
+            "column": 1,
+            "row": 98
+          },
+          "location": {
+            "column": 1,
+            "row": 98
+          }
+        }
+      ],
+      "message": "Replace with `None`; initialize within function"
+    },
+    "location": {
+      "column": 41,
+      "row": 96
+    },
+    "message": "Do not use mutable data structures for argument defaults",
+    "name": "mutable-argument-default",
+    "noqa_row": 96,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/mutable-argument-default"
+  },
+  {
+    "cell": null,
+    "code": "B006",
+    "end_location": {
+      "column": 51,
+      "row": 46
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\Model_Evaluation\\proper_evaluator.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "None",
+          "end_location": {
+            "column": 51,
+            "row": 46
+          },
+          "location": {
+            "column": 41,
+            "row": 46
+          }
+        },
+        {
+          "content": "    if k_values is None:\n        k_values = [1, 5, 10]\n",
+          "end_location": {
+            "column": 1,
+            "row": 48
+          },
+          "location": {
+            "column": 1,
+            "row": 48
+          }
+        }
+      ],
+      "message": "Replace with `None`; initialize within function"
+    },
+    "location": {
+      "column": 41,
+      "row": 46
+    },
+    "message": "Do not use mutable data structures for argument defaults",
+    "name": "mutable-argument-default",
+    "noqa_row": 46,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/mutable-argument-default"
+  },
+  {
+    "cell": null,
+    "code": "F841",
+    "end_location": {
+      "column": 29,
+      "row": 118
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\Policy_Compliance\\policy_model_trainer_improved.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 32,
+            "row": 118
+          },
+          "location": {
+            "column": 9,
+            "row": 118
+          }
+        }
+      ],
+      "message": "Remove assignment to unused variable `X_test_misclassified`"
+    },
+    "location": {
+      "column": 9,
+      "row": 118
+    },
+    "message": "Local variable `X_test_misclassified` is assigned to but never used",
+    "name": "unused-variable",
+    "noqa_row": 118,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-variable"
+  },
+  {
+    "cell": null,
+    "code": "E722",
+    "end_location": {
+      "column": 19,
+      "row": 230
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\Policy_Compliance\\policy_predictor.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 230
+    },
+    "message": "Do not use bare `except`",
+    "name": "bare-except",
+    "noqa_row": 230,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/bare-except"
+  },
+  {
+    "cell": null,
+    "code": "E722",
+    "end_location": {
+      "column": 19,
+      "row": 247
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\Policy_Compliance\\policy_predictor.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 247
+    },
+    "message": "Do not use bare `except`",
+    "name": "bare-except",
+    "noqa_row": 247,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/bare-except"
+  },
+  {
+    "cell": null,
+    "code": "E722",
+    "end_location": {
+      "column": 19,
+      "row": 311
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\Policy_Compliance\\policy_predictor.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 311
+    },
+    "message": "Do not use bare `except`",
+    "name": "bare-except",
+    "noqa_row": 311,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/bare-except"
+  },
+  {
+    "cell": null,
+    "code": "E722",
+    "end_location": {
+      "column": 19,
+      "row": 326
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\Policy_Compliance\\policy_predictor.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 326
+    },
+    "message": "Do not use bare `except`",
+    "name": "bare-except",
+    "noqa_row": 326,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/bare-except"
+  },
+  {
+    "cell": null,
+    "code": "E722",
+    "end_location": {
+      "column": 19,
+      "row": 222
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\Policy_Compliance\\policy_predictor_updated.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 222
+    },
+    "message": "Do not use bare `except`",
+    "name": "bare-except",
+    "noqa_row": 222,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/bare-except"
+  },
+  {
+    "cell": null,
+    "code": "E722",
+    "end_location": {
+      "column": 19,
+      "row": 239
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\Policy_Compliance\\policy_predictor_updated.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 239
+    },
+    "message": "Do not use bare `except`",
+    "name": "bare-except",
+    "noqa_row": 239,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/bare-except"
+  },
+  {
+    "cell": null,
+    "code": "E722",
+    "end_location": {
+      "column": 19,
+      "row": 266
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\Policy_Compliance\\policy_predictor_updated.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 266
+    },
+    "message": "Do not use bare `except`",
+    "name": "bare-except",
+    "noqa_row": 266,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/bare-except"
+  },
+  {
+    "cell": null,
+    "code": "E722",
+    "end_location": {
+      "column": 19,
+      "row": 322
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\Policy_Compliance\\policy_predictor_updated.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 322
+    },
+    "message": "Do not use bare `except`",
+    "name": "bare-except",
+    "noqa_row": 322,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/bare-except"
+  },
+  {
+    "cell": null,
+    "code": "E722",
+    "end_location": {
+      "column": 19,
+      "row": 337
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\Policy_Compliance\\policy_predictor_updated.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 337
+    },
+    "message": "Do not use bare `except`",
+    "name": "bare-except",
+    "noqa_row": 337,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/bare-except"
+  },
+  {
+    "cell": null,
+    "code": "F841",
+    "end_location": {
+      "column": 15,
+      "row": 54
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\Testing\\verify_live_monitoring.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 18,
+            "row": 54
+          },
+          "location": {
+            "column": 5,
+            "row": 54
+          }
+        }
+      ],
+      "message": "Remove assignment to unused variable `validation`"
+    },
+    "location": {
+      "column": 5,
+      "row": 54
+    },
+    "message": "Local variable `validation` is assigned to but never used",
+    "name": "unused-variable",
+    "noqa_row": 54,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-variable"
+  },
+  {
+    "cell": null,
+    "code": "E722",
+    "end_location": {
+      "column": 19,
+      "row": 312
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\cave_monitor.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 312
+    },
+    "message": "Do not use bare `except`",
+    "name": "bare-except",
+    "noqa_row": 312,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/bare-except"
+  },
+  {
+    "cell": null,
+    "code": "E722",
+    "end_location": {
+      "column": 11,
+      "row": 316
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\cave_monitor.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 316
+    },
+    "message": "Do not use bare `except`",
+    "name": "bare-except",
+    "noqa_row": 316,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/bare-except"
+  },
+  {
+    "cell": null,
+    "code": "E722",
+    "end_location": {
+      "column": 15,
+      "row": 951
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\cave_monitor.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 951
+    },
+    "message": "Do not use bare `except`",
+    "name": "bare-except",
+    "noqa_row": 951,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/bare-except"
+  },
+  {
+    "cell": null,
+    "code": "F841",
+    "end_location": {
+      "column": 14,
+      "row": 198
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\cve_discovery.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 17,
+            "row": 198
+          },
+          "location": {
+            "column": 9,
+            "row": 198
+          }
+        }
+      ],
+      "message": "Remove assignment to unused variable `query`"
+    },
+    "location": {
+      "column": 9,
+      "row": 198
+    },
+    "message": "Local variable `query` is assigned to but never used",
+    "name": "unused-variable",
+    "noqa_row": 198,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-variable"
+  },
+  {
+    "cell": null,
+    "code": "E722",
+    "end_location": {
+      "column": 15,
+      "row": 24
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\shared folder\\bacnet_traffic.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 24
+    },
+    "message": "Do not use bare `except`",
+    "name": "bare-except",
+    "noqa_row": 24,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/bare-except"
+  },
+  {
+    "cell": null,
+    "code": "E722",
+    "end_location": {
+      "column": 15,
+      "row": 37
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\shared folder\\booster_traffic.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 37
+    },
+    "message": "Do not use bare `except`",
+    "name": "bare-except",
+    "noqa_row": 37,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/bare-except"
+  },
+  {
+    "cell": null,
+    "code": "E722",
+    "end_location": {
+      "column": 19,
+      "row": 314
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\shared folder\\cave_monitor.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 314
+    },
+    "message": "Do not use bare `except`",
+    "name": "bare-except",
+    "noqa_row": 314,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/bare-except"
+  },
+  {
+    "cell": null,
+    "code": "E722",
+    "end_location": {
+      "column": 11,
+      "row": 318
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\shared folder\\cave_monitor.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 318
+    },
+    "message": "Do not use bare `except`",
+    "name": "bare-except",
+    "noqa_row": 318,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/bare-except"
+  },
+  {
+    "cell": null,
+    "code": "E722",
+    "end_location": {
+      "column": 15,
+      "row": 860
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\shared folder\\cave_monitor.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 860
+    },
+    "message": "Do not use bare `except`",
+    "name": "bare-except",
+    "noqa_row": 860,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/bare-except"
+  },
+  {
+    "cell": null,
+    "code": "E722",
+    "end_location": {
+      "column": 19,
+      "row": 91
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\shared folder\\coordinator.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 91
+    },
+    "message": "Do not use bare `except`",
+    "name": "bare-except",
+    "noqa_row": 91,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/bare-except"
+  },
+  {
+    "cell": null,
+    "code": "E722",
+    "end_location": {
+      "column": 11,
+      "row": 42
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\shared folder\\discover_old.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 42
+    },
+    "message": "Do not use bare `except`",
+    "name": "bare-except",
+    "noqa_row": 42,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/bare-except"
+  },
+  {
+    "cell": null,
+    "code": "E722",
+    "end_location": {
+      "column": 15,
+      "row": 48
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\shared folder\\dnp3_traffic.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 48
+    },
+    "message": "Do not use bare `except`",
+    "name": "bare-except",
+    "noqa_row": 48,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/bare-except"
+  },
+  {
+    "cell": null,
+    "code": "E722",
+    "end_location": {
+      "column": 19,
+      "row": 200
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\shared folder\\final_tui.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 200
+    },
+    "message": "Do not use bare `except`",
+    "name": "bare-except",
+    "noqa_row": 200,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/bare-except"
+  },
+  {
+    "cell": null,
+    "code": "E722",
+    "end_location": {
+      "column": 11,
+      "row": 204
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\shared folder\\final_tui.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 204
+    },
+    "message": "Do not use bare `except`",
+    "name": "bare-except",
+    "noqa_row": 204,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/bare-except"
+  },
+  {
+    "cell": null,
+    "code": "E722",
+    "end_location": {
+      "column": 15,
+      "row": 309
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\shared folder\\final_tui.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 309
+    },
+    "message": "Do not use bare `except`",
+    "name": "bare-except",
+    "noqa_row": 309,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/bare-except"
+  },
+  {
+    "cell": null,
+    "code": "E722",
+    "end_location": {
+      "column": 15,
+      "row": 509
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\shared folder\\final_tui.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 509
+    },
+    "message": "Do not use bare `except`",
+    "name": "bare-except",
+    "noqa_row": 509,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/bare-except"
+  },
+  {
+    "cell": null,
+    "code": "E722",
+    "end_location": {
+      "column": 15,
+      "row": 27
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\shared folder\\hmi_traffic.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 27
+    },
+    "message": "Do not use bare `except`",
+    "name": "bare-except",
+    "noqa_row": 27,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/bare-except"
+  },
+  {
+    "cell": null,
+    "code": "E722",
+    "end_location": {
+      "column": 19,
+      "row": 107
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\shared folder\\live_comms.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 107
+    },
+    "message": "Do not use bare `except`",
+    "name": "bare-except",
+    "noqa_row": 107,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/bare-except"
+  },
+  {
+    "cell": null,
+    "code": "E722",
+    "end_location": {
+      "column": 11,
+      "row": 111
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\shared folder\\live_comms.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 111
+    },
+    "message": "Do not use bare `except`",
+    "name": "bare-except",
+    "noqa_row": 111,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/bare-except"
+  },
+  {
+    "cell": null,
+    "code": "E722",
+    "end_location": {
+      "column": 19,
+      "row": 201
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\shared folder\\new_tui.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 201
+    },
+    "message": "Do not use bare `except`",
+    "name": "bare-except",
+    "noqa_row": 201,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/bare-except"
+  },
+  {
+    "cell": null,
+    "code": "E722",
+    "end_location": {
+      "column": 11,
+      "row": 205
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\shared folder\\new_tui.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 205
+    },
+    "message": "Do not use bare `except`",
+    "name": "bare-except",
+    "noqa_row": 205,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/bare-except"
+  },
+  {
+    "cell": null,
+    "code": "E722",
+    "end_location": {
+      "column": 15,
+      "row": 331
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\shared folder\\new_tui.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 331
+    },
+    "message": "Do not use bare `except`",
+    "name": "bare-except",
+    "noqa_row": 331,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/bare-except"
+  },
+  {
+    "cell": null,
+    "code": "E722",
+    "end_location": {
+      "column": 11,
+      "row": 49
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\shared folder\\newdiscover.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 49
+    },
+    "message": "Do not use bare `except`",
+    "name": "bare-except",
+    "noqa_row": 49,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/bare-except"
+  },
+  {
+    "cell": null,
+    "code": "E722",
+    "end_location": {
+      "column": 15,
+      "row": 37
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\shared folder\\reservoir_traffic.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 37
+    },
+    "message": "Do not use bare `except`",
+    "name": "bare-except",
+    "noqa_row": 37,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/bare-except"
+  },
+  {
+    "cell": null,
+    "code": "F841",
+    "end_location": {
+      "column": 20,
+      "row": 90
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\shared folder\\risk_scorer_v2.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 23,
+            "row": 90
+          },
+          "location": {
+            "column": 9,
+            "row": 90
+          }
+        }
+      ],
+      "message": "Remove assignment to unused variable `alert_count`"
+    },
+    "location": {
+      "column": 9,
+      "row": 90
+    },
+    "message": "Local variable `alert_count` is assigned to but never used",
+    "name": "unused-variable",
+    "noqa_row": 90,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-variable"
+  },
+  {
+    "cell": null,
+    "code": "F841",
+    "end_location": {
+      "column": 18,
+      "row": 91
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\shared folder\\risk_scorer_v2.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 21,
+            "row": 91
+          },
+          "location": {
+            "column": 9,
+            "row": 91
+          }
+        }
+      ],
+      "message": "Remove assignment to unused variable `alert_sev`"
+    },
+    "location": {
+      "column": 9,
+      "row": 91
+    },
+    "message": "Local variable `alert_sev` is assigned to but never used",
+    "name": "unused-variable",
+    "noqa_row": 91,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-variable"
+  },
+  {
+    "cell": null,
+    "code": "E722",
+    "end_location": {
+      "column": 19,
+      "row": 135
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\shared folder\\tui_pipeline.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 135
+    },
+    "message": "Do not use bare `except`",
+    "name": "bare-except",
+    "noqa_row": 135,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/bare-except"
+  },
+  {
+    "cell": null,
+    "code": "E722",
+    "end_location": {
+      "column": 11,
+      "row": 139
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\shared folder\\tui_pipeline.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 139
+    },
+    "message": "Do not use bare `except`",
+    "name": "bare-except",
+    "noqa_row": 139,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/bare-except"
+  },
+  {
+    "cell": null,
+    "code": "E722",
+    "end_location": {
+      "column": 15,
+      "row": 229
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\shared folder\\tui_pipeline.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 229
+    },
+    "message": "Do not use bare `except`",
+    "name": "bare-except",
+    "noqa_row": 229,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/bare-except"
+  },
+  {
+    "cell": null,
+    "code": "E722",
+    "end_location": {
+      "column": 15,
+      "row": 33
+    },
+    "filename": "A:\\LATEST_FYP_MIDEVAL\\FYP\\shared folder\\waterquality_traffic.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 33
+    },
+    "message": "Do not use bare `except`",
+    "name": "bare-except",
+    "noqa_row": 33,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/bare-except"
+  }
+]

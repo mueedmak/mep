@@ -1,0 +1,11 @@
+{
+  "command": "python Database/backup_service.py --verify-restore",
+  "local_verification_date": "2026-12-03",
+  "timezone": "Asia/Karachi",
+  "backup": ".local/backups/20261202T193415-04d14d51.dump.enc",
+  "encrypted": "AES-256-GCM",
+  "verified": true,
+  "restored_counts": {"assets": 15, "vulnerabilities": 187, "policy_compliance": 15},
+  "production_modified": false,
+  "method": "Captured successful command result after clean-restore fix; randomly named disposable database removed by checker"
+}

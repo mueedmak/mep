@@ -1,0 +1,12 @@
+{
+  "name": "cave-ot-quality-tools",
+  "private": true,
+  "description": "Development-only formatting for owned dashboard assets and browser checks.",
+  "scripts": {
+    "format:check": "prettier --check \"Dashboard/static/{session,readability}.js\" \"Dashboard/static/{base,readability}.css\" \"Dashboard/static/pages/*.js\" \"Testing/*.js\" \"tests/ui/*.js\"",
+    "format": "prettier --write \"Dashboard/static/{session,readability}.js\" \"Dashboard/static/{base,readability}.css\" \"Dashboard/static/pages/*.js\" \"Testing/*.js\" \"tests/ui/*.js\""
+  },
+  "devDependencies": {
+    "prettier": "3.6.2"
+  }
+}

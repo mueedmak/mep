@@ -1,0 +1,218 @@
+{% extends "base.html" %}
+{% block title %}Attack Paths{% endblock %}
+{% block page_heading %}Attack Path Analysis{% endblock %}
+{% block content %}
+    <p style="color:var(--text-muted)">
+        Potential paths under configured testbed topology and bidirectional reachability assumptions. These paths do not prove an exploit chain or an active compromise.
+    </p>
+    <div class="section-heading">
+        <i class="bi bi-diagram-3-fill" style="color:var(--accent-red)"></i>
+        Lateral Movement Risk — Dijkstra Attack Path Analysis
+    </div>
+    <!-- Stat cards -->
+    <div class="row g-3 mb-4">
+        <div class="col-12 col-md-4">
+            <div class="stat-card cyan">
+                <div class="stat-label">Total Paths</div>
+                <div class="stat-value cyan" id="ap-total">—</div>
+                <div class="stat-sub" id="ap-total-sub">computed entry→target routes</div>
+                <i class="bi bi-diagram-3 stat-icon" style="color:var(--accent-cyan)"></i>
+            </div>
+        </div>
+        <div class="col-12 col-md-4">
+            <div class="stat-card red">
+                <div class="stat-label">Highest-Risk Entry Point</div>
+                <div class="stat-value red"
+                     id="ap-entry"
+                     style="font-size:18px;
+                            padding-top:6px">—</div>
+                <div class="stat-sub" id="ap-entry-sub">lowest cost path origin</div>
+                <i class="bi bi-box-arrow-in-right stat-icon"
+                   style="color:var(--accent-red)"></i>
+            </div>
+        </div>
+        <div class="col-12 col-md-4">
+            <div class="stat-card orange">
+                <div class="stat-label">Most Reached OT Target</div>
+                <div class="stat-value orange"
+                     id="ap-target"
+                     style="font-size:18px;
+                            padding-top:6px">—</div>
+                <div class="stat-sub" id="ap-target-sub">most reached OT asset</div>
+                <i class="bi bi-bullseye stat-icon" style="color:var(--accent-orange)"></i>
+            </div>
+        </div>
+    </div>
+    <!-- Force-directed graph panel -->
+    <div class="panel mb-4">
+        <div class="panel-header">
+            <span class="panel-title">
+                <i class="bi bi-share-fill"
+                   style="color:var(--accent-cyan);
+                          margin-right:6px"></i>
+                Potential Routes — Entry Points to OT Targets
+            </span>
+            <span id="ap-graph-status"
+                  style="font-family:'Share Tech Mono',monospace;
+                         font-size:11px;
+                         color:var(--text-muted)">LOADING...</span>
+        </div>
+        <div class="panel-body" style="padding:0;position:relative">
+            <div style="padding:12px 18px;
+                        font-family:'Share Tech Mono',monospace;
+                        font-size:11px;
+                        color:var(--text-muted)">
+                <span style="color:var(--accent-cyan)">● ENTRY</span> · <span style="color:var(--accent-red)">● TARGET</span> · red arrows follow computed routes · grey lines show assumed connections
+            </div>
+            <!-- graph-zoom-controls is a SIBLING of graph-container, not nested inside
+             it — renderGraph() does container.innerHTML='' on every refresh, which
+             would otherwise destroy these buttons (and did, until this was fixed). -->
+            <div id="graph-zoom-controls"
+                 style="position:absolute;
+                        bottom:12px;
+                        right:12px;
+                        display:none;
+                        flex-direction:column;
+                        gap:4px;
+                        z-index:10">
+                <button onclick="graphZoomBy(1.3)" title="Zoom in" class="graph-zoom-btn">+</button>
+                <button onclick="graphZoomBy(1/1.3)" title="Zoom out" class="graph-zoom-btn">−</button>
+                <button onclick="graphZoomReset()"
+                        title="Reset view"
+                        class="graph-zoom-btn"
+                        style="font-size:11px">⟲</button>
+            </div>
+            <!-- D3 graph — populated by task 9.2 -->
+            <div id="graph-container"
+                 style="width:100%;
+                        height:500px;
+                        background:var(--bg-dark);
+                        display:flex;
+                        align-items:center;
+                        justify-content:center;
+                        color:var(--text-muted);
+                        font-family:'Share Tech Mono',monospace;
+                        font-size:12px">
+                <span id="graph-placeholder">
+                    <span class="ot-spinner" style="margin-right:10px"></span>
+                    INITIALISING GRAPH ENGINE...
+                </span>
+            </div>
+        </div>
+    </div>
+    <style>
+        .graph-zoom-btn {
+            width: 30px;
+            height: 30px;
+            background: rgba(10, 14, 20, 0.9);
+            border: 1px solid var(--accent-cyan);
+            color: var(--accent-cyan);
+            border-radius: 4px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 16px;
+            line-height: 1;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .graph-zoom-btn:hover {
+            background: rgba(0, 212, 255, 0.2);
+        }
+    </style>
+    <!-- Hover tooltip fallback detail panel (Requirement 7.4) -->
+    <div class="panel mb-4" id="detail-panel">
+        <div class="panel-header">
+            <span class="panel-title">Node Detail</span>
+            <span style="font-family:'Share Tech Mono',monospace;
+                         font-size:11px;
+                         color:var(--text-muted)">HOVER A NODE TO INSPECT — STATIC FALLBACK</span>
+        </div>
+        <div class="panel-body" id="detail-panel-body">
+            <div style="color:var(--text-muted);
+                        font-family:'Share Tech Mono',monospace;
+                        font-size:12px;
+                        text-align:center;
+                        padding:16px">
+                Select a node in the graph above to view device details.
+            </div>
+        </div>
+    </div>
+    <!-- Ranked path table panel -->
+    <div class="panel">
+        <div class="panel-header">
+            <span class="panel-title" style="color:var(--accent-red)">
+                <i class="bi bi-sort-numeric-up"></i> Ranked Attack Paths
+            </span>
+            <span id="ap-table-count"
+                  style="font-family:'Share Tech Mono',monospace;
+                         font-size:11px;
+                         color:var(--text-muted)"></span>
+        </div>
+        <!-- Path table — populated by task 9.4 -->
+        <div id="path-table-container" style="overflow-x:auto">
+            <div id="path-table-loading" class="text-center py-4">
+                <div class="ot-spinner"></div>
+            </div>
+            <!-- Ranked table injected here by loadPathTable() -->
+        </div>
+    </div>
+{% endblock %}
+{% block scripts %}
+    <script src="/static/pages/attack_paths.js"></script>
+    <!-- D3.js v7 from CDN (Requirement 7.1) -->
+    <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+    <!-- Floating tooltip element (Requirement 7.4) -->
+    <div id="ap-tooltip"
+         style="position:fixed;
+                pointer-events:none;
+                display:none;
+                background:rgba(10,14,20,0.95);
+                border:1px solid var(--accent-cyan);
+                border-radius:6px;
+                padding:10px 14px;
+                font-family:'Share Tech Mono',monospace;
+                font-size:12px;
+                color:var(--text-primary);
+                z-index:9999;
+                box-shadow:0 0 16px rgba(0,212,255,0.25);
+                min-width:190px;
+                line-height:1.8"></div>
+    <style>
+        /* Highest-risk row highlight (Requirement 7.6) */
+        .table-danger-ot {
+            background: rgba(255, 51, 85, 0.07) !important;
+            border-left: 3px solid var(--accent-red);
+        }
+
+        .table-danger-ot:hover {
+            background: rgba(255, 51, 85, 0.12) !important;
+        }
+
+        /* Pulse animation for attacked nodes — is_attacked == 1 (Requirement 7.2) */
+        @keyframes ap-pulse {
+            0% {
+                opacity: 0.6;
+                r: 0;
+            }
+
+            50% {
+                opacity: 0.3;
+            }
+
+            100% {
+                opacity: 0;
+                r: 1;
+            }
+        }
+
+        .ap-pulse-ring {
+            animation: ap-pulse 1.8s ease-out infinite;
+            transform-origin: center;
+        }
+
+        /* Outer glow on the main circle for attacked nodes */
+        .ap-node-attacked circle:not(.ap-pulse-ring) {
+            filter: drop-shadow(0 0 6px #ff3355) drop-shadow(0 0 12px rgba(255, 51, 85, 0.5));
+        }
+    </style>
+{% endblock %}

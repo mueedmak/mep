@@ -1,0 +1,18 @@
+{
+  "verified": true,
+  "mode": "Real LLM call; deliberately synthetic asset and CVE; disposable PostgreSQL schema",
+  "production_records_changed": false,
+  "evidence_saved": true,
+  "model": "qwen/qwen3.8-27b",
+  "summary_words": 69,
+  "gatekeeper_verdict": "ALLOW",
+  "review_http_status": 200,
+  "decision_audit_rows": 1,
+  "recommendation": "Verify with Demo Vendor whether a firmware update or security advisory exists for CVE-2099-9999 on firmware 1.0, as no patch is provided in the evidence. If no patch is available, implement compensating controls by segmenting the Modbus port 502 traffic to restrict access to authorized engineering workstations only. Schedule a tested maintenance window to apply any verified vendor fix or configuration changes, ensuring a rollback plan is in place.",
+  "rationale": "The CVE description explicitly states that no real vendor patch or fixed firmware version is supplied. Therefore, the primary action is to verify the existence of a vendor advisory. Since the device is in a critical OT zone with high criticality, compensating segmentation is required to mitigate risk while awaiting a potential patch. The plant policy mandates a tested maintenance window and rollback preparation for any changes.",
+  "ot_safety_note": "Ensure that any segmentation changes or firmware updates do not interrupt critical water treatment processes. Coordinate with process owners to verify that Modbus communication interruptions during the maintenance window will not cause unsafe process states or alarms.",
+  "cited_references": [
+    "CVE-2099-9999",
+    "caveot://plant-policy/maintenance"
+  ]
+}

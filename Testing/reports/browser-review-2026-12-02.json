@@ -1,0 +1,20 @@
+{
+  "reviewed": [
+    {
+      "page": "evidence",
+      "title": "CAVE-OT — Evidence review",
+      "body_has_content": true
+    },
+    {
+      "page": "remediation",
+      "title": "CAVE-OT — Remediation Advisor",
+      "body_has_content": true
+    },
+    {
+      "page": "attack_paths",
+      "title": "CAVE-OT — Attack Paths",
+      "body_has_content": true
+    }
+  ],
+  "uncaught_browser_exceptions": []
+}

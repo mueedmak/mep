@@ -1,0 +1,106 @@
+
+\documentclass{fast-nuces-bs}
+
+% Required Packages
+\usepackage{longtable}
+\usepackage{mathptmx} % Times Roman font
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta, shapes.geometric}
+\usepackage{tikz-uml}
+\usepackage{tabularx}
+\usepackage{placeins}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{titlesec}
+
+% Document Spacing
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{15pt}
+
+\titlespacing*{\chapter}{0pt}{-10pt}{12pt}
+\titlespacing*{\section}{0pt}{10pt}{5pt}
+\titlespacing*{\subsection}{0pt}{8pt}{4pt}
+
+% Float Spacing
+\setlength{\textfloatsep}{8pt}
+\setlength{\intextsep}{8pt}
+\setlength{\floatsep}{8pt}
+
+% Header Spacing
+\setlength{\headheight}{14pt}
+
+% Hyperref Settings
+% The FAST template may load hyperref itself.
+% Configure it without loading the package again.
+\hypersetup{hidelinks}
+
+% Information about the Thesis
+% -----------------------------------------------------------------------------
+
+\department{Department of Cyber Security and Software Engineering}
+\faculty{Computer Science}
+
+\degreeyear{2026}
+\degreemonth{December}
+\degreename{Computer Science}
+\campuscity{Islamabad}
+
+% Student Information
+\authorone{Amna Asif}{22I-8777}
+\authortwo{Abdul Mueed Malik}{22I-1622}
+\authorthree{M. Nameer Khan}{22I-1695}
+
+% Supervisor Information
+\supervisor{Dr. Subhanullah}
+\sessionduration{2022-2026}
+
+% Department Information
+\deanname{Dean Name}
+\directorname{Director Name}
+\hodname{Head of Cyber Security and Software Engineering}
+\fypcoordinatorname{FYP Coordinator Name}
+
+% Thesis Title
+\title{S26-063-D-CAVE-OT\vspace{0.5cm}
+
+Context-Aware Vulnerability Engine for Industrial IT/OT Networks}
+
+% -----------------------------------------------------------------------------
+
+\begin{document}
+\raggedbottom
+% Acknowledgements (optional)
+%\begin{acknowledgements}
+% Your acknowledgements here
+%\end{acknowledgements}
+
+% Abstract (optional)
+%\begin{abstract}
+% Your abstract here
+%\end{abstract}
+
+% Chapters
+\include{sections/chapter1}
+\include{sections/chapter2}
+\include{sections/chapter3}
+\include{sections/chapter4}
+\include{sections/conclusions}
+
+% References
+\clearpage
+\addcontentsline{toc}{chapter}{References}
+
+\begingroup
+\small
+\linespread{0.92}\selectfont
+\bibliographystyle{IEEEtran}
+\bibliography{bib}
+\endgroup
+
+% Appendix
+\input{appendix}
+
+\end{document}

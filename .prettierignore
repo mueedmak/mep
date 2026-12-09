@@ -1,0 +1,11 @@
+# Third-party distributions retain upstream formatting and license notices.
+Dashboard/static/bootstrap*
+Dashboard/static/chart.min.js
+Dashboard/static/fonts/
+.local/
+node_modules/
+Datasets/
+NVD_Data/
+model/
+# Jinja templates contain server expressions; do not run a plain HTML parser.
+Dashboard/templates/

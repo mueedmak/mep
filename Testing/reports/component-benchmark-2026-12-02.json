@@ -1,0 +1,23 @@
+{
+  "input_type": "Synthetic component benchmark, not live throughput or detection accuracy",
+  "scoring_operations_per_second": 9377.97,
+  "scoring_target_50_per_second_met": true,
+  "graphs": [
+    {
+      "assets": 100,
+      "seconds": 0.1056,
+      "paths": 20,
+      "max_hops": 7,
+      "target_seconds": 8,
+      "target_met": true
+    },
+    {
+      "assets": 500,
+      "seconds": 0.433,
+      "paths": 20,
+      "max_hops": 7,
+      "target_seconds": 15,
+      "target_met": true
+    }
+  ]
+}

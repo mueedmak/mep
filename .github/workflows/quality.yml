@@ -1,0 +1,51 @@
+name: Source quality and regression
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: cave_ot
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: disposable-ci-password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d cave_ot"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      CAVE_OT_DB_HOST: localhost
+      CAVE_OT_DB_NAME: cave_ot
+      CAVE_OT_DB_USER: postgres
+      CAVE_OT_DB_PASSWORD: disposable-ci-password
+      CAVE_OT_AUTH_REQUIRED: "0"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: python -m pip install -r requirements-dev.txt
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: python tools/check_quality.py --with-db --report Testing/reports/ci-regression.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: regression-results
+          path: Testing/reports/ci-regression.xml

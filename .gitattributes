@@ -1,0 +1,9 @@
+# Keep source formatting stable across Windows development and Linux CI.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.png binary
+*.jpg binary
+*.pdf binary
+*.docx binary
+*.woff binary
+*.woff2 binary

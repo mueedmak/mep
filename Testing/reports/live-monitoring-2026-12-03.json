@@ -1,0 +1,26 @@
+{
+  "verified": true,
+  "fresh_cycle_ids": [
+    "ed2547a504334d598a9f15a9ded021b3",
+    "0b9277b2365f45c08ab3cf951165b6f7"
+  ],
+  "discovered_assets": 15,
+  "candidate_cves": 187,
+  "real_ids_events": 78304,
+  "database": {
+    "assets": 15,
+    "vulnerabilities": 187,
+    "alerts": 49,
+    "policy_compliance": 15,
+    "active_assets": 15
+  },
+  "api_statuses": {
+    "/api/summary": 200,
+    "/api/assets": 200,
+    "/api/alerts": 200,
+    "/api/policy/assets": 200,
+    "/api/attack_paths": 200
+  },
+  "rule_validation": "PASS",
+  "backend": "Configured installed container engine"
+}
