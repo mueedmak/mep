@@ -32,15 +32,45 @@
         </div>
     </div>
     <!-- Alerts table -->
+    <style>
+        .al-sortable { cursor:pointer; user-select:none; white-space:nowrap }
+        .al-sortable:hover { color:var(--accent-cyan) }
+        .al-sortable[aria-sort="ascending"]::after { content:" ▲"; color:var(--accent-cyan); font-size:9px }
+        .al-sortable[aria-sort="descending"]::after { content:" ▼"; color:var(--accent-cyan); font-size:9px }
+        #al-sort { font-family:'Share Tech Mono',monospace; font-size:11px; letter-spacing:1px; color:var(--accent-cyan); background:rgba(0,212,255,0.08); border:1px solid var(--accent-cyan); border-radius:2px; padding:5px 10px; min-height:0; outline:none; cursor:pointer }
+        #al-sort:hover, #al-sort:focus { background:rgba(0,212,255,0.15) }
+        #al-sort option { background:var(--bg-panel); color:var(--text-primary) }
+        .al-sig { background:none; border:0; padding:0; text-align:left; color:var(--text-primary); font-size:13px; font-weight:600; cursor:pointer }
+        .al-sig:hover, .al-sig:focus-visible { color:var(--accent-cyan); text-decoration:underline dotted; outline:none }
+        #alert-detail { max-width:680px; width:calc(100% - 32px); max-height:85vh; overflow:auto; border:1px solid var(--border); border-radius:5px; background:var(--bg-panel); color:var(--text-primary); padding:22px }
+        #alert-detail::backdrop { background:rgba(0,0,0,.75) }
+        #alert-detail h4 { font-family:'Share Tech Mono',monospace; font-size:11px; letter-spacing:1px; color:var(--accent-cyan); text-transform:uppercase; margin:18px 0 8px }
+        #alert-detail ul { margin:0; padding-left:18px; font-size:13px; line-height:1.6 }
+        #alert-detail table { width:100%; font-size:12px }
+        #alert-detail table td { padding:4px 8px 4px 0 !important; vertical-align:top; font-size:13px !important; line-height:1.45 !important }
+        #alert-detail table td:first-child { font-size:11px !important; color:var(--text-muted); width:38%; font-family:'Share Tech Mono',monospace; font-size:11px }
+        #alert-detail pre { white-space:pre-wrap; word-break:break-all; background:var(--bg-dark); border:1px solid var(--border); border-radius:2px; padding:10px; font-size:11px; color:var(--text-primary); margin:0 }
+        .ad-note { font-size:12px; color:var(--text-muted); margin-top:14px }
+    </style>
     <div class="panel">
         <div class="panel-header">
             <span class="panel-title">Alert Feed</span>
-            <button class="btn-ot"
-                    onclick="refreshAlerts()"
-                    style="font-size:11px;
-                           padding:5px 14px">
-                <i class="bi bi-arrow-clockwise"></i> REFRESH
-            </button>
+            <div style="display:flex;gap:8px;align-items:center">
+                <label for="al-sort" style="font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--text-muted)">SORT</label>
+                <select id="al-sort" aria-label="Sort alerts">
+                    <option value="detected">DETECTED</option>
+                    <option value="severity">SEVERITY</option>
+                    <option value="zone">ZONE</option>
+                    <option value="protocol">PROTOCOL</option>
+                </select>
+                <button class="btn-ot" id="al-dir" type="button" style="font-size:11px;padding:5px 10px" aria-label="Toggle sort direction">▼</button>
+                <button class="btn-ot"
+                        onclick="refreshAlerts()"
+                        style="font-size:11px;
+                               padding:5px 14px">
+                    <i class="bi bi-arrow-clockwise"></i> REFRESH
+                </button>
+            </div>
         </div>
         <div id="alerts-loading" class="text-center py-5">
             <div class="ot-spinner" style="width:32px;height:32px;border-width:3px"></div>
@@ -63,23 +93,32 @@
                 <table class="ot-table">
                     <thead>
                         <tr>
-                            <th>Severity</th>
+                            <th class="al-sortable" data-sort="severity">Severity</th>
                             <th>Signature</th>
                             <th>Asset</th>
-                            <th>Zone</th>
-                            <th>Protocol</th>
+                            <th class="al-sortable" data-sort="zone">Zone</th>
+                            <th class="al-sortable" data-sort="protocol">Protocol</th>
                             <th>Source</th>
                             <th>Destination</th>
                             <th>Signature evidence</th>
                             <th>Count</th>
-                            <th>Detected</th>
+                            <th class="al-sortable" data-sort="detected">Detected</th>
                         </tr>
                     </thead>
-                    <tbody id="alerts-tbody">
-                    </tbody>
+                    <tbody id="alerts-tbody"></tbody>
                 </table>
             </div>
         </div>
     </div>
+    <dialog id="alert-detail" aria-labelledby="ad-title">
+        <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start">
+            <div>
+                <div style="font-size:15px;font-weight:600" id="ad-title">Alert</div>
+                <div id="ad-sub" style="font-size:11px;color:var(--text-muted);margin-top:4px"></div>
+            </div>
+            <button class="btn-ot" type="button" onclick="closeAlertDetail()" style="font-size:11px;padding:4px 10px" aria-label="Close">✕</button>
+        </div>
+        <div id="ad-body"></div>
+    </dialog>
 {% endblock %}
 {% block scripts %}<script src="/static/pages/alerts.js"></script>{% endblock %}

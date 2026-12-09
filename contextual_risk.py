@@ -3,7 +3,7 @@ Full v3.1 vectors permit Environmental scoring. Legacy records retain their
 reported CVSS; missing vectors/CIA are never reverse-engineered.
 """
 
-from cvss31 import calculate
+from cvss31 import IMPACT, calculate, parse
 from risk_policy import (
     ANOMALY_MAX_POINTS,
     CRITICALITY_FLOOR,
@@ -19,6 +19,24 @@ from validation import number
 
 VERSION = "cave-ot-3"
 SEVERITY_WEIGHT = IDS_SEVERITY_WEIGHT
+
+
+def _cvss30_impacts(vector):
+    """C/I/A weights from a CVSS v3.0 vector, or None.
+
+    v3.0 and v3.1 share the metric grammar and the N/L/H impact weights
+    (0 / 0.22 / 0.56), so the strict v3.1 parser validates the vector. Only the
+    impact weights are taken; severity stays the reported score because the
+    Environmental equations are v3.1-specific. CVSS v2 is not mapped: its
+    weights (0.275 / 0.660) differ.
+    """
+    if not isinstance(vector, str) or not vector.startswith("CVSS:3.0/"):
+        return None
+    try:
+        metrics = parse("CVSS:3.1/" + vector[len("CVSS:3.0/") :])
+    except ValueError:
+        return None
+    return tuple(IMPACT[metrics[k]] for k in ("C", "I", "A"))
 
 
 def get_risk_tier(score):
@@ -74,6 +92,8 @@ def score_details(
             reason = "Invalid CVSS vector or requirements; reported CVSS retained: " + str(e)
     impacts = standard["impacts"] if standard else cia_lookup.get(cve.get("cve_id"))
     source = "cvss_vector" if standard else "db" if impacts is not None else "unknown"
+    if impacts is None and (v30 := _cvss30_impacts(vector)) is not None:
+        impacts, source = v30, "cvss30_vector"
     if impacts is not None:
         if len(impacts) != 3:
             raise ValueError("CIA lookup requires three impacts")

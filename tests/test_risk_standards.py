@@ -289,3 +289,42 @@ def test_risk_provenance_survives_database_ingestion():
     assert params["score_version"] == "cave-ot-3"
     assert json.loads(params["risk_evidence"])["cvss_environmental"] is None
     assert params["priority_total"] == 7
+
+
+def test_cvss30_vector_supplies_cia_weights_only():
+    from contextual_risk import score_details
+
+    r = score_details(
+        {
+            "cve_id": "CVE-2018-15388",
+            "cvss": 8.6,
+            "epss": 0,
+            "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:C/C:N/I:N/A:H",
+        },
+        0.5,
+        {},
+    )
+    assert (r["c_impact"], r["i_impact"], r["a_impact"]) == (0.0, 0.0, 0.56)
+    assert r["cia_source"] == "cvss30_vector"
+    # Severity is still the reported score: no v3.1 Environmental result.
+    assert r["cvss_environmental"] is None
+
+
+def test_cvss2_vector_leaves_cia_unknown():
+    from contextual_risk import score_details
+
+    r = score_details(
+        {"cve_id": "CVE-2005-4499", "cvss": 7.5, "epss": 0, "cvss_vector": "AV:N/AC:L/Au:N/C:P/I:P/A:P"},
+        0.5,
+        {},
+    )
+    assert r["c_impact"] is None and r["cia_source"] == "unknown"
+
+
+def test_malformed_cvss30_vector_is_ignored():
+    from contextual_risk import score_details
+
+    r = score_details(
+        {"cve_id": "X", "cvss": 5, "epss": 0, "cvss_vector": "CVSS:3.0/AV:N/C:Q"}, 0.5, {}
+    )
+    assert r["c_impact"] is None

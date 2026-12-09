@@ -1,9 +1,10 @@
 // Remediation page behavior; shared helpers are provided by base.js.
 let rmRecs = [];
 let rmPollTimer = null;
-let rmLoaded = false;
+let rmRecommendationRequest = 0;
+const rmDecisionDrafts = new Map();
 
-// Only fetch data when scan is running
+// Saved recommendations remain reviewable even while monitoring is stopped.
 loadAll();
 CaveOT.onScanState((running, changed) => {
   if (running && changed) {
@@ -61,21 +62,32 @@ function gatekeeperReasonShort(rec) {
   return first.length > 90 ? first.slice(0, 90) + '…' : first;
 }
 
+// Blocked and historical advice are hidden unless their toggles are on.
+function recommendationsUrl() {
+  const params = new URLSearchParams();
+  if (document.getElementById('rm-show-blocked').checked) params.set('show_blocked', '1');
+  if (document.getElementById('rm-show-history').checked) params.set('show_historical', '1');
+  const query = params.toString();
+  return '/api/remediation/' + (query ? '?' + query : '');
+}
+
 async function loadRecommendations() {
+  const request = ++rmRecommendationRequest;
+  rememberDecisionDrafts();
   document.getElementById('rm-rec-loading').style.display = 'block';
   document.getElementById('rm-rec-wrap').style.display = 'none';
-  const showBlocked = document.getElementById('rm-show-blocked').checked;
   try {
-    const r = await fetch('/api/remediation/' + (showBlocked ? '?show_blocked=1' : ''));
+    const r = await fetch(recommendationsUrl());
     const data = await r.json();
+    if (request !== rmRecommendationRequest) return;
 
     // API returned an error object instead of an array
-    if (!Array.isArray(data)) {
+    if (!r.ok || !Array.isArray(data)) {
       document.getElementById('rm-rec-loading').style.display = 'none';
       document.getElementById('rm-rec-wrap').style.display = 'block';
       document.getElementById('rm-rec-tbody').innerHTML =
         `<tr><td colspan="7" class="text-center py-4" style="color:var(--accent-red);font-family:'Share Tech Mono',monospace;font-size:12px">
-                    ERROR: ${data.error || 'Unknown server error'}</td></tr>`;
+                    ERROR: ${escapeHtml(data.error || 'Unknown server error')}</td></tr>`;
       return;
     }
 
@@ -95,23 +107,53 @@ async function loadRecommendations() {
     document.getElementById('rm-blocked-sub').textContent = blocked + ' blocked by gatekeeper';
     document.getElementById('rm-pending').textContent = pending;
     document.getElementById('rm-approved').textContent = approved;
-    document.getElementById('rm-rejected-sub').textContent =
-      rmRecs.length - current.length + ' historical / stale records';
+    const hiddenHistory = Number(r.headers.get('X-Historical-Hidden') || 0);
+    const needsRegeneration = rmRecs.filter((x) => !x.historical && x.evidence_stale).length;
+    document.getElementById('rm-rejected-sub').textContent = hiddenHistory
+      ? `${hiddenHistory} historical records hidden`
+      : `${rmRecs.length - current.length} historical / stale records`;
+    if (needsRegeneration)
+      document.getElementById('rm-rejected-sub').textContent += ` · ${needsRegeneration} need regeneration`;
     document.getElementById('rm-blocked').textContent = blocked;
 
     const tbody = document.getElementById('rm-rec-tbody');
+    // Capture edits made while the request was in flight, before replacing rows.
+    rememberDecisionDrafts();
+    const expanded = Array.from(tbody.querySelectorAll('tr[id^="detail-"]'))
+      .filter((row) => row.style.display !== 'none')
+      .map((row) => row.id);
     if (!rmRecs.length) {
       tbody.innerHTML = `<tr><td colspan="7" class="text-center py-4" style="color:var(--text-muted);font-family:'Share Tech Mono',monospace;font-size:12px">No recommendations yet. Confirm CVE applicability before generation; policy actions are available in the evidence review.</td></tr>`;
       return;
     }
     tbody.innerHTML = rmRecs.map((rec) => renderRow(rec)).join('');
+    for (const field of tbody.querySelectorAll('textarea[id^="decision-note-"]')) {
+      field.value = rmDecisionDrafts.get(field.id) || '';
+    }
+    for (const id of expanded) {
+      const row = document.getElementById(id);
+      if (row) row.style.display = 'table-row';
+    }
+    const pendingIds = new Set(
+      rmRecs.filter((rec) => rec.status === 'PENDING').map((rec) => 'decision-note-' + rec.id),
+    );
+    for (const id of rmDecisionDrafts.keys()) {
+      if (!pendingIds.has(id)) rmDecisionDrafts.delete(id);
+    }
   } catch (e) {
+    if (request !== rmRecommendationRequest) return;
     console.error('Recommendations error:', e);
     document.getElementById('rm-rec-loading').style.display = 'none';
     document.getElementById('rm-rec-wrap').style.display = 'block';
     document.getElementById('rm-rec-tbody').innerHTML =
       `<tr><td colspan="7" class="text-center py-4" style="color:var(--accent-red);font-family:'Share Tech Mono',monospace;font-size:12px">
-                NETWORK ERROR — ${e.message}</td></tr>`;
+                NETWORK ERROR — ${escapeHtml(e.message)}</td></tr>`;
+  }
+}
+
+function rememberDecisionDrafts() {
+  for (const field of document.querySelectorAll('#rm-rec-tbody textarea[id^="decision-note-"]')) {
+    rmDecisionDrafts.set(field.id, field.value);
   }
 }
 
@@ -122,7 +164,9 @@ function renderRow(rec) {
       : rec.recommendation;
   const decided = rec.status !== 'PENDING';
   const historical = rec.evidence_stale || !rec.evidence_fingerprint;
-  const decisionCell = historical
+  const decisionCell = rec.historical
+    ? `<span style="color:var(--text-muted);font-size:11px">Historical — this CVE is no longer a confirmed finding on the device</span>`
+    : historical
     ? `<span style="color:var(--accent-orange)">Revalidation required</span><button class="btn-ot" onclick="generateOne(${rec.asset_id},'${escapeHtml(rec.cve_id)}',this,true)">REGENERATE</button>`
     : decided
       ? `<span style="font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--text-muted)">${rec.decided_at ? rec.decided_at.substring(0, 16) : ''}</span>`
@@ -184,12 +228,27 @@ function renderDetail(rec) {
             ${reasons.map((r) => `<div style="font-size:12px;color:var(--text-secondary);margin-bottom:4px">• ${escapeHtml(r)}</div>`).join('') || '<div style="font-size:12px;color:var(--text-muted)">no flags raised</div>'}
             <div style="font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--text-muted);letter-spacing:1px;margin:10px 0 4px">MATCHED POLICY RULES</div>
             <div style="font-size:12px;color:var(--text-secondary)">${escapeHtml(matched.join(', ') || 'none')}</div>
+            <div style="font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--accent-orange);letter-spacing:1px;margin:10px 0 4px">EVIDENCE CHECKS</div>
+            ${groundingNote(rec)}
             <div style="font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--text-muted);letter-spacing:1px;margin:10px 0 4px">ML COMPLIANCE SIGNAL (informational only)</div>
             <div style="font-size:12px;color:var(--text-secondary)">${mlSignal ? mlSignal.compliance_status + ' (score ' + Number(mlSignal.compliance_score).toFixed(2) + ')' : 'no policy_compliance record for this asset'}</div>
             <div style="font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--text-muted);letter-spacing:1px;margin:10px 0 4px">MODEL</div>
             <div style="font-size:11px;color:var(--text-muted)">${escapeHtml(rec.llm_model || '—')} · model self-reported confidence ${rec.llm_confidence != null ? (rec.llm_confidence * 100).toFixed(0) + '%' : '—'}</div>
         </div>
     </div>`;
+}
+
+// Checks the advisor ran on the model output: every citation and version
+// number must come from the evidence it was given.
+function groundingNote(rec) {
+  const warnings = parseMaybeJSON(rec.grounding_warnings, null);
+  if (warnings === null)
+    return '<div style="font-size:12px;color:var(--text-muted)">Not recorded for this older recommendation.</div>';
+  if (!warnings.length)
+    return '<div style="font-size:12px;color:var(--accent-green)">Citations and version numbers match the supplied evidence.</div>';
+  return warnings
+    .map((w) => `<div style="font-size:12px;color:var(--accent-orange);margin-bottom:4px">⚠ ${escapeHtml(w)}</div>`)
+    .join('');
 }
 
 function toggleDetail(id) {
@@ -247,12 +306,17 @@ async function loadCandidates() {
                 <td>${c.cvss}</td>
                 <td>${Number(c.risk_score).toFixed(1)}</td>
                 <td>${tierBadge(c.risk_tier)}</td>
-                <td>${c.source_refresh_required ? '<a href="/evidence">Refresh source evidence</a>' : `<button class="btn-ot" style="padding:4px 10px;font-size:10px" onclick="generateOne(${c.asset_id}, '${escapeHtml(c.cve_id)}', this)">GENERATE</button>`}</td>
+                <td><button class="btn-ot" style="padding:4px 10px;font-size:10px" onclick="generateOne(${c.asset_id}, '${escapeHtml(c.cve_id)}', this)">GENERATE</button></td>
             </tr>`,
       )
       .join('');
   } catch (e) {
     console.error('Candidates error:', e);
+    document.getElementById('rm-candidates-loading').style.display = 'none';
+    document.getElementById('rm-candidates-wrap').style.display = 'block';
+    document.getElementById('rm-candidates-count').textContent = 'Unavailable';
+    document.getElementById('rm-candidates-tbody').innerHTML =
+      `<tr><td colspan="7" role="alert">Could not load candidates: ${escapeHtml(e.message)}. Use Refresh to retry.</td></tr>`;
   }
 }
 
@@ -291,39 +355,67 @@ async function generateAll() {
   bar.style.width = '0%';
   status.textContent = 'Starting...';
 
-  await fetch('/api/remediation/generate/all', { method: 'POST' });
-  startPollTimer();
+  try {
+    const response = await fetch('/api/remediation/generate/all', { method: 'POST' });
+    const data = await response.json();
+    if (!response.ok || !data.success) {
+      throw new Error(data.message || data.error || 'Request rejected');
+    }
+    startPollTimer();
+  } catch (error) {
+    generationFailed('Could not start generation: ' + error.message);
+  }
+}
+
+function generationFailed(message) {
+  if (rmPollTimer) clearInterval(rmPollTimer);
+  rmPollTimer = null;
+  document.getElementById('rm-generate-all-btn').disabled = false;
+  document.getElementById('rm-progress-wrap').style.display = 'block';
+  document.getElementById('rm-progress-status').textContent = message;
 }
 
 function startPollTimer() {
   if (rmPollTimer) clearInterval(rmPollTimer);
+  let inFlight = false;
   rmPollTimer = setInterval(async () => {
-    const r = await fetch('/api/remediation/generate/status');
-    const d = await r.json();
-    const wrap = document.getElementById('rm-progress-wrap');
-    const bar = document.getElementById('rm-progress-bar');
-    const status = document.getElementById('rm-progress-status');
-    const btn = document.getElementById('rm-generate-all-btn');
-    const pct = d.total > 0 ? Math.round((d.completed / d.total) * 100) : 0;
-    if (bar) bar.style.width = pct + '%';
-    if (status)
-      status.textContent = d.running
-        ? `Generating ${d.completed}/${d.total}${d.current_asset ? ' — ' + d.current_asset : ''}...`
-        : `Complete — ${d.completed}/${d.total} generated` +
-          (d.errors.length ? `, ${d.errors.length} errors` : '');
-    if (!d.running) {
-      clearInterval(rmPollTimer);
-      rmPollTimer = null;
-      if (btn) btn.disabled = false;
-      setTimeout(() => {
-        if (wrap) {
-          wrap.style.display = 'none';
-        }
-        if (bar) {
-          bar.style.width = '0%';
-        }
-      }, 1500);
-      loadAll();
+    if (inFlight) return;
+    inFlight = true;
+    try {
+      const r = await fetch('/api/remediation/generate/status');
+      const d = await r.json();
+      if (!r.ok || typeof d.running !== 'boolean' || !Array.isArray(d.errors)) {
+        throw new Error(d.message || d.error || 'Invalid generation status');
+      }
+      const wrap = document.getElementById('rm-progress-wrap');
+      const bar = document.getElementById('rm-progress-bar');
+      const status = document.getElementById('rm-progress-status');
+      const btn = document.getElementById('rm-generate-all-btn');
+      const pct = d.total > 0 ? Math.round((d.completed / d.total) * 100) : 0;
+      if (bar) bar.style.width = pct + '%';
+      if (status)
+        status.textContent = d.running
+          ? `Generating ${d.completed}/${d.total}${d.current_asset ? ' — ' + d.current_asset : ''}...`
+          : `Complete — ${d.completed}/${d.total} generated` +
+            (d.errors.length ? `, ${d.errors.length} errors` : '');
+      if (!d.running) {
+        clearInterval(rmPollTimer);
+        rmPollTimer = null;
+        if (btn) btn.disabled = false;
+        setTimeout(() => {
+          if (wrap) {
+            wrap.style.display = 'none';
+          }
+          if (bar) {
+            bar.style.width = '0%';
+          }
+        }, 1500);
+        loadAll();
+      }
+    } catch (error) {
+      generationFailed('Generation status unavailable: ' + error.message);
+    } finally {
+      inFlight = false;
     }
   }, 2000);
 }
@@ -333,17 +425,18 @@ async function checkGenerationStatus() {
   try {
     const r = await fetch('/api/remediation/generate/status');
     const d = await r.json();
+    if (!r.ok) throw new Error(d.message || d.error || 'Status request failed');
     if (d.running) {
       document.getElementById('rm-progress-wrap').style.display = 'block';
       document.getElementById('rm-generate-all-btn').disabled = true;
       startPollTimer();
     }
   } catch (e) {
-    /* ignore */
+    generationFailed('Generation status unavailable: ' + e.message);
   }
 }
-setInterval(() => {
-  if (!document.hidden) {
-    loadAll();
-  }
-}, 15000);
+checkGenerationStatus();
+CaveOT.pollWhenChanged(
+  () => [recommendationsUrl(), '/api/remediation/candidates'],
+  loadAll,
+);

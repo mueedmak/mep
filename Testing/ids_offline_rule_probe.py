@@ -1,4 +1,4 @@
-"""Known packet fixtures verify the write signature independently of capture."""
+"""Check that Modbus reads do not trigger the single-register-write rule."""
 
 import json
 import pathlib
@@ -51,14 +51,23 @@ p = subprocess.run(
     timeout=30,
 )
 alerts = (logs / "fast.log").read_text() if (logs / "fast.log").exists() else ""
+write_signature = "CAVE-OT Modbus single-register write observed - review required"
+unexpected_write_signature = "CAVE-OT Modbus single-coil write observed - review required"
+write_detected = write_signature in alerts
+read_misclassified = unexpected_write_signature in alerts
+passed = p.returncode == 0 and write_detected and not read_misclassified
 print(
     json.dumps(
         {
             "exit_code": p.returncode,
-            "write_detected": "WASA Modbus Dosing Pump Write Attempt" in alerts,
+            "write_detected": write_signature in alerts,
+            "read_misclassified_as_write": read_misclassified,
+            "passed": passed,
             "alerts": alerts,
             "diagnostics": p.stderr,
         },
         indent=2,
     )
 )
+if not passed:
+    raise SystemExit(1)

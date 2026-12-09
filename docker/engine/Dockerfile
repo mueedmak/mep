@@ -68,7 +68,10 @@ RUN mkdir -p /var/lib/suricata/rules \
 
 # CAVE_OT_DOCKER=1 tells cave_monitor.py's start_containers() there's no
 # per-device container to `docker start` (see that function for the branch).
-RUN suricata -T -c /etc/suricata/suricata.yaml -S /var/lib/suricata/rules/ot-rules.rules
+COPY docker/engine/configure_suricata.py /tmp/configure_suricata.py
+COPY Testing/ids_offline_rule_probe.py /opt/caveot-tests/ids_offline_rule_probe.py
+RUN python3 /tmp/configure_suricata.py /etc/suricata/suricata.yaml \
+    && suricata -T -c /etc/suricata/suricata.yaml -S /var/lib/suricata/rules/ot-rules.rules
 
 ENV CAVE_OT_DOCKER=1
 

@@ -31,6 +31,9 @@ def known(text):
 def product_identity(vendor, product):
     """Vendor-scoped aliases; never remove model numbers or arbitrary words."""
     vendor, name = identity(vendor), identity(product)
+    # NVD names operating-system CPEs "<product> firmware" (cpe:2.3:o:...:
+    # modicon_m221_firmware); that is the same device line as "Modicon M221".
+    name = re.sub(r"\s+firmware$", "", name)
     if vendor == "siemens":
         name = re.sub(r"^simatic\s+", "", name)
         name = re.sub(r"\bs7\s*(\d+)\b", r"s7 \1", name)
@@ -80,8 +83,16 @@ def product_match(asset_vendor, asset_product, record_vendor, record_product):
 
 
 def version(value):
-    """Parse supported dotted numeric firmware, returning None for unsupported formats."""
-    value = str(value or "").strip().lstrip("vV")
+    r"""Parse supported dotted numeric firmware, returning None for unsupported formats.
+
+    Cisco's train notation, as NVD escapes it in CPEs, is normalised to dotted
+    form: "9.1\(7\)4" -> 9.1.7.4 and "9.2\(0.104\)" -> 9.2.0.104 (NVD's newer
+    entries for the same releases use those dotted numbers).
+    """
+    value = str(value or "").strip().lstrip("vV").replace("\\", "")
+    cisco = re.fullmatch(r"(\d+(?:\.\d+)*)\((\d+(?:\.\d+)*)\)(\d+)?", value)
+    if cisco:
+        value = ".".join(part for part in cisco.groups() if part)
     if not re.fullmatch(r"\d+(?:\.\d+)*", value):
         return None
     return tuple(map(int, value.split(".")))
@@ -146,6 +157,7 @@ def _assess_preserved_matches(asset, matches):
     """Assess all matching products; one unresolved condition prevents exclusion."""
     firmware = asset.get("firmware")
     verified = asset.get("identity_verified") is True and asset.get("firmware_verified") is True
+    on_platform = _runs_on_asset_hardware(asset, matches)
     potential = outside = unresolved = False
     for match in matches:
         if not isinstance(match, dict) or match.get("vulnerable") is not True:
@@ -156,7 +168,7 @@ def _assess_preserved_matches(asset, matches):
         if not kind:
             continue
         potential = True
-        if kind == "family" or match.get("simple_configuration") is not True:
+        if kind == "family" or (match.get("simple_configuration") is not True and not on_platform):
             unresolved = True
             continue
         applies = _firmware_matches_constraints(firmware, match)
@@ -181,7 +193,33 @@ def _assess_preserved_matches(asset, matches):
         return "POTENTIAL", _firmware_note(
             asset
         ) + "Matching product found; constraints, model or firmware evidence require review."
+    if verified:
+        # Identity is known and the full NVD record names no matching vulnerable
+        # product, so this text-similarity candidate does not apply.
+        return (
+            "NOT_AFFECTED",
+            _firmware_note(asset)
+            + "NVD record lists no vulnerable product matching this device.",
+        )
     return "UNKNOWN", "No matching vulnerable product in preserved CPE records."
+
+
+def _runs_on_asset_hardware(asset, matches):
+    """True for NVD's "firmware X running on hardware Y" pattern on this device.
+
+    Such configurations are non-simple only because the vulnerable firmware CPE
+    is paired with non-vulnerable hardware CPEs. When every extra condition is a
+    hardware CPE and one of them is this asset's own model, the firmware bounds
+    decide applicability. Any other condition (OS, software) stays unresolved.
+    """
+    platforms = [m for m in matches if isinstance(m, dict) and m.get("vulnerable") is False]
+    if not platforms or not all(":h:" in str(m.get("criteria", "")) for m in platforms):
+        return False
+    return any(
+        product_match(asset["vendor"], asset["product"], m.get("vendor"), m.get("product"))
+        in ("exact", "alias")
+        for m in platforms
+    )
 
 
 def _assess_legacy_record(asset, row):

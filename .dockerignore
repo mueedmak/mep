@@ -27,6 +27,8 @@ Model_Training/
 Model Traning/
 Policy_Compliance/
 Testing/
+!Testing/
+!Testing/ids_offline_rule_probe.py
 Reports/
 Datasets/
 NVD_Data/

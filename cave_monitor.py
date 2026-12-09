@@ -240,6 +240,60 @@ cycle_num = 0
 start_time = time.monotonic()
 lock = threading.Lock()
 _cia_lookup = {}
+_availability_demo = {"signature": None, "started": None, "muted_asset": None}
+
+
+def apply_availability_demo():
+    """Pause one simulated device's traffic, sampling the phase at scan boundaries.
+
+    This opt-in Docker testbed demonstration never edits assessment records.
+    Complete snapshots drive normal disappearance/reappearance ingestion.
+    """
+    if os.environ.get("CAVE_OT_DOCKER") != "1":
+        return
+    path = os.path.join(SHARED_DIR, "availability-demo.json")
+    try:
+        with open(path, encoding="utf-8") as source:
+            config = json.load(source)
+        if config.get("enabled") is not True:
+            raise FileNotFoundError
+        asset = config["asset"]
+        offline = config["offline_seconds"]
+        online = config["online_seconds"]
+        if asset not in DEVICES or any(
+            isinstance(value, bool)
+            or not isinstance(value, (int, float))
+            or not 15 <= value <= 3600
+            for value in (offline, online)
+        ):
+            raise ValueError("Unknown asset or phase duration outside 15–3600 seconds")
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
+        previous = _availability_demo["muted_asset"]
+        if previous:
+            with lock:
+                status[previous] = "ONLINE"
+        _availability_demo.update(signature=None, started=None, muted_asset=None)
+        if not isinstance(error, FileNotFoundError):
+            log_event(f"Availability demo disabled: {error}", Y)
+        return
+
+    now = time.monotonic()
+    signature = (asset, offline, online)
+    previous = _availability_demo["muted_asset"]
+    if signature != _availability_demo["signature"]:
+        if previous and previous != asset:
+            with lock:
+                status[previous] = "ONLINE"
+        _availability_demo.update(signature=signature, started=now)
+    is_online = (now - _availability_demo["started"]) % (offline + online) >= offline
+    _availability_demo["muted_asset"] = None if is_online else asset
+    with lock:
+        status[asset] = "ONLINE" if is_online else "OFFLINE"
+    if previous != _availability_demo["muted_asset"]:
+        phase = "ONLINE" if is_online else "OFFLINE"
+        log_event(f"DEMO {asset} {phase}", G if is_online else Y)
+        print(f"[availability-demo] {asset} {phase}", flush=True)
+
 
 # ── Discovery lock — use a proper lock instead of a bool flag ────────────────
 # This prevents the race where pcap_loop and start_delayed both try to
@@ -294,6 +348,9 @@ sensor_vals = {
 
 
 def send_pkt(name):
+    # Also guard warm-up calls and delayed-start threads during the muted phase.
+    if name == _availability_demo["muted_asset"]:
+        return False
     d = DEVICES[name]
     try:
         if d["proto"] == "bacnet":
@@ -660,6 +717,7 @@ def run_discovery(warm_up_ports=None):
         return
 
     try:
+        apply_availability_demo()
         if capture_pcap(warm_up_ports=warm_up_ports) is False:
             return
 

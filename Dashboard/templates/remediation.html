@@ -71,6 +71,17 @@
                     <input type="checkbox" id="rm-show-blocked" onchange="loadRecommendations()">
                     SHOW BLOCKED
                 </label>
+                <label style="font-family:'Share Tech Mono',monospace;
+                              font-size:10px;
+                              color:var(--text-muted);
+                              display:flex;
+                              align-items:center;
+                              gap:6px;
+                              margin:0"
+                       title="Older advice whose CVE is no longer a confirmed finding on the device">
+                    <input type="checkbox" id="rm-show-history" onchange="loadRecommendations()">
+                    SHOW HISTORY
+                </label>
                 <button class="btn-ot" id="rm-generate-all-btn" onclick="generateAll()">
                     <i class="bi bi-magic"></i> GENERATE FOR ALL CRITICAL DEVICES
                 </button>

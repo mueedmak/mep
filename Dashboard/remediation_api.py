@@ -270,8 +270,9 @@ def _generate_one(cur, conn, asset_id, cve_id, force=False):
     )
     rec_id = cur.fetchone()["id"]
     cur.execute(
-        "UPDATE remediation_recommendations SET evidence_fingerprint=%s,cited_references=%s::jsonb WHERE id=%s",
-        (evidence_token, json.dumps(result.references), rec_id),
+        "UPDATE remediation_recommendations SET evidence_fingerprint=%s,cited_references=%s::jsonb,"
+        "grounding_warnings=%s::jsonb WHERE id=%s",
+        (evidence_token, json.dumps(result.references), json.dumps(result.grounding_warnings), rec_id),
     )
 
     cur.execute(
@@ -302,6 +303,7 @@ def list_recommendations():
     try:
         status = request.args.get("status")
         show_blocked = request.args.get("show_blocked", "0") == "1"
+        show_historical = request.args.get("show_historical", "0") == "1"
 
         conn = get_db_connection()
         cur = conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
@@ -340,6 +342,9 @@ def list_recommendations():
                 (d["asset_id"], d["cve_id"]),
             )
             finding = cur.fetchone()
+            # Historical: the finding is gone or no longer confirmed, so the
+            # advice cannot be regenerated; it is kept only as decision history.
+            d["historical"] = not (finding and finding["applicability"] == "CONFIRMED")
             d["evidence_stale"] = not (
                 asset
                 and finding
@@ -352,8 +357,21 @@ def list_recommendations():
                     d[key] = d[key].strftime("%Y-%m-%d %H:%M:%S")
             rows.append(d)
 
+        # Current advice first, then advice needing regeneration, then history.
+        rows.sort(
+            key=lambda d: (
+                d["historical"],
+                d["evidence_stale"],
+                -(d.get("risk_score_at_generation") or 0),
+            )
+        )
+        hidden = sum(d["historical"] for d in rows)
+        if not show_historical:
+            rows = [d for d in rows if not d["historical"]]
         conn.close()
-        return jsonify(rows)
+        response = jsonify(rows)
+        response.headers["X-Historical-Hidden"] = str(0 if show_historical else hidden)
+        return response
     except Exception as e:
         import traceback
 
@@ -428,6 +446,7 @@ def generate_one():
 
         validate_cve({"cve_id": cve_id})
         conn = get_db_connection()
+        _refresh_source(conn, cve_id)
         cur = conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
         record, cached = _generate_one(cur, conn, asset_id, cve_id, force=force)
         conn.close()
@@ -443,6 +462,17 @@ def generate_one():
         ), 502
 
 
+def _refresh_source(conn, cve_id):
+    """Fetch the NVD record first when it is missing or about to expire."""
+    from Remediation.source_refresh import ensure_current
+
+    try:
+        ensure_current(conn, cve_id)
+    except Exception as e:
+        conn.rollback()
+        raise ValueError(f"NVD record for {cve_id} could not be refreshed ({e}); retry later") from e
+
+
 def _run_bulk_generation():
     """Generate eligible advice on demand, rolling back failed items and stopping on quota errors."""
     global _gen_state
@@ -450,7 +480,7 @@ def _run_bulk_generation():
     try:
         conn = get_db_connection()
         cur = conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
-        candidates = [c for c in _current_candidates(cur) if not c["source_refresh_required"]]
+        candidates = _current_candidates(cur)
 
         with _gen_lock:
             _gen_state.update(
@@ -467,6 +497,7 @@ def _run_bulk_generation():
             with _gen_lock:
                 _gen_state["current_asset"] = c["device_type"]
             try:
+                _refresh_source(conn, c["cve_id"])
                 _generate_one(cur, conn, c["asset_id"], c["cve_id"], force=False)
             except Exception as e:
                 conn.rollback()

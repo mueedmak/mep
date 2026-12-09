@@ -3,9 +3,6 @@
 {% block page_heading %}Vulnerabilities{% endblock %}
 {% block content %}
     <div class="section-heading">Vulnerability Intelligence</div>
-    <p style="color:var(--text-muted)">
-        Risk tiers below count CVE associations, including potential matches. A risk score does not confirm applicability.
-    </p>
     <p id="applicability-counts"
        style="color:var(--text-muted)"
        aria-live="polite"></p>
@@ -18,7 +15,15 @@
             <button class="filter-btn f-medium"       onclick="setTier('MEDIUM', this)">MEDIUM</button>
             <button class="filter-btn f-low"          onclick="setTier('LOW', this)">LOW</button>
         </div>
-        <input class="ot-search ms-auto"
+        <label class="ms-auto" style="font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--text-muted)">
+            Discovered from
+            <input type="date" id="vuln-date-from" class="ot-search" style="width:150px" onchange="applyVulnFilters()">
+        </label>
+        <label style="font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--text-muted)">
+            to
+            <input type="date" id="vuln-date-to" class="ot-search" style="width:150px" onchange="applyVulnFilters()">
+        </label>
+        <input class="ot-search"
                type="text"
                id="vuln-search"
                placeholder="Search CVE ID / vendor / product..."
@@ -91,7 +96,7 @@
     <!-- Table -->
     <div class="panel">
         <div class="panel-header">
-            <span class="panel-title">CVE candidates and confirmed applicability</span>
+            <span class="panel-title">CVE Findings</span>
             <span id="vuln-count"
                   style="font-family:'Share Tech Mono',monospace;
                          font-size:11px;
@@ -115,10 +120,9 @@
                         <th onclick="sortBy('epss')" style="cursor:pointer">EPSS ↕</th>
                         <th onclick="sortBy('risk_score')" style="cursor:pointer">Risk Score ↕</th>
                         <th>Tier</th>
-                        <th>Applicability</th>
+                        <th>Device Evidence</th>
                         <th>CIA</th>
-                        <th>Discovered</th>
-                        <th>Action</th>
+                        <th onclick="sortBy('discovered_at')" style="cursor:pointer">Discovered ↕</th>
                     </tr>
                 </thead>
                 <tbody id="vuln-tbody">

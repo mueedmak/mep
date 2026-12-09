@@ -38,14 +38,10 @@ async function loadSummary() {
     ? `${d.active_assets} recently observed`
     : 'Not monitored — saved scan';
   countUp(document.getElementById('s-critical'), d.critical_cves);
-  document.getElementById('s-high').textContent =
-    `${d.high_cves} high · potential matches included`;
+  document.getElementById('s-high').textContent = `${d.high_cves} high`;
   countUp(document.getElementById('s-total-cves'), d.total_cves);
   const kevEl = document.getElementById('s-kev');
-  kevEl.textContent =
-    d.kev_cves > 0
-      ? `${d.confirmed_cves} confirmed · ${d.potential_cves} potential · ${d.kev_cves} KEV entries`
-      : `${d.confirmed_cves} confirmed · ${d.potential_cves} potential`;
+  kevEl.textContent = `${d.kev_cves} KEV entries`;
   kevEl.style.color = d.kev_cves > 0 ? 'var(--accent-red)' : '';
   kevEl.style.fontWeight = d.kev_cves > 0 ? '700' : '';
 
@@ -64,8 +60,6 @@ async function loadSummary() {
     .join('');
 
   countUp(document.getElementById('s-alerts'), d.total_alerts);
-  document.getElementById('s-attacks').textContent =
-    `${d.active_attacks} ${d.monitoring_running ? 'recorded signature matches' : 'saved signature matches'}`;
   countUp(document.getElementById('s-anomalous'), d.anomalous_assets);
 }
 
@@ -274,7 +268,7 @@ async function loadTopCVEs() {
   document.getElementById('top-cves-wrap').style.display = 'block';
   const tbody = document.getElementById('top-cves-body');
   if (!data.length) {
-    tbody.innerHTML = `<tr><td colspan="8" class="text-center py-4" style="color:var(--text-muted);font-family:'Share Tech Mono',monospace;font-size:12px">NO DATA</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="7" class="text-center py-4" style="color:var(--text-muted);font-family:'Share Tech Mono',monospace;font-size:12px">NO DATA</td></tr>`;
     return;
   }
   tbody.innerHTML = data
@@ -291,16 +285,23 @@ async function loadTopCVEs() {
             <td><span style="font-family:'Share Tech Mono',monospace;font-size:12px">${(v.epss * 100).toFixed(2)}%</span></td>
             <td>${riskBar(v.risk_score)}</td>
             <td>${tierBadge(v.risk_tier)}</td>
-            <td title="${escapeHtml(v.applicability_evidence || '')}">${escapeHtml(v.applicability || 'UNKNOWN')}</td>
         </tr>
     `,
     )
     .join('');
 }
-setInterval(() => {
-  if (!document.hidden) {
+CaveOT.pollWhenChanged(
+  [
+    '/api/summary',
+    '/api/charts/cves_per_device',
+    '/api/charts/risk_distribution',
+    '/api/charts/cvss_distribution',
+    '/api/charts/zone_risk',
+    '/api/vulnerabilities?limit=10',
+  ],
+  () => {
     loadSummary();
     loadCharts();
     loadTopCVEs();
-  }
-}, 15000);
+  },
+);

@@ -1,48 +1,47 @@
-# ================================================
-# CAVE-OT: WASA Rawalpindi Water Treatment Plant
-# Suricata IDS Rules
-# ================================================
+# CAVE-OT simulated water-treatment plant: custom rules, revision 3.
+# Monitoring objectives: NIST SP 800-82r3 6.3.2.1 and IEC 62443-3-3 SR 6.2.
+# These sources do not prescribe our numerical thresholds or certify these rules.
+# Syntax: https://docs.suricata.io/en/suricata-7.0.3/rules/modbus-keyword.html
+# Shared localhost cannot establish an authenticated operator or source role.
+# Priority 3: observed service traffic; priority 2: activity requiring review.
+# A write request or traffic burst does not establish malicious intent.
 
-# ── Modbus Dosing Pump (Port 502) ────────────────
-alert tcp any any -> any 502 (msg:"WASA Modbus Dosing Pump Connection Detected"; flow:to_server,established; sid:9000001; rev:1;)
-alert tcp-pkt any any -> any 502 (msg:"WASA Modbus Dosing Pump Write Attempt"; flow:to_server,established; byte_test:1,=,6,7; priority:2; sid:9000002; rev:1;)
-alert tcp any any -> any 502 (msg:"WASA Modbus Dosing Pump High Frequency Polling"; flow:to_server,established; dsize:>0; threshold:type both,track by_src,count 10,seconds 5; sid:9000003; rev:1;)
-alert tcp any any -> any 502 (msg:"WASA Modbus DosingPump Rapid Connection Attack"; flow:to_server; flags:S; threshold:type both,track by_src,count 15,seconds 3; priority:1; sid:9000004; rev:1;)
+alert tcp any any -> any [502,5020,5031,5032] (msg:"CAVE-OT Plant Modbus service traffic observed"; flow:to_server,established; dsize:>0; priority:3; sid:9000101; rev:2;)
+alert tcp any any -> any [10201,10203,10204] (msg:"CAVE-OT Filtration reservoir or booster service traffic observed"; flow:to_server,established; dsize:>0; priority:3; sid:9000102; rev:2;)
+alert tcp any any -> any [20000,20001] (msg:"CAVE-OT Water-level or flow-meter service traffic observed"; flow:to_server,established; dsize:>0; priority:3; sid:9000103; rev:2;)
+alert tcp any any -> any [80,8080] (msg:"CAVE-OT HMI service traffic observed"; flow:to_server,established; dsize:>0; priority:3; sid:9000104; rev:2;)
+alert tcp any any -> any 6230 (msg:"CAVE-OT SCADA service traffic observed"; flow:to_server,established; dsize:>0; priority:3; sid:9000105; rev:2;)
+alert tcp any any -> any 443 (msg:"CAVE-OT Historian service traffic observed"; flow:to_server,established; dsize:>0; priority:3; sid:9000106; rev:2;)
+alert tcp any any -> any 2222 (msg:"CAVE-OT Engineering service traffic observed"; flow:to_server,established; dsize:>0; priority:3; sid:9000107; rev:2;)
+alert udp any any -> any 47808 (msg:"CAVE-OT Ventilation service datagram observed"; priority:3; sid:9000108; rev:2;)
 
-# ── Siemens S7 Filtration PLC (Port 10201) ───────
-alert tcp any any -> any 10201 (msg:"WASA S7 Filtration PLC Connection Detected"; flow:to_server,established; sid:9000005; rev:1;)
-alert tcp any any -> any 10201 (msg:"WASA S7 Filtration PLC High Frequency Polling"; flow:to_server,established; dsize:>0; threshold:type both,track by_src,count 10,seconds 5; sid:9000006; rev:1;)
-alert tcp any any -> any 10201 (msg:"WASA S7 Filtration PLC Rapid Connection Attack"; flow:to_server; flags:S; threshold:type both,track by_src,count 15,seconds 3; priority:1; sid:9000007; rev:1;)
+# Protocol-aware Modbus control-write observations on configured endpoints.
+# Function codes 5/6 write one coil/register; 15/16 write multiple coils/registers.
+# These identify write operations for review; authorization and process impact
+# cannot be determined by this shared-localhost simulation.
+# Related behavior: MITRE ATT&CK ICS T0836 (Modify Parameter).
+alert modbus any any -> any [502,5020,5031,5032] (msg:"CAVE-OT Modbus single-coil write observed - review required"; flow:to_server,established; modbus:function 5; priority:2; reference:url,attack.mitre.org/techniques/T0836/; sid:9000201; rev:3;)
+alert modbus any any -> any [502,5020,5031,5032] (msg:"CAVE-OT Modbus single-register write observed - review required"; flow:to_server,established; modbus:function 6; priority:2; reference:url,attack.mitre.org/techniques/T0836/; sid:9000202; rev:1;)
+alert modbus any any -> any [502,5020,5031,5032] (msg:"CAVE-OT Modbus multiple-coil write observed - review required"; flow:to_server,established; modbus:function 15; priority:2; reference:url,attack.mitre.org/techniques/T0836/; sid:9000203; rev:1;)
+alert modbus any any -> any [502,5020,5031,5032] (msg:"CAVE-OT Modbus multiple-register write observed - review required"; flow:to_server,established; modbus:function 16; priority:2; reference:url,attack.mitre.org/techniques/T0836/; sid:9000204; rev:1;)
 
-# ── BACnet Ventilation Controller (Port 47808) ───
-alert udp any any -> any 47808 (msg:"WASA BACnet Ventilation Packet Detected"; sid:9000008; rev:1;)
-alert udp any any -> any 47808 (msg:"WASA BACnet Ventilation High Frequency"; threshold:type both,track by_src,count 10,seconds 5; sid:9000009; rev:1;)
+# Experimental threshold: 30 SYN attempts in 5 seconds, per source and endpoint.
+# Includes possible retransmissions. No brute-force or attack attribution claim.
+# Each endpoint has a distinct SID so shared localhost does not merge ports.
+alert tcp any any -> any 502 (msg:"CAVE-OT Excessive connection attempts to dosing pump"; flags:S; flow:stateless; threshold:type both,track by_src,count 30,seconds 5; priority:2; sid:9000301; rev:2;)
+alert tcp any any -> any 5020 (msg:"CAVE-OT Excessive connection attempts to water-quality sensor"; flags:S; flow:stateless; threshold:type both,track by_src,count 30,seconds 5; priority:2; sid:9000302; rev:2;)
+alert tcp any any -> any 5031 (msg:"CAVE-OT Excessive connection attempts to turbidity PLC"; flags:S; flow:stateless; threshold:type both,track by_src,count 30,seconds 5; priority:2; sid:9000303; rev:2;)
+alert tcp any any -> any 5032 (msg:"CAVE-OT Excessive connection attempts to UV disinfection PLC"; flags:S; flow:stateless; threshold:type both,track by_src,count 30,seconds 5; priority:2; sid:9000304; rev:2;)
+alert tcp any any -> any 10201 (msg:"CAVE-OT Excessive connection attempts to filtration PLC"; flags:S; flow:stateless; threshold:type both,track by_src,count 30,seconds 5; priority:2; sid:9000305; rev:2;)
+alert tcp any any -> any 10203 (msg:"CAVE-OT Excessive connection attempts to reservoir PLC"; flags:S; flow:stateless; threshold:type both,track by_src,count 30,seconds 5; priority:2; sid:9000306; rev:2;)
+alert tcp any any -> any 10204 (msg:"CAVE-OT Excessive connection attempts to booster PLC"; flags:S; flow:stateless; threshold:type both,track by_src,count 30,seconds 5; priority:2; sid:9000307; rev:2;)
+alert tcp any any -> any 20000 (msg:"CAVE-OT Excessive connection attempts to water-level RTU"; flags:S; flow:stateless; threshold:type both,track by_src,count 30,seconds 5; priority:2; sid:9000308; rev:2;)
+alert tcp any any -> any 20001 (msg:"CAVE-OT Excessive connection attempts to flow-meter RTU"; flags:S; flow:stateless; threshold:type both,track by_src,count 30,seconds 5; priority:2; sid:9000309; rev:2;)
+alert tcp any any -> any 6230 (msg:"CAVE-OT Excessive connection attempts to SCADA service"; flags:S; flow:stateless; threshold:type both,track by_src,count 30,seconds 5; priority:2; sid:9000310; rev:2;)
+alert tcp any any -> any 80 (msg:"CAVE-OT Excessive connection attempts to HMI"; flags:S; flow:stateless; threshold:type both,track by_src,count 30,seconds 5; priority:2; sid:9000311; rev:2;)
+alert tcp any any -> any 8080 (msg:"CAVE-OT Excessive connection attempts to backup HMI"; flags:S; flow:stateless; threshold:type both,track by_src,count 30,seconds 5; priority:2; sid:9000312; rev:2;)
+alert tcp any any -> any 443 (msg:"CAVE-OT Excessive connection attempts to historian"; flags:S; flow:stateless; threshold:type both,track by_src,count 30,seconds 5; priority:2; sid:9000313; rev:2;)
+alert tcp any any -> any 2222 (msg:"CAVE-OT Excessive connection attempts to engineering service"; flags:S; flow:stateless; threshold:type both,track by_src,count 30,seconds 5; priority:2; sid:9000314; rev:2;)
 
-# ── DNP3 Water Level RTU (Port 20000) ────────────
-alert tcp any any -> any 20000 (msg:"WASA DNP3 Water Level RTU Connection Detected"; flow:to_server,established; sid:9000010; rev:1;)
-alert tcp any any -> any 20000 (msg:"WASA DNP3 Water Level RTU High Frequency"; flow:to_server,established; dsize:>0; threshold:type both,track by_src,count 10,seconds 5; sid:9000011; rev:1;)
-alert tcp any any -> any 20000 (msg:"WASA DNP3 Water Level RTU Rapid Attack"; flow:to_server; flags:S; threshold:type both,track by_src,count 15,seconds 3; priority:1; sid:9000012; rev:1;)
-
-# ── Water Quality Sensor Modbus (Port 5020) ──────
-alert tcp any any -> any 5020 (msg:"WASA Modbus Water Quality Sensor Reading"; flow:to_server,established; sid:9000013; rev:1;)
-alert tcp any any -> any 5020 (msg:"WASA Modbus Water Quality High Frequency"; flow:to_server,established; dsize:>0; threshold:type both,track by_src,count 10,seconds 5; sid:9000014; rev:1;)
-alert tcp any any -> any 5020 (msg:"WASA Modbus Water Quality Rapid Attack"; flow:to_server; flags:S; threshold:type both,track by_src,count 15,seconds 3; priority:1; sid:9000015; rev:1;)
-
-# ── IPMI SCADA Server (Port 6230) ────────────────
-alert tcp any any -> any 6230 (msg:"WASA IPMI SCADA Server Access Detected"; flow:to_server,established; sid:9000016; rev:1;)
-alert tcp any any -> any 6230 (msg:"WASA IPMI SCADA Server Brute Force Attempt"; flow:to_server; threshold:type both,track by_src,count 5,seconds 10; sid:9000017; rev:1;)
-alert tcp any any -> any 6230 (msg:"WASA IPMI SCADA Server Rapid Connection Attack"; flow:to_server; flags:S; threshold:type both,track by_src,count 15,seconds 3; priority:1; sid:9000018; rev:1;)
-
-# ── HMI Web Interface (Port 80) ──────────────────
-alert tcp any any -> any 80 (msg:"WASA HMI Web Interface Access Detected"; flow:to_server,established; sid:9000019; rev:1;)
-alert tcp any any -> any 80 (msg:"WASA HMI Web Interface High Frequency Access"; flow:to_server,established; dsize:>0; threshold:type both,track by_src,count 20,seconds 5; sid:9000020; rev:1;)
-alert tcp any any -> any 80 (msg:"WASA HMI Web Interface Rapid Attack"; flow:to_server; flags:S; threshold:type both,track by_src,count 30,seconds 3; priority:1; sid:9000021; rev:1;)
-
-# ── Cross Protocol Attack Detection ──────────────
-alert tcp any any -> any 502 (msg:"WASA Configured Modbus Service Connection"; flow:to_server,established; sid:9000022; rev:1;)
-alert tcp any any -> any 10201 (msg:"WASA Configured S7 Service Connection"; flow:to_server,established; sid:9000023; rev:1;)
-alert tcp any any -> any 20000 (msg:"WASA Configured DNP3 Service Connection"; flow:to_server,established; sid:9000024; rev:1;)
-
-
-
-alert tcp-pkt any any -> any 502 (msg:"WASA Modbus Dosing Pump Multiple Register Write Attempt"; flow:to_server,established; byte_test:1,=,16,7; priority:2; sid:9000031; rev:1;)
+# Independent UDP workload threshold: 40 datagrams in 5 seconds.
+alert udp any any -> any 47808 (msg:"CAVE-OT Excessive ventilation service datagrams"; threshold:type both,track by_src,count 40,seconds 5; priority:2; sid:9000315; rev:2;)

@@ -1,0 +1,73 @@
+{
+  "pages": [
+    {
+      "route": "/",
+      "title": "CAVE-OT — Dashboard",
+      "bodyLength": 1496,
+      "errorText": [],
+      "overflow": false
+    },
+    {
+      "route": "/assets",
+      "title": "CAVE-OT — Assets",
+      "bodyLength": 2840,
+      "errorText": [],
+      "overflow": false
+    },
+    {
+      "route": "/vulnerabilities",
+      "title": "CAVE-OT — Vulnerabilities",
+      "bodyLength": 35434,
+      "errorText": [],
+      "overflow": false
+    },
+    {
+      "route": "/alerts",
+      "title": "CAVE-OT — Alerts",
+      "bodyLength": 7523,
+      "errorText": [],
+      "overflow": false
+    },
+    {
+      "route": "/policy",
+      "title": "CAVE-OT — Policy Review",
+      "bodyLength": 4040,
+      "errorText": [],
+      "overflow": false
+    },
+    {
+      "route": "/attack_paths",
+      "title": "CAVE-OT — Attack Paths",
+      "bodyLength": 854,
+      "errorText": [],
+      "overflow": false
+    },
+    {
+      "route": "/evidence",
+      "title": "CAVE-OT — Evidence review",
+      "bodyLength": 1190,
+      "errorText": [],
+      "overflow": false
+    },
+    {
+      "route": "/remediation",
+      "title": "CAVE-OT — Remediation Advisor",
+      "bodyLength": 5874,
+      "errorText": [],
+      "overflow": false
+    }
+  ],
+  "uncaughtErrors": [],
+  "drafts": {
+    "rationaleRetained": false,
+    "actual": ""
+  },
+  "candidateFailure": {
+    "loading": "block",
+    "content": "\n            \n                \n                    \n                        Device\n                        Zone\n                        CVE\n                        CVSS\n                        Risk\n                        Tier\n                        Action\n                    \n                \n                No new confirmed high/critical CVEs are eligible. Review applicability in Evidence review and check existing recommendations.\n            \n        "
+  },
+  "batchFailure": {
+    "disabled": true,
+    "status": "Starting..."
+  }
+}

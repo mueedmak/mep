@@ -28,7 +28,7 @@ def test_running_requires_a_recent_observation():
     assert asset_view({"status": "ACTIVE", "observed_recently": True}, True)["status"] == "ACTIVE"
 
 
-def test_dashboard_is_not_hidden_and_all_pages_have_history_banner():
+def test_dashboard_is_visible_without_monitoring_message_banner():
     import app
 
     client = app.app.test_client()
@@ -43,5 +43,5 @@ def test_dashboard_is_not_hidden_and_all_pages_have_history_banner():
     ):
         r = client.get(page)
         assert r.status_code == 200
-        assert b"data-state-banner" in r.data
+        assert b"data-state-banner" not in r.data
     assert b'id="dash-live" style="display:none"' not in client.get("/").data

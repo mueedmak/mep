@@ -217,8 +217,4 @@ function closeAssetModal() {
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closeAssetModal();
 });
-setInterval(() => {
-  if (!document.hidden) {
-    loadAssets();
-  }
-}, 15000);
+CaveOT.pollWhenChanged(['/api/assets'], loadAssets);

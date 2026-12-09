@@ -1,0 +1,41 @@
+{
+  "verified": true,
+  "transitions": [
+    {
+      "time": "2026-12-09T09:28:41.262362+00:00",
+      "asset_id": 7,
+      "device_type": "Booster_Pump_PLC",
+      "port": 10204,
+      "status": "ACTIVE",
+      "active_assets": 15,
+      "inventory_assets": 15
+    },
+    {
+      "time": "2026-12-09T09:29:01.741766+00:00",
+      "asset_id": 7,
+      "device_type": "Booster_Pump_PLC",
+      "port": 10204,
+      "status": "INACTIVE",
+      "active_assets": 14,
+      "inventory_assets": 15
+    },
+    {
+      "time": "2026-12-09T09:30:16.929253+00:00",
+      "asset_id": 7,
+      "device_type": "Booster_Pump_PLC",
+      "port": 10204,
+      "status": "ACTIVE",
+      "active_assets": 15,
+      "inventory_assets": 15
+    },
+    {
+      "time": "2026-12-09T09:31:07.162348+00:00",
+      "asset_id": 7,
+      "device_type": "Booster_Pump_PLC",
+      "port": 10204,
+      "status": "INACTIVE",
+      "active_assets": 14,
+      "inventory_assets": 15
+    }
+  ]
+}

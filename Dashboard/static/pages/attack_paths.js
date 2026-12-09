@@ -713,6 +713,11 @@ function setError(msg) {
             <p style="color:var(--accent-red)">Failed to load attack paths: ${msg}</p>
         </div>`;
 }
-setInterval(() => {
-  if (!document.hidden) loadAttackPaths();
-}, 15000);
+// Keep the graph as the user left it while it is zoomed or panned.
+CaveOT.pauseRefreshWhile(() => {
+  const z = window._apGraphZoom;
+  if (!z) return false;
+  const t = d3.zoomTransform(z.svg.node());
+  return t.k !== 1 || t.x !== 0 || t.y !== 0;
+});
+CaveOT.pollWhenChanged(['/api/attack_paths', '/api/attack_path_nodes'], loadAttackPaths);

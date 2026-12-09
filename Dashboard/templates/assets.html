@@ -7,6 +7,7 @@
     <div class="filter-bar mb-3">
         <button class="filter-btn active" onclick="filterAssets('ALL', this)">ALL</button>
         <button class="filter-btn" onclick="filterAssets('ACTIVE', this)">ACTIVE</button>
+        <button class="filter-btn" onclick="filterAssets('INACTIVE', this)">NON-ACTIVE</button>
         <button class="filter-btn" onclick="filterAssets('NOT_MONITORED', this)">NOT MONITORED</button>
         <button class="filter-btn" onclick="filterAssets('OT', this)">OT ZONE</button>
         <button class="filter-btn" onclick="filterAssets('IT', this)">IT ZONE</button>
@@ -27,7 +28,7 @@
     </div>
     <div id="assets-grid" class="row g-3" style="display:none"></div>
     <!-- Asset detail modal -->
-    <div id="assetModal"
+    <div id="assetModal" data-pause-refresh
          tabindex="-1"
          style="display:none;
                 position:fixed;

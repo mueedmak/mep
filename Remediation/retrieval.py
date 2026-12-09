@@ -3,6 +3,34 @@
 import json
 
 
+# OT remediation practice, summarised by the project (not quotations) so the
+# advisor applies OT patching and compensating-control norms, not IT habits.
+OT_STANDARD_GUIDANCE = [
+    {
+        "source": "NIST SP 800-82r3",
+        "type": "ot_standard_summary",
+        "text": "Project summary, not a quotation: in OT, test patches before deployment "
+        "(with the vendor or in a test environment) because updates can affect process "
+        "availability and safety. When a patch cannot be applied promptly, use compensating "
+        "controls such as network segmentation, restricted remote access and increased monitoring.",
+    },
+    {
+        "source": "IEC 62443-2-3",
+        "type": "ot_standard_summary",
+        "text": "Project summary, not a quotation: apply patches the product supplier has "
+        "qualified for the system, test them at the asset owner, and deploy them in a planned "
+        "maintenance window with a current backup and a rollback plan.",
+    },
+    {
+        "source": "IEC 62443-3-3",
+        "type": "ot_standard_summary",
+        "text": "Project summary, not a quotation: separate the control system into zones joined "
+        "by controlled conduits (SR 5.1 network segmentation) and allow access only to "
+        "identified, authenticated and authorised users (SR 1.1, SR 2.1).",
+    },
+]
+
+
 def retrieve(cur, cve_id, asset, fallback_description=""):
     """Rank preserved CVE-specific advisory passages and label every source type.
 
@@ -58,6 +86,7 @@ def retrieve(cur, cve_id, asset, fallback_description=""):
                     "content_hash": d["content_hash"],
                 }
             )
+    context.extend(OT_STANDARD_GUIDANCE)
     context.append(
         {
             "source": "caveot://plant-policy/maintenance",
@@ -66,6 +95,15 @@ def retrieve(cur, cve_id, asset, fallback_description=""):
         }
     )
     return context
+
+
+def _number(value):
+    """Rows loaded via to_jsonb turn 8.0 into 8; compare numbers by value."""
+    from decimal import Decimal
+
+    if isinstance(value, (float, Decimal)) and value == int(value):
+        return int(value)
+    return float(value) if isinstance(value, Decimal) else value
 
 
 def fingerprint(cur, asset, cve, rules):
@@ -87,7 +125,7 @@ def fingerprint(cur, asset, cve, rules):
 
     stable = {
         "asset": {
-            k: asset.get(k)
+            k: _number(asset.get(k))
             for k in (
                 "id",
                 "vendor",
@@ -106,7 +144,8 @@ def fingerprint(cur, asset, cve, rules):
             )
         },
         "cve": {
-            k: cve.get(k) for k in ("cve_id", "cvss", "applicability", "applicability_evidence")
+            k: _number(cve.get(k))
+            for k in ("cve_id", "cvss", "applicability", "applicability_evidence")
         },
         "source_hash": source["content_hash"] if source else None,
         "source_current": is_current(source) if source else None,

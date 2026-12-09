@@ -54,6 +54,7 @@ CREATE TABLE IF NOT EXISTS cve_manual_assessments (
 CREATE INDEX IF NOT EXISTS cve_manual_latest ON cve_manual_assessments(asset_id,cve_id,id DESC);
 ALTER TABLE remediation_recommendations ADD COLUMN IF NOT EXISTS evidence_fingerprint TEXT;
 ALTER TABLE remediation_recommendations ADD COLUMN IF NOT EXISTS cited_references JSONB;
+ALTER TABLE remediation_recommendations ADD COLUMN IF NOT EXISTS grounding_warnings JSONB;
 ALTER TABLE vulnerabilities ADD COLUMN IF NOT EXISTS risk_observed_at TIMESTAMPTZ;
 ALTER TABLE vulnerabilities ADD COLUMN IF NOT EXISTS evidence_origin_id BIGINT;
 """
@@ -140,6 +141,9 @@ class EvidenceChanged(ValueError):
     pass
 
 
+TESTBED_SOURCE = "configured_testbed_inventory"
+
+
 def apply_all(conn, asset_id=None):
     """Called after raw scan upserts, before policy evaluation, in the same transaction."""
     import psycopg2.extras
@@ -166,10 +170,17 @@ def apply_all(conn, asset_id=None):
                 attestation and attestation["identity_fingerprint"] == identity_fingerprint(asset)
             )
             verified = valid and attestation.get("identity_confirmed", True)
+            # Simulated testbed: vendor/product/firmware are set by the plant
+            # configuration (smart_discover.CONPOT_CONFIG), so they are the
+            # ground-truth identity unless an analyst attestation says otherwise.
+            testbed = not attestation and asset.get("identity_source") == TESTBED_SOURCE
+            identity_known = verified or testbed
             inventory = attestation["inventory_status"] if valid else "PENDING"
             evidence_status = (
                 "VERIFIED"
                 if verified
+                else "TESTBED_CONFIGURED"
+                if testbed
                 else "INVENTORY_REVIEWED"
                 if valid
                 else "STALE"
@@ -197,8 +208,8 @@ def apply_all(conn, asset_id=None):
                 evidence_status=%s,inventory_status=%s,days_since_patch=%s,firmware_eol=%s,
                 vendor=%s,product=%s,firmware=%s WHERE id=%s""",
                 (
-                    verified,
-                    verified,
+                    identity_known,
+                    identity_known,
                     evidence_status,
                     inventory,
                     patch_age,
@@ -223,7 +234,7 @@ def apply_all(conn, asset_id=None):
                     DO UPDATE SET alert_count=1,is_active_attack=FALSE""",
                     (aid, signature),
                 )
-            asset.update(identity_verified=verified, firmware_verified=verified)
+            asset.update(identity_verified=identity_known, firmware_verified=identity_known)
             # Findings created for a corrected identity survive raw scans only
             # while the attestation remains valid. No text match alone confirms.
             cur.execute(

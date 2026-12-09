@@ -78,7 +78,7 @@ const context = {
   },
   window: { matchMedia: () => ({ matches: true }) },
   requestAnimationFrame: (fn) => fn(),
-  CaveOT: { onScanState() {} },
+  CaveOT: { onScanState() {}, pollWhenChanged() {}, pauseRefreshWhile() {} },
   setInterval() {},
   console,
   fetch: async (url, options = {}) => {

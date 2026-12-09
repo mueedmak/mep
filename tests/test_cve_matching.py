@@ -98,7 +98,7 @@ def test_explicit_boundary_semantics(key, value, status):
         {**ASSET, "firmware_verified": False},
         {**ASSET, "identity_verified": False},
         {**ASSET, "firmware": "Unknown"},
-        {**ASSET, "firmware": "9.6(4)42"},
+        {**ASSET, "firmware": "9.6(4)beta"},
         {k: v for k, v in ASSET.items() if k != "firmware_verified"},
     ],
 )
@@ -149,17 +149,69 @@ def test_legacy_firmware_comparison_is_advisory(firmware, phrase):
 
 
 def test_cpe_product_overrides_flattened_product():
-    assert (
-        evaluate(
-            ASSET,
-            {
-                "vendor": "Siemens",
-                "product": "S7-300",
-                "cpe_matches": [constraint(product="S7-1200")],
-            },
-        )[0]
-        == "UNKNOWN"
-    )
+    record = {
+        "vendor": "Siemens",
+        "product": "S7-300",
+        "cpe_matches": [constraint(product="S7-1200")],
+    }
+    # Known identity: the full record names another product, so it does not apply.
+    assert evaluate(ASSET, record)[0] == "NOT_AFFECTED"
+    unverified = {**ASSET, "identity_verified": False, "firmware_verified": False}
+    assert evaluate(unverified, record)[0] == "UNKNOWN"
+
+
+# NVD shape for CVE-2018-7790: vulnerable firmware CPE AND non-vulnerable hardware CPE.
+M221_RECORD = {
+    "vendor": "schneider-electric",
+    "product": "modicon m221 firmware",
+    "cpe_matches": [
+        {
+            "vendor": "schneider-electric",
+            "product": "modicon m221 firmware",
+            "version": "*",
+            "versionEndExcluding": "1.6.2.0",
+            "vulnerable": True,
+            "simple_configuration": False,
+            "criteria": "cpe:2.3:o:schneider-electric:modicon_m221_firmware:*:*:*:*:*:*:*:*",
+        },
+        {
+            "vendor": "schneider-electric",
+            "product": "modicon m221",
+            "version": "-",
+            "vulnerable": False,
+            "simple_configuration": False,
+            "criteria": "cpe:2.3:h:schneider-electric:modicon_m221:-:*:*:*:*:*:*:*",
+        },
+    ],
+}
+M221 = {
+    **ASSET,
+    "vendor": "Schneider Electric",
+    "product": "Modicon M221",
+}
+
+
+def test_firmware_on_matching_hardware_is_confirmed_inside_range():
+    status, reason = evaluate({**M221, "firmware": "1.6"}, M221_RECORD)
+    assert status == "CONFIRMED", reason
+
+
+def test_firmware_on_matching_hardware_outside_range_is_not_affected():
+    assert evaluate({**M221, "firmware": "1.8"}, M221_RECORD)[0] == "NOT_AFFECTED"
+
+
+def test_firmware_on_other_hardware_stays_unresolved():
+    other = {**M221, "product": "Modicon M241", "firmware": "1.6"}
+    record = {**M221_RECORD, "cpe_matches": [
+        {**M221_RECORD["cpe_matches"][0], "product": "modicon m241 firmware"},
+        M221_RECORD["cpe_matches"][1],
+    ]}
+    assert evaluate(other, record)[0] == "POTENTIAL"
+
+
+def test_unverified_identity_never_confirms():
+    asset = {**M221, "firmware": "1.6", "identity_verified": False}
+    assert evaluate(asset, M221_RECORD)[0] == "POTENTIAL"
 
 
 def test_missing_numeric_bound_is_not_printed_as_nan():
@@ -220,3 +272,31 @@ def test_new_asset_uses_general_without_inventory_changes():
 def test_no_matches_does_not_mean_safe():
     result = assess_asset({**ASSET, "product": "Unknown"}, [corpus("OT", [("Siemens", "S7-300")])])
     assert not result["cves"] and result["assessment"] == "UNKNOWN"
+
+
+def test_cisco_train_versions_parse_as_dotted():
+    from cve_applicability import version
+
+    assert version(r"9.1\(7\)4") == (9, 1, 7, 4)
+    assert version(r"9.2\(0.104\)") == (9, 2, 0, 104)
+    assert version(r"9.4\(4\)") == (9, 4, 4)
+    assert version(r"9.1\(x\)") is None
+
+
+def test_cisco_exact_version_list_excludes_unlisted_firmware():
+    asa = {**ASSET, "vendor": "Cisco", "product": "ASA Firewall", "firmware": "9.16.4"}
+    entry = {
+        "vendor": "cisco",
+        "product": "adaptive security appliance software",
+        "vulnerable": True,
+        "simple_configuration": True,
+    }
+    record = {
+        "cpe_matches": [
+            {**entry, "version": r"9.1\(7\)4"},
+            {**entry, "version": "9.16.3"},
+        ]
+    }
+    assert evaluate(asa, record)[0] == "NOT_AFFECTED"
+    record["cpe_matches"].append({**entry, "version": r"9.16\(4\)"})
+    assert evaluate(asa, record)[0] == "CONFIRMED"

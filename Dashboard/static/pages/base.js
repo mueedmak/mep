@@ -44,11 +44,6 @@ window.CaveOT._customPowerUp = false;
   window.CaveOT._notifyScanState = function (running) {
     const changed = known !== null && known !== running;
     known = running;
-    const banner = document.getElementById('data-state-banner');
-    if (banner)
-      banner.textContent = running
-        ? 'Monitoring is running. Findings refresh as complete scan cycles arrive.'
-        : 'HISTORICAL DATA — scanning is stopped. These are saved findings; device availability is not monitored.';
     const overlay = document.getElementById('scan-offline-overlay');
     if (overlay) {
       if (!running) {
@@ -167,6 +162,70 @@ async function toggleScan() {
 
 refreshScanStatus();
 setInterval(refreshScanStatus, 4000);
+
+// Background refresh without flicker: every `ms`, re-fetch the page's API URLs
+// and call render() only when a response differs from the previous poll, so
+// unchanged pages are not redrawn (no spinners, replayed animations or closed
+// dropdowns). `urls` may be a function when they depend on page controls.
+// While the user is reading or editing, a redraw would close what they opened,
+// so changes wait (unrecorded) and are drawn on the first poll after they finish.
+(function () {
+  let lastInteraction = 0;
+  for (const type of ['pointerdown', 'keydown', 'wheel'])
+    document.addEventListener(type, () => (lastInteraction = Date.now()), {
+      capture: true,
+      passive: true,
+    });
+  const pageChecks = [];
+  // Pages add their own "busy" conditions (e.g. a zoomed graph).
+  window.CaveOT.pauseRefreshWhile = (check) => pageChecks.push(check);
+  window.CaveOT.userIsBusy = function () {
+    if (Date.now() - lastInteraction < 10000) return true;
+    if (document.querySelector('details[open]:not([hidden]), dialog[open]')) return true;
+    const a = document.activeElement;
+    const typing =
+      a &&
+      (a.isContentEditable ||
+        a.tagName === 'TEXTAREA' ||
+        a.tagName === 'SELECT' ||
+        (a.tagName === 'INPUT' &&
+          !['search', 'date', 'checkbox', 'radio', 'button', 'submit'].includes(a.type)));
+    if (typing) return true;
+    if (String(window.getSelection ? window.getSelection() : '').trim()) return true;
+    for (const el of document.querySelectorAll('[data-pause-refresh]'))
+      if (getComputedStyle(el).display !== 'none') return true;
+    return pageChecks.some((check) => {
+      try {
+        return check();
+      } catch (e) {
+        return false;
+      }
+    });
+  };
+})();
+
+window.CaveOT.pollWhenChanged = function (urls, render, ms = 15000) {
+  let last = null;
+  const snapshot = async () => {
+    const list = typeof urls === 'function' ? urls() : urls;
+    const bodies = await Promise.all(list.map((u) => fetch(u).then((r) => r.text())));
+    return JSON.stringify([list, bodies]);
+  };
+  snapshot()
+    .then((s) => (last = s))
+    .catch(() => {});
+  setInterval(async () => {
+    if (document.hidden || window.CaveOT.userIsBusy()) return;
+    try {
+      const s = await snapshot();
+      if (window.CaveOT.userIsBusy()) return; // user started interacting mid-fetch
+      if (last !== null && s !== last) render();
+      last = s;
+    } catch (e) {
+      /* keep showing the data already on screen */
+    }
+  }, ms);
+};
 
 // Chart.js global defaults for dark theme
 Chart.defaults.color = '#b7c9d8';

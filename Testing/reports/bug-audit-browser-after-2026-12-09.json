@@ -1,0 +1,73 @@
+{
+  "pages": [
+    {
+      "route": "/",
+      "title": "CAVE-OT — Dashboard",
+      "bodyLength": 1497,
+      "errorText": [],
+      "overflow": false
+    },
+    {
+      "route": "/assets",
+      "title": "CAVE-OT — Assets",
+      "bodyLength": 2920,
+      "errorText": [],
+      "overflow": false
+    },
+    {
+      "route": "/vulnerabilities",
+      "title": "CAVE-OT — Vulnerabilities",
+      "bodyLength": 35508,
+      "errorText": [],
+      "overflow": false
+    },
+    {
+      "route": "/alerts",
+      "title": "CAVE-OT — Alerts",
+      "bodyLength": 7523,
+      "errorText": [],
+      "overflow": false
+    },
+    {
+      "route": "/policy",
+      "title": "CAVE-OT — Policy Review",
+      "bodyLength": 4040,
+      "errorText": [],
+      "overflow": false
+    },
+    {
+      "route": "/attack_paths",
+      "title": "CAVE-OT — Attack Paths",
+      "bodyLength": 3064,
+      "errorText": [],
+      "overflow": false
+    },
+    {
+      "route": "/evidence",
+      "title": "CAVE-OT — Evidence review",
+      "bodyLength": 4302,
+      "errorText": [],
+      "overflow": false
+    },
+    {
+      "route": "/remediation",
+      "title": "CAVE-OT — Remediation Advisor",
+      "bodyLength": 5802,
+      "errorText": [],
+      "overflow": false
+    }
+  ],
+  "uncaughtErrors": [],
+  "drafts": {
+    "rationaleRetained": true,
+    "actual": "Unsaved analyst rationale"
+  },
+  "candidateFailure": {
+    "loading": "none",
+    "content": "DEVICE\tZONE\tCVE\tCVSS\tRISK\tTIER\tACTION\nCould not load candidates: Simulated database outage. Use Refresh to retry."
+  },
+  "batchFailure": {
+    "disabled": false,
+    "status": "Could not start generation: Simulated request rejection"
+  }
+}

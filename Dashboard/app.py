@@ -333,6 +333,7 @@ def api_assets():
                 MAX(v.risk_score) AS max_risk_score
             FROM assets a
             LEFT JOIN vulnerabilities v ON v.asset_id = a.id
+                AND v.applicability IN ('CONFIRMED','POTENTIAL')
             GROUP BY a.id
             ORDER BY max_risk_score DESC NULLS LAST;
         """)
@@ -365,7 +366,7 @@ def api_asset_cves(asset_id):
             SELECT v.*, a.vendor, a.product, a.ip
             FROM vulnerabilities v
             JOIN assets a ON a.id = v.asset_id
-            WHERE v.asset_id = %s
+            WHERE v.asset_id = %s AND v.applicability IN ('CONFIRMED','POTENTIAL')
             ORDER BY COALESCE(v.priority_total,v.risk_score) DESC;
         """,
             (asset_id,),
@@ -405,7 +406,10 @@ def api_vulnerabilities():
         conn = get_conn()
         cur = conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
 
-        where = "WHERE v.risk_tier = %s" if tier else ""
+        # NOT_AFFECTED rows stay in the database as evidence but are not findings.
+        where = "WHERE v.applicability IN ('CONFIRMED','POTENTIAL')" + (
+            " AND v.risk_tier = %s" if tier else ""
+        )
         params = (tier, limit) if tier else (limit,)
 
         cur.execute(
@@ -447,13 +451,24 @@ def api_vulnerabilities():
 # ─────────────────────────────────────────────────────────────
 
 
+@app.route("/api/alerts/rules")
+def api_alert_rules():
+    """Suricata rules behind alert messages: active file plus retired archive."""
+    from ids_rules import catalog
+
+    try:
+        return jsonify(catalog())
+    except (OSError, UnicodeDecodeError):
+        return jsonify(error="Rule files unavailable"), 503
+
+
 @app.route("/api/alerts")
 def api_alerts():
     try:
         conn = get_conn()
         cur = conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
         cur.execute("""
-            SELECT al.*, a.ip, a.port AS asset_port, a.vendor, a.product, a.zone
+            SELECT al.*, a.ip, a.port AS asset_port, a.vendor, a.product, a.zone, a.device_type
             FROM alerts al
             JOIN assets a ON a.id = al.asset_id
             ORDER BY al.detected_at DESC
@@ -866,6 +881,17 @@ def _start_automated_background_services():
             print("✓ [Auto-Start] File Watcher background process active")
     except Exception as e:
         print(f"⚠ [Auto-Start] Could not launch File Watcher: {e}")
+
+    # 3. Keep NVD source records current (daily, paced for NVD rate limits).
+    try:
+        import psycopg2
+
+        from Remediation.source_refresh import start_daily
+
+        if start_daily(lambda: psycopg2.connect(**DB_CONFIG)):
+            print("✓ [Auto-Start] Daily NVD source refresh scheduled")
+    except Exception as e:
+        print(f"⚠ [Auto-Start] NVD source refresh not scheduled: {e}")
 
     print(
         "  [Auto-Start] Docker not started — press 'Start Passive Scan' on the dashboard to begin scanning."

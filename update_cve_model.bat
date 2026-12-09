@@ -1,7 +1,7 @@
 @echo off
 REM CAVE-OT CVE Model Updater
 REM Fetches new/changed CVEs since the last run (NVD API + EPSS + CISA KEV),
-REM merges them in, and retrains model\*.pkl. Safe to run manually or on a
+REM merges them in, and rebuilds staged TF-IDF indexes. Safe to run manually or on a
 REM schedule (Task Scheduler) — deliberately has NO pause below, since a
 REM pause would hang forever waiting for a keypress under an unattended run.
 
@@ -12,7 +12,7 @@ echo CAVE-OT CVE MODEL UPDATE
 echo ============================================================
 echo.
 
-python Data_Processing\update_cve_data.py %*
+python tools\scheduled_cve_refresh.py %*
 
 if errorlevel 1 (
     echo.

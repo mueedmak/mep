@@ -1,0 +1,11 @@
+{
+  "backup": "A:\\LATEST_FYP_MIDEVAL\\FYP\\.local\\backups\\20261209T094759-75a0b87d.dump.enc",
+  "encrypted": "AES-256-GCM",
+  "verified": true,
+  "restored_counts": {
+    "assets": 15,
+    "vulnerabilities": 187,
+    "policy_compliance": 15
+  },
+  "production_modified": false
+}

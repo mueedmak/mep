@@ -1,0 +1,59 @@
+{
+  "checked_at": "2026-12-09T09:47:44.448454+00:00",
+  "checks": {
+    "transactional_write_read": true,
+    "write_probe_rolled_back": true,
+    "orphan_vulnerabilities": true,
+    "orphan_alerts": true,
+    "orphan_policies": true,
+    "orphan_violations": true,
+    "duplicate_assets": true,
+    "duplicate_findings": true,
+    "invalid_scores": true,
+    "unvalidated_foreign_keys": true,
+    "dashboard_database_apis": true,
+    "fresh_checksum_valid_cycles_ingested": true
+  },
+  "orphan_vulnerabilities": 0,
+  "orphan_alerts": 0,
+  "orphan_policies": 0,
+  "orphan_violations": 0,
+  "duplicate_assets": 0,
+  "duplicate_findings": 0,
+  "invalid_scores": 0,
+  "unvalidated_foreign_keys": 0,
+  "row_counts": {
+    "assets": 15,
+    "vulnerabilities": 187,
+    "policy_compliance": 15,
+    "asset_evidence": 0,
+    "cve_source_records": 11,
+    "remediation_recommendations": 17
+  },
+  "api_statuses": {
+    "/api/summary": 200,
+    "/api/assets": 200,
+    "/api/alerts": 200,
+    "/api/policy/assets": 200,
+    "/api/attack_paths": 200,
+    "/api/remediation/": 200,
+    "/api/remediation/candidates": 200
+  },
+  "observed_cycles": [
+    {
+      "cycle_id": "653133fba118453ba9b40abd0bc58a45",
+      "generated_at": "2026-12-09T09:45:43.392658+00:00",
+      "last_seen": "2026-12-09T14:47:36.175436",
+      "findings_updated_at": "2026-12-09T14:47:36.175436",
+      "snapshot_assets": 14
+    },
+    {
+      "cycle_id": "04f070ae75c649f5ab14bf2ebcb79f91",
+      "generated_at": "2026-12-09T09:46:06.464139+00:00",
+      "last_seen": "2026-12-09T14:47:59.301283",
+      "findings_updated_at": "2026-12-09T14:47:59.301283",
+      "snapshot_assets": 15
+    }
+  ],
+  "verified": true
+}

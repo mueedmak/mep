@@ -6,14 +6,13 @@ from flask import Blueprint, jsonify, render_template, request, session
 
 from Database.evidence_store import (
     EvidenceChanged,
-    apply_all,
     identity_fingerprint,
     review_token,
     save,
     save_applicability,
 )
 from pipeline_paths import DB_CONFIG
-from Remediation.source_records import fetch_nvd, store
+from Remediation.source_records import fetch_nvd
 
 bp = Blueprint("evidence", __name__)
 
@@ -137,13 +136,10 @@ def refresh_source(cve_id):
         # Release any request transaction while the remote record is fetched.
         record = fetch_nvd(cve_id)
         conn = connect()
-        digest = store(conn, record)
-        apply_all(conn)
-        from policy_service import run_checks
+        from Remediation.source_refresh import refresh_one
 
-        run_checks(conn)
-        conn.commit()
-        return jsonify(success=True, content_hash=digest, record=record)
+        changed = refresh_one(conn, cve_id, record)
+        return jsonify(success=True, changed=changed, record=record)
     except (ValueError, TypeError) as e:
         if conn:
             conn.rollback()

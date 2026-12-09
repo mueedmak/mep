@@ -46,10 +46,10 @@ def asset_view(asset, running):
         )
     elif not result.get("observed_recently", False):
         result["status"] = "INACTIVE"
-        result["status_label"] = "Not recently seen"
+        result["status_label"] = "Non-active"
         result["status_reason"] = "No recent observation in the current monitoring window."
     else:
         result["status_label"] = (
-            "Active" if result.get("status") == "ACTIVE" else "Not recently seen"
+            "Active" if result.get("status") == "ACTIVE" else "Non-active"
         )
     return result

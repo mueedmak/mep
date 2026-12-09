@@ -300,11 +300,6 @@ body::before,
   background: #20394b;
   border-color: #80c8df;
 }
-#data-state-banner {
-  border-radius: 3px;
-  background: #141f2b;
-  border-color: #3a4c60 !important;
-}
 .stat-card {
   background: #152130;
   border-color: #34475b;
