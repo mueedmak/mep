@@ -1,0 +1,2016 @@
+[
+  {
+    "id": "sl/y90nupkv",
+    "index": 0,
+    "layout": {
+      "id": "ly/07y1cjyt",
+      "name": "Blank"
+    },
+    "elements": [
+      {
+        "id": "sh/k3yl0zql",
+        "name": "Freeform 3",
+        "kind": "shape",
+        "position": {
+          "left": 1066.67,
+          "top": 178.33,
+          "width": 730.79,
+          "height": 641.81
+        }
+      },
+      {
+        "id": "sh/7qp4be9c",
+        "name": "Freeform 4",
+        "kind": "shape",
+        "position": {
+          "left": 1065.17,
+          "top": 176.83,
+          "width": 733.79,
+          "height": 644.81
+        }
+      },
+      {
+        "id": "sh/ts7md4r2",
+        "name": "Freeform 6",
+        "kind": "shape",
+        "position": {
+          "left": 1477.75,
+          "top": 787.35,
+          "width": 835.27,
+          "height": 840.74
+        }
+      },
+      {
+        "id": "sh/fu94fe98",
+        "name": "Freeform 8",
+        "kind": "shape",
+        "position": {
+          "left": 62.06,
+          "top": 577.06,
+          "width": 123.27,
+          "height": 107.36
+        }
+      },
+      {
+        "id": "sh/utg3698n",
+        "name": "TextBox 9",
+        "kind": "textbox",
+        "text": "Context‑Aware Vulnerability Engine for Industrial IT/OT Networks\n",
+        "position": {
+          "left": 77.82,
+          "top": 342.19,
+          "width": 805.12,
+          "height": 169
+        },
+        "style": {
+          "fontSize": 41,
+          "typeface": "DM Sans",
+          "color": "#005A9C",
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/wn6dc7eh",
+        "name": "TextBox 10",
+        "kind": "textbox",
+        "text": "CAVE-OT",
+        "position": {
+          "left": -8.18,
+          "top": 71.33,
+          "width": 955.9,
+          "height": 243
+        },
+        "style": {
+          "fontSize": 176.28,
+          "typeface": "DM Sans Bold",
+          "color": "#005A9C",
+          "bold": true,
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/hofulsf2",
+        "name": "TextBox 11",
+        "kind": "textbox",
+        "text": "Team Members:",
+        "position": {
+          "left": 219.7,
+          "top": 622.9,
+          "width": 417.29,
+          "height": 55.84
+        },
+        "style": {
+          "fontSize": 46.08,
+          "typeface": "DM Sans Bold",
+          "color": "#005A9C",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/ul4vaxgb",
+        "name": "TextBox 12",
+        "kind": "textbox",
+        "text": " Amna Asif 22I-8777    \n                   ",
+        "position": {
+          "left": 208.68,
+          "top": 693.4,
+          "width": 666.93,
+          "height": 111.69
+        },
+        "style": {
+          "fontSize": 46.08,
+          "typeface": "DM Sans",
+          "color": "#005A9C",
+          "alignment": "justify"
+        }
+      },
+      {
+        "id": "sh/vmdcj2xw",
+        "name": "TextBox 13",
+        "kind": "textbox",
+        "text": "Supervisor :",
+        "position": {
+          "left": 208.68,
+          "top": 865.43,
+          "width": 323.15,
+          "height": 55.84
+        },
+        "style": {
+          "fontSize": 46.08,
+          "typeface": "DM Sans Bold",
+          "color": "#005A9C",
+          "bold": true,
+          "alignment": "justify"
+        }
+      },
+      {
+        "id": "sh/4r6dg7et",
+        "name": "TextBox 14",
+        "kind": "textbox",
+        "text": "Dr. Subhanullah",
+        "position": {
+          "left": 185.33,
+          "top": 942.65,
+          "width": 364.13,
+          "height": 48.22
+        },
+        "style": {
+          "fontSize": 46.08,
+          "typeface": "DM Sans",
+          "color": "#005A9C",
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/5sfepcfe",
+        "name": "TextBox 15",
+        "kind": "textbox",
+        "text": "Abdul Mueed Malik 22I-1622    \n                   ",
+        "position": {
+          "left": 216,
+          "top": 740.24,
+          "width": 666.94,
+          "height": 94.22
+        },
+        "style": {
+          "fontSize": 46.08,
+          "typeface": "DM Sans",
+          "color": "#005A9C",
+          "alignment": "justify"
+        }
+      },
+      {
+        "id": "sh/ipovexwn",
+        "name": "TextBox 16",
+        "kind": "textbox",
+        "text": "M. Nameer Khan 22I-1695    \n                   ",
+        "position": {
+          "left": 216,
+          "top": 794.42,
+          "width": 666.94,
+          "height": 110
+        },
+        "style": {
+          "fontSize": 46.08,
+          "typeface": "DM Sans",
+          "color": "#005A9C",
+          "alignment": "justify"
+        }
+      }
+    ]
+  },
+  {
+    "id": "sl/hwbqtkby",
+    "index": 1,
+    "layout": {
+      "id": "ly/07y1cjyt",
+      "name": "Blank"
+    },
+    "elements": [
+      {
+        "id": "sh/ozy1ofad",
+        "name": "Freeform 3",
+        "kind": "shape",
+        "position": {
+          "left": 143.44,
+          "top": 204.33,
+          "width": 288.97,
+          "height": 263.53
+        }
+      },
+      {
+        "id": "sh/b29kza94",
+        "name": "TextBox 4",
+        "kind": "shape",
+        "position": {
+          "left": 143.44,
+          "top": 185.27,
+          "width": 288.97,
+          "height": 282.59
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Calibri",
+          "color": "#000000",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/x4r21kru",
+        "name": "Freeform 6",
+        "kind": "shape",
+        "position": {
+          "left": 1440.28,
+          "top": 224.01,
+          "width": 270.43,
+          "height": 246.43
+        }
+      },
+      {
+        "id": "sh/w3i1sfa9",
+        "name": "TextBox 7",
+        "kind": "shape",
+        "position": {
+          "left": 1440.28,
+          "top": 209.85,
+          "width": 270.43,
+          "height": 260.59
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Calibri",
+          "color": "#000000",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/q5wjelsz",
+        "name": "Freeform 9",
+        "kind": "shape",
+        "position": {
+          "left": 816.62,
+          "top": 210.57,
+          "width": 269.52,
+          "height": 259.87
+        }
+      },
+      {
+        "id": "sh/ove9o7yd",
+        "name": "TextBox 10",
+        "kind": "shape",
+        "position": {
+          "left": 816.62,
+          "top": 195.13,
+          "width": 269.52,
+          "height": 275.31
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Calibri",
+          "color": "#000000",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/mtwrmxg7",
+        "name": "Freeform 12",
+        "kind": "shape",
+        "position": {
+          "left": 165.83,
+          "top": 215.64,
+          "width": 244.16,
+          "height": 225.03
+        }
+      },
+      {
+        "id": "sh/wjy9sry9",
+        "name": "Freeform 14",
+        "kind": "shape",
+        "position": {
+          "left": 23.54,
+          "top": 514.98,
+          "width": 585.52,
+          "height": 539.64
+        }
+      },
+      {
+        "id": "sh/ahwrqhgj",
+        "name": "Freeform 16",
+        "kind": "shape",
+        "position": {
+          "left": 831.65,
+          "top": 223.49,
+          "width": 239.37,
+          "height": 220.62
+        }
+      },
+      {
+        "id": "sh/cnupgny5",
+        "name": "Freeform 18",
+        "kind": "shape",
+        "position": {
+          "left": 667.87,
+          "top": 514.98,
+          "width": 585.52,
+          "height": 539.64
+        }
+      },
+      {
+        "id": "sh/t8byxkn2",
+        "name": "Freeform 20",
+        "kind": "shape",
+        "position": {
+          "left": 1460.07,
+          "top": 230.6,
+          "width": 230.85,
+          "height": 212.76
+        }
+      },
+      {
+        "id": "sh/76twva5c",
+        "name": "Freeform 22",
+        "kind": "shape",
+        "position": {
+          "left": 1289.85,
+          "top": 520.07,
+          "width": 592.09,
+          "height": 545.69
+        }
+      },
+      {
+        "id": "sh/65kfmpor",
+        "name": "Freeform 23",
+        "kind": "shape",
+        "position": {
+          "left": 210.41,
+          "top": 245.01,
+          "width": 165.21,
+          "height": 166.12
+        }
+      },
+      {
+        "id": "sh/hcvy14ne",
+        "name": "Freeform 24",
+        "kind": "shape",
+        "position": {
+          "left": 909.09,
+          "top": 277.8,
+          "width": 84.5,
+          "height": 118.19
+        }
+      },
+      {
+        "id": "sh/gbmxszmt",
+        "name": "Freeform 25",
+        "kind": "shape",
+        "position": {
+          "left": 1527.15,
+          "top": 260.36,
+          "width": 101.76,
+          "height": 150.76
+        }
+      },
+      {
+        "id": "sh/fadgzu58",
+        "name": "TextBox 26",
+        "kind": "textbox",
+        "text": "Water treatment PLCs and SCADA systems cannot tolerate downtime. Security teams are overwhelmed with CVE alerts but cannot tell which ones threaten critical devices.",
+        "position": {
+          "left": 108,
+          "top": 587.71,
+          "width": 394.63,
+          "height": 328.35
+        },
+        "style": {
+          "fontSize": 34.73,
+          "typeface": "DM Sans",
+          "color": "#000000",
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/u94fqp4n",
+        "name": "TextBox 27",
+        "kind": "textbox",
+        "text": "– Discover assets passively and identify vulnerabilities\n– Prioritize risks using CVSS, EPSS and OT context\n– Analyze possible attack paths to critical devices\n– Check asset compliance with industrial security policies\n– Visualize findings and review remediation advice\n",
+        "position": {
+          "left": 694.65,
+          "top": 571.84,
+          "width": 529.64,
+          "height": 427.41
+        },
+        "style": {
+          "fontSize": 32.71,
+          "typeface": "DM Sans",
+          "color": "#000000",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/p0vy54na",
+        "name": "TextBox 28",
+        "kind": "textbox",
+        "text": "– Ranks risk by OT context, not CVSS alone.\n\n– Combines risk, anomalies, policy compliance and attack paths.\n\n– Human reviews AI advice. No automatic patching.\n",
+        "position": {
+          "left": 1334.13,
+          "top": 597.61,
+          "width": 496,
+          "height": 404.9
+        },
+        "style": {
+          "fontSize": 34.08,
+          "typeface": "DM Sans",
+          "color": "#000000",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/4zmxwzmp",
+        "name": "TextBox 29",
+        "kind": "textbox",
+        "text": "Motivation",
+        "position": {
+          "left": 143.44,
+          "top": 96,
+          "width": 312.56,
+          "height": 76.74
+        },
+        "style": {
+          "fontSize": 53.32,
+          "typeface": "League Spartan",
+          "color": "#005A9C",
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/mlgvq147",
+        "name": "TextBox 30",
+        "kind": "textbox",
+        "text": "Project Goals\n",
+        "position": {
+          "left": 533.83,
+          "top": 90.84,
+          "width": 691.84,
+          "height": 154
+        },
+        "style": {
+          "fontSize": 53.32,
+          "typeface": "League Spartan",
+          "color": "#005A9C",
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/nmpcj6ls",
+        "name": "TextBox 31",
+        "kind": "textbox",
+        "text": "CAVE-OT’s Novelty\n",
+        "position": {
+          "left": 1323.71,
+          "top": 88.69,
+          "width": 547.81,
+          "height": 157.52
+        },
+        "style": {
+          "fontSize": 53.32,
+          "typeface": "League Spartan",
+          "color": "#005A9C",
+          "alignment": "center"
+        }
+      }
+    ]
+  },
+  {
+    "id": "sl/ofy9wn61",
+    "index": 2,
+    "layout": {
+      "id": "ly/07y1cjyt",
+      "name": "Blank"
+    },
+    "elements": [
+      {
+        "id": "tb/t0j6d0zi",
+        "name": "Table 2",
+        "kind": "table",
+        "text": "Color readability\t[ADD: which colors you changed]\nVulnerability module\tCVE matches checked against vendor, product and firmware\nRisk score calculation\tUses CVSS, EPSS, CISA KEV, asset criticality and alerts\nParameter sources\tFIRST (CVSS, EPSS), CISA KEV and NIST SP 800-82\nFormula and weights\t[ADD: formula, weights and reason for each]",
+        "position": {
+          "left": 156.14,
+          "top": 262.88,
+          "width": 1533.77,
+          "height": 729.75
+        }
+      },
+      {
+        "id": "sh/d0jax03i",
+        "name": "TextBox 3",
+        "kind": "textbox",
+        "text": "Panel Feedback ",
+        "position": {
+          "left": 205.11,
+          "top": 154.69,
+          "width": 386.89,
+          "height": 61.48
+        },
+        "style": {
+          "fontSize": 48,
+          "typeface": "TT Hoves Bold",
+          "color": "#005A9C",
+          "bold": true,
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/298ryl4v",
+        "name": "TextBox 4",
+        "kind": "textbox",
+        "text": "Action Taken",
+        "position": {
+          "left": 1001.08,
+          "top": 154.69,
+          "width": 345.68,
+          "height": 62.67
+        },
+        "style": {
+          "fontSize": 48,
+          "typeface": "TT Hoves Bold",
+          "color": "#005A9C",
+          "bold": true,
+          "alignment": "center"
+        }
+      }
+    ]
+  },
+  {
+    "id": "sl/jyx0ra1s",
+    "index": 3,
+    "layout": {
+      "id": "ly/07y1cjyt",
+      "name": "Blank"
+    },
+    "elements": [
+      {
+        "id": "sh/1cj2d8b6",
+        "name": "TextBox 2",
+        "kind": "textbox",
+        "text": "Work Done Since Mid Evaluation\nFrom security findings to human-reviewed decisions\n\n",
+        "position": {
+          "left": 287.84,
+          "top": 62.81,
+          "width": 1344.31,
+          "height": 357.34
+        },
+        "style": {
+          "fontSize": 63.99,
+          "typeface": "Arial Bold",
+          "color": "#005A9C",
+          "bold": true,
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/0ba143al",
+        "name": "TextBox 3",
+        "kind": "textbox",
+        "text": "01 · ASSESS\nCheck if each CVE really applies to the asset.\n",
+        "position": {
+          "left": 108,
+          "top": 352.74,
+          "width": 360.41,
+          "height": 295.6
+        },
+        "style": {
+          "fontSize": 42.65,
+          "typeface": "Aileron Bold",
+          "color": "#1C3E5D",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/rm1k7yt4",
+        "name": "TextBox 4",
+        "kind": "textbox",
+        "text": "02 · ADVISE\nGenerate AI remediation advice with safety checks.",
+        "position": {
+          "left": 584.62,
+          "top": 352.74,
+          "width": 533.08,
+          "height": 177.6
+        },
+        "style": {
+          "fontSize": 42.65,
+          "typeface": "Aileron Bold",
+          "color": "#1C3E5D",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/ql8jytsj",
+        "name": "TextBox 5",
+        "kind": "textbox",
+        "text": "03 · REVIEW\nLet analysts approve, restrict, remediate or ask for more review.\n",
+        "position": {
+          "left": 1233.91,
+          "top": 352.74,
+          "width": 578.09,
+          "height": 354.6
+        },
+        "style": {
+          "fontSize": 42.65,
+          "typeface": "Aileron Bold",
+          "color": "#1C3E5D",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/doj29oba",
+        "name": "TextBox 6",
+        "kind": "textbox",
+        "text": "04 · INTEGRATE\nView assets, risks, policies and attack paths in one dashboard.",
+        "position": {
+          "left": 215.65,
+          "top": 761.37,
+          "width": 664.18,
+          "height": 177.6
+        },
+        "style": {
+          "fontSize": 42.65,
+          "typeface": "Aileron Bold",
+          "color": "#1C3E5D",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/sna103ap",
+        "name": "TextBox 7",
+        "kind": "textbox",
+        "text": "05 · TEST\nDefine 10 unit test scenarios across the major modules.",
+        "position": {
+          "left": 1068.61,
+          "top": 761.37,
+          "width": 743.39,
+          "height": 177.6
+        },
+        "style": {
+          "fontSize": 42.65,
+          "typeface": "Aileron Bold",
+          "color": "#1C3E5D",
+          "bold": true,
+          "alignment": "left"
+        }
+      }
+    ]
+  },
+  {
+    "id": "sl/i107q5of",
+    "index": 4,
+    "layout": {
+      "id": "ly/07y1cjyt",
+      "name": "Blank"
+    },
+    "elements": [
+      {
+        "id": "sh/2h0ni107",
+        "name": "Title",
+        "kind": "textbox",
+        "text": "System Architecture",
+        "position": {
+          "left": 240.53,
+          "top": 60,
+          "width": 1438.95,
+          "height": 82.73
+        },
+        "style": {
+          "fontSize": 61.32,
+          "typeface": "TT Hoves Bold",
+          "color": "#005A9C",
+          "bold": true,
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/5o7mhcju",
+        "name": "Presentation layer",
+        "kind": "shape",
+        "position": {
+          "left": 108,
+          "top": 181.33,
+          "width": 1704,
+          "height": 138.67
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Calibri",
+          "color": "#000000",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/kny587i9",
+        "name": "Rounded Rectangle 28",
+        "kind": "textbox",
+        "text": "Presentation",
+        "position": {
+          "left": 124,
+          "top": 197.33,
+          "width": 306.67,
+          "height": 106.67
+        },
+        "style": {
+          "fontSize": 34.67,
+          "typeface": "Aileron Bold",
+          "color": "#FFFFFF",
+          "bold": true,
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/atcjidg7",
+        "name": "Rounded Rectangle 29",
+        "kind": "textbox",
+        "text": "Flask Dashboard",
+        "position": {
+          "left": 454.67,
+          "top": 197.33,
+          "width": 434.67,
+          "height": 106.67
+        },
+        "style": {
+          "fontSize": 32,
+          "typeface": "Aileron",
+          "color": "#000000",
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/vu5kbihc",
+        "name": "Rounded Rectangle 30",
+        "kind": "textbox",
+        "text": "Security Views",
+        "position": {
+          "left": 908,
+          "top": 197.33,
+          "width": 434.67,
+          "height": 106.67
+        },
+        "style": {
+          "fontSize": 32,
+          "typeface": "Aileron",
+          "color": "#000000",
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/wve1knyx",
+        "name": "Rounded Rectangle 31",
+        "kind": "textbox",
+        "text": "Remediation Review",
+        "position": {
+          "left": 1361.33,
+          "top": 197.33,
+          "width": 434.67,
+          "height": 106.67
+        },
+        "style": {
+          "fontSize": 32,
+          "typeface": "Aileron",
+          "color": "#000000",
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/xwn2dszi",
+        "name": "Arrow",
+        "kind": "shape",
+        "position": {
+          "left": 1110.67,
+          "top": 321.33,
+          "width": 26.67,
+          "height": 32
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Calibri",
+          "color": "#000000",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/ihw3mxg3",
+        "name": "Application layer",
+        "kind": "shape",
+        "position": {
+          "left": 108,
+          "top": 354.67,
+          "width": 1704,
+          "height": 138.67
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Calibri",
+          "color": "#000000",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/ji5kf2ho",
+        "name": "Rounded Rectangle 34",
+        "kind": "textbox",
+        "text": "Application",
+        "position": {
+          "left": 124,
+          "top": 370.67,
+          "width": 306.67,
+          "height": 106.67
+        },
+        "style": {
+          "fontSize": 34.67,
+          "typeface": "Aileron Bold",
+          "color": "#1C3E5D",
+          "bold": true,
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/kjelony9",
+        "name": "Rounded Rectangle 35",
+        "kind": "textbox",
+        "text": "Snapshot and Asset Processing",
+        "position": {
+          "left": 454.67,
+          "top": 370.67,
+          "width": 434.67,
+          "height": 106.67
+        },
+        "style": {
+          "fontSize": 32,
+          "typeface": "Aileron",
+          "color": "#000000",
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/5kn2hszu",
+        "name": "Rounded Rectangle 36",
+        "kind": "textbox",
+        "text": "Vulnerability Coordination",
+        "position": {
+          "left": 908,
+          "top": 370.67,
+          "width": 434.67,
+          "height": 106.67
+        },
+        "style": {
+          "fontSize": 32,
+          "typeface": "Aileron",
+          "color": "#000000",
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/e1sjatgz",
+        "name": "Rounded Rectangle 37",
+        "kind": "textbox",
+        "text": "Remediation and Safety Checks",
+        "position": {
+          "left": 1361.33,
+          "top": 370.67,
+          "width": 434.67,
+          "height": 106.67
+        },
+        "style": {
+          "fontSize": 32,
+          "typeface": "Aileron",
+          "color": "#000000",
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/zmlk3yhk",
+        "name": "Arrow",
+        "kind": "shape",
+        "position": {
+          "left": 1110.67,
+          "top": 494.67,
+          "width": 26.67,
+          "height": 32
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Calibri",
+          "color": "#000000",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/fid07u98",
+        "name": "Security Analysis layer",
+        "kind": "shape",
+        "position": {
+          "left": 108,
+          "top": 528,
+          "width": 1704,
+          "height": 138.67
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Calibri",
+          "color": "#000000",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/ehkzepsn",
+        "name": "Rounded Rectangle 40",
+        "kind": "textbox",
+        "text": "Security Analysis",
+        "position": {
+          "left": 124,
+          "top": 544,
+          "width": 306.67,
+          "height": 106.67
+        },
+        "style": {
+          "fontSize": 34.67,
+          "typeface": "Aileron Bold",
+          "color": "#1C3E5D",
+          "bold": true,
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/1kvi94re",
+        "name": "Rounded Rectangle 41",
+        "kind": "textbox",
+        "text": "CVE Matching",
+        "position": {
+          "left": 454.67,
+          "top": 544,
+          "width": 253.33,
+          "height": 106.67
+        },
+        "style": {
+          "fontSize": 32,
+          "typeface": "Aileron",
+          "color": "#000000",
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/gjmhgzqt",
+        "name": "Rounded Rectangle 42",
+        "kind": "textbox",
+        "text": "Risk Scoring",
+        "position": {
+          "left": 726.67,
+          "top": 544,
+          "width": 253.33,
+          "height": 106.67
+        },
+        "style": {
+          "fontSize": 32,
+          "typeface": "Aileron",
+          "color": "#000000",
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/3md0bu94",
+        "name": "Rounded Rectangle 43",
+        "kind": "textbox",
+        "text": "Anomaly Detection",
+        "position": {
+          "left": 998.67,
+          "top": 544,
+          "width": 253.33,
+          "height": 106.67
+        },
+        "style": {
+          "fontSize": 32,
+          "typeface": "Aileron",
+          "color": "#000000",
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/2l4zip8j",
+        "name": "Rounded Rectangle 44",
+        "kind": "textbox",
+        "text": "Policy Compliance",
+        "position": {
+          "left": 1270.67,
+          "top": 544,
+          "width": 253.33,
+          "height": 106.67
+        },
+        "style": {
+          "fontSize": 32,
+          "typeface": "Aileron",
+          "color": "#000000",
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/povid4ra",
+        "name": "Rounded Rectangle 45",
+        "kind": "textbox",
+        "text": "Attack Paths",
+        "position": {
+          "left": 1542.67,
+          "top": 544,
+          "width": 253.33,
+          "height": 106.67
+        },
+        "style": {
+          "fontSize": 32,
+          "typeface": "Aileron",
+          "color": "#000000",
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/onmhkzqp",
+        "name": "Arrow",
+        "kind": "shape",
+        "position": {
+          "left": 1110.67,
+          "top": 668,
+          "width": 26.67,
+          "height": 32
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Calibri",
+          "color": "#000000",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/bqx0fe9g",
+        "name": "Data layer",
+        "kind": "shape",
+        "position": {
+          "left": 108,
+          "top": 701.33,
+          "width": 1704,
+          "height": 138.67
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Calibri",
+          "color": "#000000",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/qp4jm98v",
+        "name": "Rounded Rectangle 48",
+        "kind": "textbox",
+        "text": "Data",
+        "position": {
+          "left": 124,
+          "top": 717.33,
+          "width": 306.67,
+          "height": 106.67
+        },
+        "style": {
+          "fontSize": 34.67,
+          "typeface": "Aileron Bold",
+          "color": "#FFFFFF",
+          "bold": true,
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/8f6hcj6t",
+        "name": "Rounded Rectangle 49",
+        "kind": "textbox",
+        "text": "Central PostgreSQL Database",
+        "position": {
+          "left": 454.67,
+          "top": 717.33,
+          "width": 1341.33,
+          "height": 106.67
+        },
+        "style": {
+          "fontSize": 32,
+          "typeface": "Aileron",
+          "color": "#000000",
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/9gfy5o7e",
+        "name": "Arrow",
+        "kind": "shape",
+        "position": {
+          "left": 1110.67,
+          "top": 841.33,
+          "width": 26.67,
+          "height": 32
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Calibri",
+          "color": "#000000",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/mdoza9o3",
+        "name": "Industrial and External layer",
+        "kind": "shape",
+        "position": {
+          "left": 108,
+          "top": 874.67,
+          "width": 1704,
+          "height": 138.67
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Calibri",
+          "color": "#000000",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/nexg3epo",
+        "name": "Rounded Rectangle 52",
+        "kind": "textbox",
+        "text": "Industrial and External",
+        "position": {
+          "left": 124,
+          "top": 890.67,
+          "width": 306.67,
+          "height": 106.67
+        },
+        "style": {
+          "fontSize": 34.67,
+          "typeface": "Aileron Bold",
+          "color": "#1C3E5D",
+          "bold": true,
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/0r6h8z6x",
+        "name": "Rounded Rectangle 53",
+        "kind": "textbox",
+        "text": "Simulated OT Network",
+        "position": {
+          "left": 454.67,
+          "top": 890.67,
+          "width": 321.33,
+          "height": 106.67
+        },
+        "style": {
+          "fontSize": 32,
+          "typeface": "Aileron",
+          "color": "#000000",
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/lcfy147i",
+        "name": "Rounded Rectangle 54",
+        "kind": "textbox",
+        "text": "Suricata Monitoring",
+        "position": {
+          "left": 794.67,
+          "top": 890.67,
+          "width": 321.33,
+          "height": 106.67
+        },
+        "style": {
+          "fontSize": 32,
+          "typeface": "Aileron",
+          "color": "#000000",
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/yp4z69or",
+        "name": "Rounded Rectangle 55",
+        "kind": "textbox",
+        "text": "NVD, EPSS and CISA KEV",
+        "position": {
+          "left": 1134.67,
+          "top": 890.67,
+          "width": 321.33,
+          "height": 106.67
+        },
+        "style": {
+          "fontSize": 32,
+          "typeface": "Aileron",
+          "color": "#000000",
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/zqxgzupc",
+        "name": "Rounded Rectangle 56",
+        "kind": "textbox",
+        "text": "Groq AI Service",
+        "position": {
+          "left": 1474.67,
+          "top": 890.67,
+          "width": 321.33,
+          "height": 106.67
+        },
+        "style": {
+          "fontSize": 32,
+          "typeface": "Aileron",
+          "color": "#000000",
+          "alignment": "center"
+        }
+      }
+    ]
+  },
+  {
+    "id": "sl/x8f69ofe",
+    "index": 5,
+    "layout": {
+      "id": "ly/07y1cjyt",
+      "name": "Blank"
+    },
+    "elements": [
+      {
+        "id": "tb/ri14rud0",
+        "name": "Table 2",
+        "kind": "table",
+        "text": "CVE matching\tTF-IDF and cosine similarity, then vendor and version checks\nRisk scoring\tCVSS, EPSS, CISA KEV, asset criticality and alerts\nAnomaly detection\tIsolation Forest against an accepted network baseline\nPolicy compliance\tFixed rules: pass, fail, unknown or not applicable\nAttack paths\tNetworkX graph of the configured network topology\nRemediation\tGroq AI advice, safety checks and human review",
+        "position": {
+          "left": 156.14,
+          "top": 262.88,
+          "width": 1533.77,
+          "height": 729.75
+        }
+      },
+      {
+        "id": "sh/zi98nu94",
+        "name": "TextBox 3",
+        "kind": "textbox",
+        "text": "Module",
+        "position": {
+          "left": 205.11,
+          "top": 154.69,
+          "width": 386.89,
+          "height": 61.48
+        },
+        "style": {
+          "fontSize": 48,
+          "typeface": "TT Hoves Bold",
+          "color": "#005A9C",
+          "bold": true,
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/87ipkzal",
+        "name": "TextBox 4",
+        "kind": "textbox",
+        "text": "Technique Used",
+        "position": {
+          "left": 867.25,
+          "top": 154.69,
+          "width": 613.33,
+          "height": 62.67
+        },
+        "style": {
+          "fontSize": 48,
+          "typeface": "TT Hoves Bold",
+          "color": "#005A9C",
+          "bold": true,
+          "alignment": "center"
+        }
+      }
+    ]
+  },
+  {
+    "id": "sl/gnmp4jqx",
+    "index": 6,
+    "layout": {
+      "id": "ly/07y1cjyt",
+      "name": "Blank"
+    },
+    "elements": [
+      {
+        "id": "tb/9gbqtcv2",
+        "name": "Table 2",
+        "kind": "table",
+        "text": "CVE applicability\tStatus based on evidence\t[ADD]\nRisk scoring\tScore and class generated\t[ADD]\nAnomaly detection\tNormal or anomalous label\t[ADD]\nPolicy compliance\tCorrect compliance status\t[ADD]\nAttack paths\tPotential paths identified\t[ADD]\nRemediation safety\tUnsafe advice is flagged\t[ADD]",
+        "position": {
+          "left": 156.14,
+          "top": 262.88,
+          "width": 1533.77,
+          "height": 729.75
+        }
+      },
+      {
+        "id": "sh/dcbud0ra",
+        "name": "TextBox 3",
+        "kind": "textbox",
+        "text": "Unit Testing",
+        "position": {
+          "left": 205.11,
+          "top": 154.69,
+          "width": 386.89,
+          "height": 61.48
+        },
+        "style": {
+          "fontSize": 48,
+          "typeface": "TT Hoves Bold",
+          "color": "#005A9C",
+          "bold": true,
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/ydkbm5sv",
+        "name": "TextBox 4",
+        "kind": "textbox",
+        "text": "Expected Result",
+        "position": {
+          "left": 661.64,
+          "top": 154.69,
+          "width": 613.33,
+          "height": 62.67
+        },
+        "style": {
+          "fontSize": 48,
+          "typeface": "TT Hoves Bold",
+          "color": "#005A9C",
+          "bold": true,
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/zedcfa9g",
+        "name": "TextBox 5",
+        "kind": "textbox",
+        "text": "Actual Result",
+        "position": {
+          "left": 1332.95,
+          "top": 154.69,
+          "width": 356.96,
+          "height": 62.67
+        },
+        "style": {
+          "fontSize": 48,
+          "typeface": "TT Hoves Bold",
+          "color": "#005A9C",
+          "bold": true,
+          "alignment": "center"
+        }
+      }
+    ]
+  },
+  {
+    "id": "sl/udsvah03",
+    "index": 7,
+    "layout": {
+      "id": "ly/07y1cjyt",
+      "name": "Blank"
+    },
+    "elements": [
+      {
+        "id": "sh/1cfmhgne",
+        "name": "TextBox 2",
+        "kind": "textbox",
+        "text": "References:",
+        "position": {
+          "left": 141.62,
+          "top": 70.2,
+          "width": 533.33,
+          "height": 77.6
+        },
+        "style": {
+          "fontSize": 66.65,
+          "typeface": "Arial Bold",
+          "color": "#005A9C",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/0b65obm9",
+        "name": "TextBox 3",
+        "kind": "textbox",
+        "text": "[1] K. Stouffer et al., “Guide to Operational Technology (OT) Security,” NIST, 2023. Available: NIST SP 800-82 Rev. 3\n[2] Nozomi Networks, “Vulnerability Management for OT and IoT Devices.” Available: Nozomi Networks\n[3] Tenable, “Tenable One OT Exposure.” Available: Tenable\n[4] FIRST, “CVSS Version 3.1: Specification Document,” 2019. Available: FIRST CVSS\n[5] FIRST, “Exploit Prediction Scoring System (EPSS).” Available: FIRST EPSS\n[6] CISA, “Known Exploited Vulnerabilities (KEV) Catalog.” Available: CISA KEV Catalog\n[7] ISA, “ISA/IEC 62443 Series of Standards.” Available: ISA/IEC 62443\n[8] G. Salton and C. Buckley, “Term-Weighting Approaches in Automatic Text Retrieval,” 1988. Available: DOI\n[9] F. T. Liu, K. M. Ting and Z.-H. Zhou, “Isolation Forest,” IEEE ICDM, 2008. Available: DOI\n[10] NetworkX Developers, “NetworkX Documentation.” Available: NetworkX",
+        "position": {
+          "left": 47.9,
+          "top": 196.6,
+          "width": 1872.1,
+          "height": 826.67
+        },
+        "style": {
+          "fontSize": 33.32,
+          "typeface": "Arial",
+          "color": "#005A9C",
+          "alignment": "left"
+        }
+      }
+    ]
+  },
+  {
+    "id": "sl/m90b6t0r",
+    "index": 8,
+    "layout": {
+      "id": "ly/07y1cjyt",
+      "name": "Blank"
+    },
+    "elements": [
+      {
+        "id": "sh/xc3mho32",
+        "name": "TextBox 2",
+        "kind": "textbox",
+        "text": "THANK YOU ",
+        "position": {
+          "left": 232.7,
+          "top": 213.56,
+          "width": 1617,
+          "height": 351.34
+        },
+        "style": {
+          "fontSize": 3.28,
+          "typeface": "Gagalin",
+          "color": "#005A9C",
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/cbu58j2h",
+        "name": "TextBox 3",
+        "kind": "textbox",
+        "text": "Demo & Questions",
+        "position": {
+          "left": 500.8,
+          "top": 659.82,
+          "width": 918.41,
+          "height": 76
+        },
+        "style": {
+          "fontSize": 59.99,
+          "typeface": "TT Commons Pro Bold",
+          "color": "#13538A",
+          "bold": true,
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/ydcnatkn",
+        "name": "Freeform 5",
+        "kind": "shape",
+        "position": {
+          "left": 1556.05,
+          "top": 659.63,
+          "width": 941.1,
+          "height": 840.74
+        }
+      },
+      {
+        "id": "sh/kzu5c32t",
+        "name": "Freeform 7",
+        "kind": "shape",
+        "position": {
+          "left": -776.95,
+          "top": -408.09,
+          "width": 1147.65,
+          "height": 1080.88
+        }
+      },
+      {
+        "id": "sh/m1cnetkj",
+        "name": "Freeform 9",
+        "kind": "shape",
+        "position": {
+          "left": -760.95,
+          "top": -392.09,
+          "width": 1147.65,
+          "height": 1080.88
+        }
+      }
+    ]
+  },
+  {
+    "id": "sl/fu1gfa1s",
+    "index": 9,
+    "layout": {
+      "id": "ly/07y1cjyt",
+      "name": "Blank"
+    },
+    "elements": [
+      {
+        "id": "sh/18byd4zy",
+        "name": "Freeform 2",
+        "kind": "shape",
+        "position": {
+          "left": 32.65,
+          "top": 246.01,
+          "width": 442.49,
+          "height": 442.49
+        }
+      },
+      {
+        "id": "sh/g72x4zyd",
+        "name": "Freeform 3",
+        "kind": "shape",
+        "position": {
+          "left": 589.38,
+          "top": 516.94,
+          "width": 588.13,
+          "height": 153.98
+        }
+      },
+      {
+        "id": "sh/ri9g7uhw",
+        "name": "Freeform 4",
+        "kind": "shape",
+        "position": {
+          "left": 1286.39,
+          "top": 875.56,
+          "width": 588.13,
+          "height": 153.98
+        }
+      },
+      {
+        "id": "sh/tkby9kzm",
+        "name": "Freeform 6",
+        "kind": "shape",
+        "position": {
+          "left": 589.38,
+          "top": 875.56,
+          "width": 588.13,
+          "height": 153.98
+        }
+      },
+      {
+        "id": "sh/je9g3ahk",
+        "name": "Freeform 8",
+        "kind": "shape",
+        "position": {
+          "left": 587.16,
+          "top": 368.46,
+          "width": 590.35,
+          "height": 259.03
+        }
+      },
+      {
+        "id": "sh/id0fu50z",
+        "name": "TextBox 9",
+        "kind": "shape",
+        "position": {
+          "left": 587.16,
+          "top": 342.23,
+          "width": 590.35,
+          "height": 285.26
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Calibri",
+          "color": "#000000",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/98rehwve",
+        "name": "Freeform 11",
+        "kind": "shape",
+        "position": {
+          "left": 1284.17,
+          "top": 727.09,
+          "width": 590.35,
+          "height": 259.03
+        }
+      },
+      {
+        "id": "sh/m5gvmhwn",
+        "name": "TextBox 12",
+        "kind": "shape",
+        "position": {
+          "left": 1284.17,
+          "top": 700.85,
+          "width": 590.35,
+          "height": 285.26
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Calibri",
+          "color": "#000000",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/0jydkreh",
+        "name": "Freeform 14",
+        "kind": "shape",
+        "position": {
+          "left": 1284.17,
+          "top": 368.46,
+          "width": 590.35,
+          "height": 259.03
+        }
+      },
+      {
+        "id": "sh/1k7edwv2",
+        "name": "TextBox 15",
+        "kind": "shape",
+        "position": {
+          "left": 1284.17,
+          "top": 342.23,
+          "width": 590.35,
+          "height": 285.26
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Calibri",
+          "color": "#000000",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/zipwbmdc",
+        "name": "Freeform 17",
+        "kind": "shape",
+        "position": {
+          "left": 587.16,
+          "top": 727.09,
+          "width": 590.35,
+          "height": 259.03
+        }
+      },
+      {
+        "id": "sh/kfixwbe1",
+        "name": "TextBox 18",
+        "kind": "shape",
+        "position": {
+          "left": 587.16,
+          "top": 700.85,
+          "width": 590.35,
+          "height": 285.26
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Calibri",
+          "color": "#000000",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/lgbepgvm",
+        "name": "Freeform 19",
+        "kind": "shape",
+        "position": {
+          "left": 554.36,
+          "top": 345.46,
+          "width": 129.22,
+          "height": 164.35
+        }
+      },
+      {
+        "id": "sh/tw7e9gnq",
+        "name": "Freeform 20",
+        "kind": "shape",
+        "position": {
+          "left": 1251.37,
+          "top": 704.09,
+          "width": 129.22,
+          "height": 164.35
+        }
+      },
+      {
+        "id": "sh/svydgb65",
+        "name": "Freeform 21",
+        "kind": "shape",
+        "position": {
+          "left": 1251.37,
+          "top": 345.46,
+          "width": 129.22,
+          "height": 164.35
+        }
+      },
+      {
+        "id": "sh/7u5w765k",
+        "name": "Freeform 22",
+        "kind": "shape",
+        "position": {
+          "left": 554.36,
+          "top": 704.09,
+          "width": 129.22,
+          "height": 164.35
+        }
+      },
+      {
+        "id": "sh/6twve1oz",
+        "name": "Freeform 23",
+        "kind": "shape",
+        "position": {
+          "left": 67.9,
+          "top": 273.72,
+          "width": 67.8,
+          "height": 67.8
+        }
+      },
+      {
+        "id": "sh/5sne5wne",
+        "name": "Freeform 24",
+        "kind": "shape",
+        "position": {
+          "left": 382.61,
+          "top": 273.72,
+          "width": 55.93,
+          "height": 67.8
+        }
+      },
+      {
+        "id": "sh/kredcr6t",
+        "name": "Freeform 25",
+        "kind": "shape",
+        "position": {
+          "left": 117.62,
+          "top": 614.3,
+          "width": 69.95,
+          "height": 57.01
+        }
+      },
+      {
+        "id": "sh/jq5w365o",
+        "name": "Freeform 26",
+        "kind": "shape",
+        "position": {
+          "left": 394.34,
+          "top": 572.93,
+          "width": 63.33,
+          "height": 61.12
+        }
+      },
+      {
+        "id": "sh/i5wva1o3",
+        "name": "TextBox 27",
+        "kind": "textbox",
+        "text": "Future Work",
+        "position": {
+          "left": 240.53,
+          "top": 60,
+          "width": 1438.95,
+          "height": 82.73
+        },
+        "style": {
+          "fontSize": 61.32,
+          "typeface": "TT Hoves Bold",
+          "color": "#005A9C",
+          "bold": true,
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/w3ed8r6x",
+        "name": "TextBox 29",
+        "kind": "textbox",
+        "text": "Evaluate the system under realistic plant conditions.\n",
+        "position": {
+          "left": 683.58,
+          "top": 469.42,
+          "width": 494.62,
+          "height": 189.9
+        },
+        "style": {
+          "fontSize": 34.99,
+          "typeface": "TT Hoves",
+          "color": "#000000",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/m9sb2x4v",
+        "name": "TextBox 30",
+        "kind": "textbox",
+        "text": "Real Industrial Testbed",
+        "position": {
+          "left": 683.58,
+          "top": 408.83,
+          "width": 450.78,
+          "height": 46.86
+        },
+        "style": {
+          "fontSize": 36.39,
+          "typeface": "TT Hoves Bold",
+          "color": "#000000",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/8bat47ml",
+        "name": "TextBox 32",
+        "kind": "textbox",
+        "text": "Use semantic retrieval to reduce irrelevant matches.",
+        "position": {
+          "left": 1380.6,
+          "top": 828.04,
+          "width": 493.93,
+          "height": 141.61
+        },
+        "style": {
+          "fontSize": 34.99,
+          "typeface": "TT Hoves",
+          "color": "#000000",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/9w3uds36",
+        "name": "TextBox 33",
+        "kind": "textbox",
+        "text": "Better CVE Matching",
+        "position": {
+          "left": 1380.6,
+          "top": 767.45,
+          "width": 493.93,
+          "height": 46.86
+        },
+        "style": {
+          "fontSize": 36.39,
+          "typeface": "TT Hoves Bold",
+          "color": "#000000",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/z61s7il4",
+        "name": "TextBox 35",
+        "kind": "textbox",
+        "text": "Add more rules from industrial security standards.",
+        "position": {
+          "left": 1380.6,
+          "top": 469.42,
+          "width": 493.93,
+          "height": 141.61
+        },
+        "style": {
+          "fontSize": 34.99,
+          "typeface": "TT Hoves",
+          "color": "#000000",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/07atgnmp",
+        "name": "TextBox 36",
+        "kind": "textbox",
+        "text": "Wider Policy Coverage",
+        "position": {
+          "left": 1380.6,
+          "top": 408.83,
+          "width": 493.93,
+          "height": 46.86
+        },
+        "style": {
+          "fontSize": 36.39,
+          "typeface": "TT Hoves Bold",
+          "color": "#000000",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/q18bad4n",
+        "name": "TextBox 38",
+        "kind": "textbox",
+        "text": "Support larger networks and more monitoring events.",
+        "position": {
+          "left": 683.58,
+          "top": 828.04,
+          "width": 493.93,
+          "height": 93.33
+        },
+        "style": {
+          "fontSize": 34.99,
+          "typeface": "TT Hoves",
+          "color": "#000000",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/b2hs3il8",
+        "name": "TextBox 39",
+        "kind": "textbox",
+        "text": "Scalability",
+        "position": {
+          "left": 683.58,
+          "top": 767.45,
+          "width": 493.93,
+          "height": 46.86
+        },
+        "style": {
+          "fontSize": 36.39,
+          "typeface": "TT Hoves Bold",
+          "color": "#000000",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/3u18fepo",
+        "name": "TextBox 40",
+        "kind": "textbox",
+        "text": "01",
+        "position": {
+          "left": 554.36,
+          "top": 388.7,
+          "width": 107.26,
+          "height": 43.97
+        },
+        "style": {
+          "fontSize": 33.16,
+          "typeface": "TT Hoves Bold",
+          "color": "#FFFFFF",
+          "bold": true,
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/2ts769o3",
+        "name": "TextBox 41",
+        "kind": "textbox",
+        "text": "04",
+        "position": {
+          "left": 1251.37,
+          "top": 750.22,
+          "width": 107.26,
+          "height": 43.97
+        },
+        "style": {
+          "fontSize": 33.16,
+          "typeface": "TT Hoves Bold",
+          "color": "#FFFFFF",
+          "bold": true,
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/pwjqho7u",
+        "name": "TextBox 42",
+        "kind": "textbox",
+        "text": "02",
+        "position": {
+          "left": 1251.37,
+          "top": 388.7,
+          "width": 107.26,
+          "height": 43.97
+        },
+        "style": {
+          "fontSize": 33.16,
+          "typeface": "TT Hoves Bold",
+          "color": "#FFFFFF",
+          "bold": true,
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/4vap8j69",
+        "name": "TextBox 43",
+        "kind": "textbox",
+        "text": "03",
+        "position": {
+          "left": 554.36,
+          "top": 750.22,
+          "width": 107.26,
+          "height": 43.97
+        },
+        "style": {
+          "fontSize": 33.16,
+          "typeface": "TT Hoves Bold",
+          "color": "#FFFFFF",
+          "bold": true,
+          "alignment": "center"
+        }
+      }
+    ]
+  }
+]

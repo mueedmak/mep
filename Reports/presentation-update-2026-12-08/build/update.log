@@ -1,0 +1,77 @@
+MONO_WASM: WebAssembly resource does not have the expected content type "application/wasm", so falling back to slower ArrayBuffer instantiation.
+[pptx] Animation import for /ppt/slides/slide2.xml: Animation import failed for /ppt/slides/slide2.xml: Animation target spid '2' does not resolve to exactly one imported Element.id. Omitting set animation subtree.
+[pptx] Animation import for /ppt/slides/slide2.xml: Animation import failed for /ppt/slides/slide2.xml: Animation target spid '2' does not resolve to exactly one imported Element.id. Omitting anim animation subtree.
+[pptx] Animation import for /ppt/slides/slide2.xml: Animation import failed for /ppt/slides/slide2.xml: Animation target spid '2' does not resolve to exactly one imported Element.id. Omitting anim animation subtree.
+[pptx] Animation import for /ppt/slides/slide2.xml: Animation import failed for /ppt/slides/slide2.xml: Animation target spid '11' does not resolve to exactly one imported Element.id. Omitting set animation subtree.
+[pptx] Animation import for /ppt/slides/slide2.xml: Animation import failed for /ppt/slides/slide2.xml: Animation target spid '11' does not resolve to exactly one imported Element.id. Omitting anim animation subtree.
+[pptx] Animation import for /ppt/slides/slide2.xml: Animation import failed for /ppt/slides/slide2.xml: Animation target spid '11' does not resolve to exactly one imported Element.id. Omitting anim animation subtree.
+[pptx] Animation import for /ppt/slides/slide2.xml: Animation import failed for /ppt/slides/slide2.xml: Animation target spid '13' does not resolve to exactly one imported Element.id. Omitting set animation subtree.
+[pptx] Animation import for /ppt/slides/slide2.xml: Animation import failed for /ppt/slides/slide2.xml: Animation target spid '13' does not resolve to exactly one imported Element.id. Omitting anim animation subtree.
+[pptx] Animation import for /ppt/slides/slide2.xml: Animation import failed for /ppt/slides/slide2.xml: Animation target spid '13' does not resolve to exactly one imported Element.id. Omitting anim animation subtree.
+[pptx] Animation import for /ppt/slides/slide2.xml: Animation import failed for /ppt/slides/slide2.xml: Animation target spid '8' does not resolve to exactly one imported Element.id. Omitting set animation subtree.
+[pptx] Animation import for /ppt/slides/slide2.xml: Animation import failed for /ppt/slides/slide2.xml: Animation target spid '8' does not resolve to exactly one imported Element.id. Omitting anim animation subtree.
+[pptx] Animation import for /ppt/slides/slide2.xml: Animation import failed for /ppt/slides/slide2.xml: Animation target spid '8' does not resolve to exactly one imported Element.id. Omitting anim animation subtree.
+[pptx] Animation import for /ppt/slides/slide2.xml: Animation import failed for /ppt/slides/slide2.xml: Animation target spid '15' does not resolve to exactly one imported Element.id. Omitting set animation subtree.
+[pptx] Animation import for /ppt/slides/slide2.xml: Animation import failed for /ppt/slides/slide2.xml: Animation target spid '15' does not resolve to exactly one imported Element.id. Omitting anim animation subtree.
+[pptx] Animation import for /ppt/slides/slide2.xml: Animation import failed for /ppt/slides/slide2.xml: Animation target spid '15' does not resolve to exactly one imported Element.id. Omitting anim animation subtree.
+[pptx] Animation import for /ppt/slides/slide2.xml: Animation import failed for /ppt/slides/slide2.xml: Animation target spid '17' does not resolve to exactly one imported Element.id. Omitting set animation subtree.
+[pptx] Animation import for /ppt/slides/slide2.xml: Animation import failed for /ppt/slides/slide2.xml: Animation target spid '17' does not resolve to exactly one imported Element.id. Omitting anim animation subtree.
+[pptx] Animation import for /ppt/slides/slide2.xml: Animation import failed for /ppt/slides/slide2.xml: Animation target spid '17' does not resolve to exactly one imported Element.id. Omitting anim animation subtree.
+[pptx] Animation import for /ppt/slides/slide2.xml: Animation import failed for /ppt/slides/slide2.xml: Animation target spid '5' does not resolve to exactly one imported Element.id. Omitting set animation subtree.
+[pptx] Animation import for /ppt/slides/slide2.xml: Animation import failed for /ppt/slides/slide2.xml: Animation target spid '5' does not resolve to exactly one imported Element.id. Omitting anim animation subtree.
+[pptx] Animation import for /ppt/slides/slide2.xml: Animation import failed for /ppt/slides/slide2.xml: Animation target spid '5' does not resolve to exactly one imported Element.id. Omitting anim animation subtree.
+[pptx] Animation import for /ppt/slides/slide2.xml: Animation import failed for /ppt/slides/slide2.xml: Animation target spid '19' does not resolve to exactly one imported Element.id. Omitting set animation subtree.
+[pptx] Animation import for /ppt/slides/slide2.xml: Animation import failed for /ppt/slides/slide2.xml: Animation target spid '19' does not resolve to exactly one imported Element.id. Omitting anim animation subtree.
+[pptx] Animation import for /ppt/slides/slide2.xml: Animation import failed for /ppt/slides/slide2.xml: Animation target spid '19' does not resolve to exactly one imported Element.id. Omitting anim animation subtree.
+[pptx] Animation import for /ppt/slides/slide2.xml: Animation import failed for /ppt/slides/slide2.xml: Animation target spid '21' does not resolve to exactly one imported Element.id. Omitting set animation subtree.
+[pptx] Animation import for /ppt/slides/slide2.xml: Animation import failed for /ppt/slides/slide2.xml: Animation target spid '21' does not resolve to exactly one imported Element.id. Omitting anim animation subtree.
+[pptx] Animation import for /ppt/slides/slide2.xml: Animation import failed for /ppt/slides/slide2.xml: Animation target spid '21' does not resolve to exactly one imported Element.id. Omitting anim animation subtree.
+[pptx] Animation import for /ppt/slides/slide8.xml: Animation import failed for /ppt/slides/slide8.xml: Animation target spid '7' does not resolve to exactly one imported Element.id. Omitting set animation subtree.
+[pptx] Animation import for /ppt/slides/slide8.xml: Animation import failed for /ppt/slides/slide8.xml: Animation target spid '7' does not resolve to exactly one imported Element.id. Omitting anim animation subtree.
+[pptx] Animation import for /ppt/slides/slide8.xml: Animation import failed for /ppt/slides/slide8.xml: Animation target spid '7' does not resolve to exactly one imported Element.id. Omitting anim animation subtree.
+[pptx] Animation import for /ppt/slides/slide8.xml: Animation import failed for /ppt/slides/slide8.xml: Animation target spid '28' does not resolve to exactly one imported Element.id. Omitting set animation subtree.
+[pptx] Animation import for /ppt/slides/slide8.xml: Animation import failed for /ppt/slides/slide8.xml: Animation target spid '28' does not resolve to exactly one imported Element.id. Omitting anim animation subtree.
+[pptx] Animation import for /ppt/slides/slide8.xml: Animation import failed for /ppt/slides/slide8.xml: Animation target spid '28' does not resolve to exactly one imported Element.id. Omitting anim animation subtree.
+[pptx] Animation import for /ppt/slides/slide8.xml: Animation import failed for /ppt/slides/slide8.xml: Animation target spid '13' does not resolve to exactly one imported Element.id. Omitting set animation subtree.
+[pptx] Animation import for /ppt/slides/slide8.xml: Animation import failed for /ppt/slides/slide8.xml: Animation target spid '13' does not resolve to exactly one imported Element.id. Omitting anim animation subtree.
+[pptx] Animation import for /ppt/slides/slide8.xml: Animation import failed for /ppt/slides/slide8.xml: Animation target spid '13' does not resolve to exactly one imported Element.id. Omitting anim animation subtree.
+[pptx] Animation import for /ppt/slides/slide8.xml: Animation import failed for /ppt/slides/slide8.xml: Animation target spid '34' does not resolve to exactly one imported Element.id. Omitting set animation subtree.
+[pptx] Animation import for /ppt/slides/slide8.xml: Animation import failed for /ppt/slides/slide8.xml: Animation target spid '34' does not resolve to exactly one imported Element.id. Omitting anim animation subtree.
+[pptx] Animation import for /ppt/slides/slide8.xml: Animation import failed for /ppt/slides/slide8.xml: Animation target spid '34' does not resolve to exactly one imported Element.id. Omitting anim animation subtree.
+[pptx] Animation import for /ppt/slides/slide8.xml: Animation import failed for /ppt/slides/slide8.xml: Animation target spid '16' does not resolve to exactly one imported Element.id. Omitting set animation subtree.
+[pptx] Animation import for /ppt/slides/slide8.xml: Animation import failed for /ppt/slides/slide8.xml: Animation target spid '16' does not resolve to exactly one imported Element.id. Omitting anim animation subtree.
+[pptx] Animation import for /ppt/slides/slide8.xml: Animation import failed for /ppt/slides/slide8.xml: Animation target spid '16' does not resolve to exactly one imported Element.id. Omitting anim animation subtree.
+[pptx] Animation import for /ppt/slides/slide8.xml: Animation import failed for /ppt/slides/slide8.xml: Animation target spid '37' does not resolve to exactly one imported Element.id. Omitting set animation subtree.
+[pptx] Animation import for /ppt/slides/slide8.xml: Animation import failed for /ppt/slides/slide8.xml: Animation target spid '37' does not resolve to exactly one imported Element.id. Omitting anim animation subtree.
+[pptx] Animation import for /ppt/slides/slide8.xml: Animation import failed for /ppt/slides/slide8.xml: Animation target spid '37' does not resolve to exactly one imported Element.id. Omitting anim animation subtree.
+[pptx] Animation import for /ppt/slides/slide8.xml: Animation import failed for /ppt/slides/slide8.xml: Animation target spid '10' does not resolve to exactly one imported Element.id. Omitting set animation subtree.
+[pptx] Animation import for /ppt/slides/slide8.xml: Animation import failed for /ppt/slides/slide8.xml: Animation target spid '10' does not resolve to exactly one imported Element.id. Omitting anim animation subtree.
+[pptx] Animation import for /ppt/slides/slide8.xml: Animation import failed for /ppt/slides/slide8.xml: Animation target spid '10' does not resolve to exactly one imported Element.id. Omitting anim animation subtree.
+[pptx] Animation import for /ppt/slides/slide8.xml: Animation import failed for /ppt/slides/slide8.xml: Animation target spid '31' does not resolve to exactly one imported Element.id. Omitting set animation subtree.
+[pptx] Animation import for /ppt/slides/slide8.xml: Animation import failed for /ppt/slides/slide8.xml: Animation target spid '31' does not resolve to exactly one imported Element.id. Omitting anim animation subtree.
+[pptx] Animation import for /ppt/slides/slide8.xml: Animation import failed for /ppt/slides/slide8.xml: Animation target spid '31' does not resolve to exactly one imported Element.id. Omitting anim animation subtree.
+[artifact-tool] embedded_font_temp_file_failed: UNKNOWN: unknown error, rename 'C:\Users\Abdul Mueed\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{21f92fa7-e5a8-4c64-9498-6414a9ed96ee}\Temp\artifact-tool-embedded-fonts-DFNWDF\embedded-font-6eaf35e2e6ffe3e449c72982d662481cb763d40f6f473fcd7ac375e44cb89533.otf.9aaab784-6680-44cb-b580-c7f688240901.tmp' -> 'C:\Users\Abdul Mueed\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{21f92fa7-e5a8-4c64-9498-6414a9ed96ee}\Temp\artifact-tool-embedded-fonts-DFNWDF\embedded-font-6eaf35e2e6ffe3e449c72982d662481cb763d40f6f473fcd7ac375e44cb89533.otf'
+[artifact-tool] embedded_font_name_mismatch: EOT subfamily "Regular" does not match decoded SFNT name "Bold".
+[artifact-tool] embedded_font_face_mismatch: Decoded font reports weight 700 and italic=false, which does not match the authored regular face (expected weight 300-500 and italic=false).
+[artifact-tool] embedded_font_subset_missing_glyph: Embedded font is subsetted; glyph coverage checks are not available yet.
+[artifact-tool] embedded_font_face_mismatch: Decoded font reports weight 700 and italic=true, which does not match the authored regular face (expected weight 300-500 and italic=false).
+[artifact-tool] embedded_font_temp_file_failed: UNKNOWN: unknown error, rename 'C:\Users\Abdul Mueed\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{21f92fa7-e5a8-4c64-9498-6414a9ed96ee}\Temp\artifact-tool-embedded-fonts-DFNWDF\embedded-font-d81da05f6365e1480e92c723289886e3392c709979c1b75ce8e016b50e050e58.ttf.47d06d63-9d1d-429c-8dcd-fc5ca47c8f4d.tmp' -> 'C:\Users\Abdul Mueed\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{21f92fa7-e5a8-4c64-9498-6414a9ed96ee}\Temp\artifact-tool-embedded-fonts-DFNWDF\embedded-font-d81da05f6365e1480e92c723289886e3392c709979c1b75ce8e016b50e050e58.ttf'
+[artifact-tool] embedded_font_temp_file_failed: UNKNOWN: unknown error, rename 'C:\Users\Abdul Mueed\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{21f92fa7-e5a8-4c64-9498-6414a9ed96ee}\Temp\artifact-tool-embedded-fonts-DFNWDF\embedded-font-15d7bd226dadb360f7ce4531a2f6def4a6a801f3cf623e31ccbfc188ce59c328.ttf.16613818-dc81-4491-be47-e21c901bca5c.tmp' -> 'C:\Users\Abdul Mueed\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{21f92fa7-e5a8-4c64-9498-6414a9ed96ee}\Temp\artifact-tool-embedded-fonts-DFNWDF\embedded-font-15d7bd226dadb360f7ce4531a2f6def4a6a801f3cf623e31ccbfc188ce59c328.ttf'
+Slide hwbqtkby skipped unsupported PowerPoint timing. Unsupported timing node 3. Unsupported timing node 29. Unsupported timing node 55.
+Slide jyx0ra1s skipped unsupported PowerPoint timing. Unsupported timing node 3. Unsupported timing node 9. Unsupported timing node 23.
+Slide fu1gfa1s skipped unsupported PowerPoint timing. Unsupported timing node 3. Unsupported timing node 25. Unsupported timing node 43. Unsupported timing node 65.
+Inspect result written to file: A:/LATEST_FYP_MIDEVAL/FYP/Reports/presentation-update-2026-12-08/build/candidate.pptx.inspect.ndjson
+Rendered updated 1
+Rendered updated 2
+Rendered updated 3
+Rendered updated 4
+Rendered updated 5
+Rendered updated 6
+Rendered updated 7
+Rendered updated 8
+Rendered updated 9
+Rendered updated 10
+Rendered updated 11
+Rendered updated 12
+Rendered updated 13
+Saved 13 slides: 8 timed introduction/demo, 5 technical backups

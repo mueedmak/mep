@@ -1,0 +1,6 @@
+{
+  "source": "Existing cve_database.pkl and ot_cve_database.pkl",
+  "general_rows": 212692,
+  "ot_rows": 5950,
+  "missing_evidence": "Original policy labels and full CPE configurations are not recoverable from these artifacts."
+}

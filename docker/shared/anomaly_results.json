@@ -1,0 +1,137 @@
+[
+  {
+    "ip": "127.0.0.1",
+    "port": 502,
+    "device_type": "Dosing_Pump_PLC",
+    "samples_seen": 30,
+    "anomaly_score": 0.699,
+    "is_anomalous": false,
+    "reason": "packet volume 1.0x normal (confirming, 1/2)"
+  },
+  {
+    "ip": "127.0.0.1",
+    "port": 10201,
+    "device_type": "Filtration_PLC",
+    "samples_seen": 30,
+    "anomaly_score": 0.0,
+    "is_anomalous": false,
+    "reason": "normal"
+  },
+  {
+    "ip": "127.0.0.1",
+    "port": 47808,
+    "device_type": "Ventilation_Controller",
+    "samples_seen": 30,
+    "anomaly_score": 0.0,
+    "is_anomalous": false,
+    "reason": "normal"
+  },
+  {
+    "ip": "127.0.0.1",
+    "port": 20000,
+    "device_type": "Water_Level_RTU",
+    "samples_seen": 30,
+    "anomaly_score": 0.0,
+    "is_anomalous": false,
+    "reason": "normal"
+  },
+  {
+    "ip": "127.0.0.1",
+    "port": 5020,
+    "device_type": "WaterQuality_Sensor",
+    "samples_seen": 30,
+    "anomaly_score": 0.0,
+    "is_anomalous": false,
+    "reason": "normal"
+  },
+  {
+    "ip": "127.0.0.1",
+    "port": 6230,
+    "device_type": "SCADA_Server",
+    "samples_seen": 30,
+    "anomaly_score": 0.0,
+    "is_anomalous": false,
+    "reason": "normal"
+  },
+  {
+    "ip": "127.0.0.1",
+    "port": 80,
+    "device_type": "HMI_Interface",
+    "samples_seen": 30,
+    "anomaly_score": 0.614,
+    "is_anomalous": false,
+    "reason": "packet volume 0.8x normal (confirming, 1/2)"
+  },
+  {
+    "ip": "127.0.0.1",
+    "port": 5031,
+    "device_type": "Turbidity_Sensor_PLC",
+    "samples_seen": 30,
+    "anomaly_score": 0.0,
+    "is_anomalous": false,
+    "reason": "normal"
+  },
+  {
+    "ip": "127.0.0.1",
+    "port": 5032,
+    "device_type": "UV_Disinfection_PLC",
+    "samples_seen": 30,
+    "anomaly_score": 0.0,
+    "is_anomalous": false,
+    "reason": "normal"
+  },
+  {
+    "ip": "127.0.0.1",
+    "port": 20001,
+    "device_type": "Flow_Meter_RTU",
+    "samples_seen": 30,
+    "anomaly_score": 0.0,
+    "is_anomalous": false,
+    "reason": "normal"
+  },
+  {
+    "ip": "127.0.0.1",
+    "port": 8080,
+    "device_type": "Backup_HMI_Interface",
+    "samples_seen": 30,
+    "anomaly_score": 0.0,
+    "is_anomalous": false,
+    "reason": "normal"
+  },
+  {
+    "ip": "127.0.0.1",
+    "port": 443,
+    "device_type": "Historian",
+    "samples_seen": 30,
+    "anomaly_score": 0.0,
+    "is_anomalous": false,
+    "reason": "normal"
+  },
+  {
+    "ip": "127.0.0.1",
+    "port": 2222,
+    "device_type": "Engineering_WS",
+    "samples_seen": 30,
+    "anomaly_score": 0.0,
+    "is_anomalous": false,
+    "reason": "normal"
+  },
+  {
+    "ip": "127.0.0.1",
+    "port": 10203,
+    "device_type": "Reservoir_Level_PLC",
+    "samples_seen": 30,
+    "anomaly_score": 0.0,
+    "is_anomalous": false,
+    "reason": "normal"
+  },
+  {
+    "ip": "127.0.0.1",
+    "port": 10204,
+    "device_type": "Booster_Pump_PLC",
+    "samples_seen": 30,
+    "anomaly_score": 0.0,
+    "is_anomalous": false,
+    "reason": "normal"
+  }
+]

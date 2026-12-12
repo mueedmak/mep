@@ -1,0 +1,25 @@
+
+> format
+> prettier --write "Dashboard/static/{session,readability}.js" "Dashboard/static/{base,readability}.css" "Dashboard/static/pages/*.js" "Testing/*.js" "tests/ui/*.js"
+
+Dashboard/static/readability.js 68ms (unchanged)
+Dashboard/static/session.js 9ms (unchanged)
+Dashboard/static/base.css 161ms (unchanged)
+Dashboard/static/readability.css 47ms (unchanged)
+Dashboard/static/pages/alerts.js 67ms
+Dashboard/static/pages/assets.js 37ms
+Dashboard/static/pages/attack_paths.js 96ms
+Dashboard/static/pages/base.js 24ms
+Dashboard/static/pages/evidence.js 37ms
+Dashboard/static/pages/index.js 37ms
+Dashboard/static/pages/pipeline.js 9ms
+Dashboard/static/pages/policy.js 41ms
+Dashboard/static/pages/remediation.js 23ms
+Dashboard/static/pages/vulnerabilities.js 11ms
+Testing/review_ui.js 21ms (unchanged)
+tests/ui/template_source.js 3ms (unchanged)
+tests/ui/test_alert_graph_ui.js 8ms
+tests/ui/test_policy_manual_review.js 8ms
+tests/ui/test_remediation_workflow.js 4ms
+tests/ui/test_scan_controls.js 6ms
+tests/ui/test_vulnerability_cards.js 6ms

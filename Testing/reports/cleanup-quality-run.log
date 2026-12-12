@@ -1,0 +1,66 @@
+Parsed 156 Python modules with purpose docstrings
+Running: C:\Users\Abdul Mueed\AppData\Local\Programs\Python\Python311\python.exe -m ruff check .
+All checks passed!
+Running: C:\Users\Abdul Mueed\AppData\Local\Programs\Python\Python311\python.exe -m ruff format --check .
+191 files already formatted
+Running: C:\Users\Abdul Mueed\AppData\Local\Programs\Python\Python311\python.exe -m djlint Dashboard/templates --check
+
+
+Checking 0/11 files            00:00    
+Checking 1/11 files            00:05    
+Checking 2/11 files �          00:06    
+Checking 3/11 files ��         00:07    
+Checking 4/11 files ���        00:08    
+Checking 6/11 files �����      00:08    
+Checking 8/11 files �������    00:08    
+Checking 9/11 files ��������   00:09    
+Checking 10/11 files ���������  00:09    
+Checking 11/11 files ���������� 00:09    
+                                         
+
+Checking 11/11 files ���������� 00:09    
+Checking 11/11 files ���������� 00:09    
+
+
+0 files would be updated.
+
+Running: C:\Program Files\nodejs\npm.CMD run format:check
+
+> format:check
+> prettier --check "Dashboard/static/{session,readability}.js" "Dashboard/static/{base,readability}.css" "Dashboard/static/pages/*.js" "Testing/*.js" "tests/ui/*.js"
+
+Checking formatting...
+All matched files use Prettier code style!
+Running: C:\Users\Abdul Mueed\AppData\Local\Programs\Python\Python311\python.exe -m pytest tests -q -p no:cacheprovider --junitxml=Testing/reports/cleanup-final-2026-12-04.xml
+============================= test session starts =============================
+platform win32 -- Python 3.11.8, pytest-9.1.1, pluggy-1.6.0
+rootdir: A:\LATEST_FYP_MIDEVAL\FYP
+configfile: pytest.ini
+plugins: anyio-4.15.1, hypothesis-6.156.6
+collected 239 items
+
+tests\test_alert_graph_ui.py .                                           [  0%]
+tests\test_attack_path.py .............                                  [  5%]
+tests\test_attack_path_integration.py ...                                [  7%]
+tests\test_attack_path_props.py ......                                   [  9%]
+tests\test_cve_matching.py ..................................            [ 23%]
+tests\test_docker_backend.py .......                                     [ 26%]
+tests\test_evidence_database.py ......                                   [ 29%]
+tests\test_evidence_flow.py ..........................                   [ 40%]
+tests\test_ids_evidence.py ...                                           [ 41%]
+tests\test_monitoring_view.py ...                                        [ 42%]
+tests\test_new_workflows.py ....                                         [ 44%]
+tests\test_policy_database_flow.py .........                             [ 48%]
+tests\test_policy_manual_review.py .......                               [ 51%]
+tests\test_remediation_ui.py .                                           [ 51%]
+tests\test_risk_formula.py ............................................. [ 70%]
+............................                                             [ 82%]
+tests\test_risk_standards.py .........................                   [ 92%]
+tests\test_scan_controls.py ........                                     [ 95%]
+tests\test_security.py ....                                              [ 97%]
+tests\test_sync_db_attack_paths.py ....                                  [ 99%]
+tests\test_unassessed_path_cost.py .                                     [ 99%]
+tests\test_vulnerability_cards.py .                                      [100%]
+
+- generated xml file: A:\LATEST_FYP_MIDEVAL\FYP\Testing\reports\cleanup-final-2026-12-04.xml -
+======================= 239 passed in 87.37s (0:01:27) ========================

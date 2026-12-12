@@ -1,0 +1,216 @@
+- generic [ref=f1e1]:
+  - navigation [ref=f1e2]:
+    - generic [ref=f1e3]:
+      - generic [ref=f1e4]: CAVE-OT
+      - generic [ref=f1e5]: CONTEXT-AWARE VULNERABILITY ENGINE
+      - generic [ref=f1e6]: OT/ICS SECURITY
+    - generic [ref=f1e7]:
+      - generic [ref=f1e8]: MONITORING
+      - link " Dashboard" [ref=f1e9] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f1e10]: 
+        - generic [ref=f1e11]: Dashboard
+      - link " Assets" [ref=f1e12] [cursor=pointer]:
+        - /url: /assets
+        - generic [ref=f1e13]: 
+        - generic [ref=f1e14]: Assets
+      - link " Vulnerabilities" [ref=f1e15] [cursor=pointer]:
+        - /url: /vulnerabilities
+        - generic [ref=f1e16]: 
+        - generic [ref=f1e17]: Vulnerabilities
+      - link " Alerts" [ref=f1e18] [cursor=pointer]:
+        - /url: /alerts
+        - generic [ref=f1e19]: 
+        - generic [ref=f1e20]: Alerts
+      - link " Policy Compliance" [ref=f1e21] [cursor=pointer]:
+        - /url: /policy
+        - generic [ref=f1e22]: 
+        - generic [ref=f1e23]: Policy Compliance
+      - link " Attack Paths" [ref=f1e24] [cursor=pointer]:
+        - /url: /attack_paths
+        - generic [ref=f1e25]: 
+        - generic [ref=f1e26]: Attack Paths
+      - link " Evidence review" [ref=f1e27] [cursor=pointer]:
+        - /url: /evidence
+        - generic [ref=f1e28]: 
+        - generic [ref=f1e29]: Evidence review
+      - link " Remediation Advisor" [ref=f1e30] [cursor=pointer]:
+        - /url: /remediation
+        - generic [ref=f1e31]: 
+        - generic [ref=f1e32]: Remediation Advisor
+    - generic [ref=f1e33]: LIVE MONITORING
+  - generic [ref=f1e35]:
+    - generic [ref=f1e36]:
+      - generic [ref=f1e37]: Dashboard
+      - generic [ref=f1e38]:
+        - generic [ref=f1e39]: 9 Dec 2026, 13:42:21 PKT
+        - button "PASSIVE SCAN — RUNNING (click to stop)" [ref=f1e40] [cursor=pointer]
+    - generic [ref=f1e43]:
+      - status [ref=f1e44]: Monitoring is running. Findings refresh as complete scan cycles arrive.
+      - generic [ref=f1e45]:
+        - generic [ref=f1e46]:
+          - generic [ref=f1e48]:
+            - generic [ref=f1e49]: Total Assets
+            - generic [ref=f1e50]: "15"
+            - generic [ref=f1e51]: 15 recently observed
+            - text: 
+          - generic [ref=f1e53]:
+            - generic [ref=f1e54]: Critical CVEs
+            - generic [ref=f1e55]: "4"
+            - generic [ref=f1e56]: 30 high · potential matches included
+            - text: 
+          - generic [ref=f1e58]:
+            - generic [ref=f1e59]: Total CVEs
+            - generic [ref=f1e60]: "187"
+            - generic [ref=f1e61]: 0 confirmed · 187 potential · 8 KEV entries
+            - group [ref=f1e62]:
+              - generic "View KEV matches" [ref=f1e63] [cursor=pointer]
+            - text: 
+          - generic [ref=f1e65]:
+            - generic [ref=f1e66]: Recorded Alerts
+            - generic [ref=f1e67]: "1281"
+            - generic [ref=f1e68]: 0 recorded signature matches
+            - text: 
+          - generic [ref=f1e70]:
+            - generic [ref=f1e71]: Anomalous Assets
+            - generic [ref=f1e72]: "0"
+            - generic [ref=f1e73]: unusual behavior, no CVE required
+            - text: 
+        - generic [ref=f1e74]:
+          - generic [ref=f1e77]:
+            - generic [ref=f1e78]: CVE Distribution by Device
+            - generic [ref=f1e79]: STACKED BY SEVERITY
+          - generic [ref=f1e85]:
+            - generic [ref=f1e86]: Risk Tier Distribution
+            - generic [ref=f1e87]: ALL CVEs
+        - generic [ref=f1e91]:
+          - generic [ref=f1e92]: CVSS Score Ranges
+          - generic [ref=f1e99]: IT vs OT Zone Risk
+        - generic [ref=f1e106]:
+          - generic [ref=f1e107]:
+            - generic [ref=f1e108]: Highest Risk Total CVEs
+            - link "VIEW ALL →" [ref=f1e109] [cursor=pointer]:
+              - /url: /vulnerabilities
+          - table [ref=f1e112]:
+            - rowgroup [ref=f1e113]:
+              - row [ref=f1e114]:
+                - columnheader "CVE ID" [ref=f1e115]
+                - columnheader "Device" [ref=f1e116]
+                - columnheader "Zone" [ref=f1e117]
+                - columnheader "CVSS" [ref=f1e118]
+                - columnheader "EPSS" [ref=f1e119]
+                - columnheader "Risk Score" [ref=f1e120]
+                - columnheader "Tier" [ref=f1e121]
+                - columnheader "Applicability" [ref=f1e122]
+            - rowgroup [ref=f1e123]:
+              - row [ref=f1e124]:
+                - cell "CVE-2018-7790" [ref=f1e125]
+                - cell "Schneider Electric Modicon M221 · 127.0.0.1" [ref=f1e126]:
+                  - generic [ref=f1e127]: Schneider Electric
+                  - generic [ref=f1e128]: Modicon M221 · 127.0.0.1
+                - cell "OT" [ref=f1e129]
+                - cell "9.8" [ref=f1e130]
+                - cell "2.48%" [ref=f1e131]
+                - cell "9.2" [ref=f1e132]
+                - cell "CRITICAL" [ref=f1e137]
+                - cell "POTENTIAL" [ref=f1e138]
+              - row [ref=f1e139]:
+                - cell "CVE-2018-7791" [ref=f1e140]
+                - cell "Schneider Electric Modicon M221 · 127.0.0.1" [ref=f1e141]:
+                  - generic [ref=f1e142]: Schneider Electric
+                  - generic [ref=f1e143]: Modicon M221 · 127.0.0.1
+                - cell "OT" [ref=f1e144]
+                - cell "9.8" [ref=f1e145]
+                - cell "1.90%" [ref=f1e146]
+                - cell "9.2" [ref=f1e147]
+                - cell "CRITICAL" [ref=f1e152]
+                - cell "POTENTIAL" [ref=f1e153]
+              - row [ref=f1e154]:
+                - cell "CVE-2018-7790" [ref=f1e155]
+                - cell "Schneider Electric Modicon M221 · 127.0.0.1" [ref=f1e156]:
+                  - generic [ref=f1e157]: Schneider Electric
+                  - generic [ref=f1e158]: Modicon M221 · 127.0.0.1
+                - cell "OT" [ref=f1e159]
+                - cell "9.8" [ref=f1e160]
+                - cell "2.48%" [ref=f1e161]
+                - cell "9.0" [ref=f1e162]
+                - cell "CRITICAL" [ref=f1e167]
+                - cell "POTENTIAL" [ref=f1e168]
+              - row [ref=f1e169]:
+                - cell "CVE-2018-7791" [ref=f1e170]
+                - cell "Schneider Electric Modicon M221 · 127.0.0.1" [ref=f1e171]:
+                  - generic [ref=f1e172]: Schneider Electric
+                  - generic [ref=f1e173]: Modicon M221 · 127.0.0.1
+                - cell "OT" [ref=f1e174]
+                - cell "9.8" [ref=f1e175]
+                - cell "1.90%" [ref=f1e176]
+                - cell "9.0" [ref=f1e177]
+                - cell "CRITICAL" [ref=f1e182]
+                - cell "POTENTIAL" [ref=f1e183]
+              - row [ref=f1e184]:
+                - cell "CVE-2025-20333" [ref=f1e185]
+                - cell "Cisco ASA Firewall · 127.0.0.1" [ref=f1e186]:
+                  - generic [ref=f1e187]: Cisco
+                  - generic [ref=f1e188]: ASA Firewall · 127.0.0.1
+                - cell "IT" [ref=f1e189]
+                - cell "9.9" [ref=f1e190]
+                - cell "40.39%" [ref=f1e191]
+                - cell "8.8" [ref=f1e192]
+                - cell "HIGH" [ref=f1e197]
+                - cell "POTENTIAL" [ref=f1e198]
+              - row [ref=f1e199]:
+                - cell "CVE-2016-8673" [ref=f1e200]
+                - cell "Siemens S7-300 · 127.0.0.1" [ref=f1e201]:
+                  - generic [ref=f1e202]: Siemens
+                  - generic [ref=f1e203]: S7-300 · 127.0.0.1
+                - cell "OT" [ref=f1e204]
+                - cell "8.8" [ref=f1e205]
+                - cell "1.09%" [ref=f1e206]
+                - cell "8.7" [ref=f1e207]
+                - cell "HIGH" [ref=f1e212]
+                - cell "POTENTIAL" [ref=f1e213]
+              - row [ref=f1e214]:
+                - cell "CVE-2016-8673" [ref=f1e215]
+                - cell "Siemens S7-300 · 127.0.0.1" [ref=f1e216]:
+                  - generic [ref=f1e217]: Siemens
+                  - generic [ref=f1e218]: S7-300 · 127.0.0.1
+                - cell "OT" [ref=f1e219]
+                - cell "8.8" [ref=f1e220]
+                - cell "1.09%" [ref=f1e221]
+                - cell "8.5" [ref=f1e222]
+                - cell "HIGH" [ref=f1e227]
+                - cell "POTENTIAL" [ref=f1e228]
+              - row [ref=f1e229]:
+                - cell "CVE-2018-0101" [ref=f1e230]
+                - cell "Cisco ASA Firewall · 127.0.0.1" [ref=f1e231]:
+                  - generic [ref=f1e232]: Cisco
+                  - generic [ref=f1e233]: ASA Firewall · 127.0.0.1
+                - cell "IT" [ref=f1e234]
+                - cell "10" [ref=f1e235]
+                - cell "86.78%" [ref=f1e236]
+                - cell "8.4" [ref=f1e237]
+                - cell "HIGH" [ref=f1e242]
+                - cell "POTENTIAL" [ref=f1e243]
+              - row [ref=f1e244]:
+                - cell "CVE-2016-1287" [ref=f1e245]
+                - cell "Cisco ASA Firewall · 127.0.0.1" [ref=f1e246]:
+                  - generic [ref=f1e247]: Cisco
+                  - generic [ref=f1e248]: ASA Firewall · 127.0.0.1
+                - cell "IT" [ref=f1e249]
+                - cell "9.8" [ref=f1e250]
+                - cell "76.98%" [ref=f1e251]
+                - cell "8.2" [ref=f1e252]
+                - cell "HIGH" [ref=f1e257]
+                - cell "POTENTIAL" [ref=f1e258]
+              - row [ref=f1e259]:
+                - cell "CVE-2024-20353" [ref=f1e260]
+                - cell "Cisco ASA Firewall · 127.0.0.1" [ref=f1e261]:
+                  - generic [ref=f1e262]: Cisco
+                  - generic [ref=f1e263]: ASA Firewall · 127.0.0.1
+                - cell "IT" [ref=f1e264]
+                - cell "8.6" [ref=f1e265]
+                - cell "70.69%" [ref=f1e266]
+                - cell "7.9" [ref=f1e267]
+                - cell "HIGH" [ref=f1e272]
+                - cell "POTENTIAL" [ref=f1e273]
+      - text: 

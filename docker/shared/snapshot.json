@@ -1,0 +1,12 @@
+{
+  "cycle_id": "472aeb5c9aa9437a8e929c346279bbac",
+  "generated_at": "2026-12-11T15:19:42.137210+00:00",
+  "files": {
+    "assets.json": "86369d9509660bb61d879095695f4d72705464608ee6802434a04e141cab3fd5",
+    "vulnerability_scan_results.json": "6ff9c2ee3e4ec6a5ca39b2fbcccba9360c851e94fdbc1aa762b85103360d7129",
+    "risk_scored_results.json": "ecaf9ea9fcecd964176b2925e0fac25d850d07cc2f2364df176c261f756259c6",
+    "suricata_context.json": "81f1b9e148cf9583fba588b55dc2a27eb48ae288bf9f112a50b19c838caafcd5",
+    "anomaly_results.json": "c307daf5f3c0b8062a8940f9f9461161f70289ce5d0c4968c79662c72c422b8e",
+    "attack_paths.json": "46fdce32696d1b65f90c1535129bf7ea0ad9e37bc9800ba4fd4c6ee5830e5240"
+  }
+}

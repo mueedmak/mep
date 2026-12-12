@@ -1,0 +1,6 @@
+{
+  "enabled": true,
+  "asset": "Booster_Pump_PLC",
+  "offline_seconds": 60,
+  "online_seconds": 60
+}

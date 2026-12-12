@@ -1,0 +1,2933 @@
+[
+  {
+    "id": "sl/y90nupkv",
+    "index": 0,
+    "elements": [
+      {
+        "id": "sh/k3yl0zql",
+        "name": "Freeform 3",
+        "kind": "shape",
+        "position": {
+          "left": 1066.67,
+          "top": 178.33,
+          "width": 730.79,
+          "height": 641.81
+        }
+      },
+      {
+        "id": "sh/7qp4be9c",
+        "name": "Freeform 4",
+        "kind": "shape",
+        "position": {
+          "left": 1065.17,
+          "top": 176.83,
+          "width": 733.79,
+          "height": 644.81
+        }
+      },
+      {
+        "id": "sh/ts7md4r2",
+        "name": "Freeform 6",
+        "kind": "shape",
+        "position": {
+          "left": 1477.75,
+          "top": 787.35,
+          "width": 835.27,
+          "height": 840.74
+        }
+      },
+      {
+        "id": "sh/fu94fe98",
+        "name": "Freeform 8",
+        "kind": "shape",
+        "position": {
+          "left": 62.06,
+          "top": 577.06,
+          "width": 123.27,
+          "height": 107.36
+        }
+      },
+      {
+        "id": "sh/utg3698n",
+        "name": "TextBox 9",
+        "kind": "textbox",
+        "text": "Context-Aware Vulnerability Engine for\nIndustrial IT/OT Networks",
+        "position": {
+          "left": 70,
+          "top": 345,
+          "width": 825,
+          "height": 170
+        },
+        "style": {
+          "fontSize": 41.33,
+          "typeface": "DM Sans",
+          "color": "#005A9C",
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/wn6dc7eh",
+        "name": "TextBox 10",
+        "kind": "textbox",
+        "text": "CAVE-OT",
+        "position": {
+          "left": 20,
+          "top": 75,
+          "width": 930,
+          "height": 243
+        },
+        "style": {
+          "fontSize": 176,
+          "typeface": "DM Sans",
+          "color": "#005A9C",
+          "bold": true,
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/hofulsf2",
+        "name": "TextBox 11",
+        "kind": "textbox",
+        "text": "Team members",
+        "position": {
+          "left": 220,
+          "top": 615,
+          "width": 650,
+          "height": 65
+        },
+        "style": {
+          "fontSize": 40,
+          "typeface": "DM Sans",
+          "color": "#005A9C",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/ul4vaxgb",
+        "name": "TextBox 12",
+        "kind": "textbox",
+        "text": "Amna Asif 22I-8777",
+        "position": {
+          "left": 220,
+          "top": 690,
+          "width": 680,
+          "height": 55
+        },
+        "style": {
+          "fontSize": 38.67,
+          "typeface": "DM Sans",
+          "color": "#005A9C",
+          "alignment": "justify"
+        }
+      },
+      {
+        "id": "sh/vmdcj2xw",
+        "name": "TextBox 13",
+        "kind": "textbox",
+        "text": "Supervisor",
+        "position": {
+          "left": 220,
+          "top": 882,
+          "width": 680,
+          "height": 55
+        },
+        "style": {
+          "fontSize": 40,
+          "typeface": "DM Sans",
+          "color": "#005A9C",
+          "bold": true,
+          "alignment": "justify"
+        }
+      },
+      {
+        "id": "sh/4r6dg7et",
+        "name": "TextBox 14",
+        "kind": "textbox",
+        "text": "Dr. Subhanullah",
+        "position": {
+          "left": 220,
+          "top": 945,
+          "width": 680,
+          "height": 55
+        },
+        "style": {
+          "fontSize": 38.67,
+          "typeface": "DM Sans",
+          "color": "#005A9C",
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/5sfepcfe",
+        "name": "TextBox 15",
+        "kind": "textbox",
+        "text": "Abdul Mueed Malik 22I-1622",
+        "position": {
+          "left": 220,
+          "top": 747,
+          "width": 700,
+          "height": 55
+        },
+        "style": {
+          "fontSize": 38.67,
+          "typeface": "DM Sans",
+          "color": "#005A9C",
+          "alignment": "justify"
+        }
+      },
+      {
+        "id": "sh/ipovexwn",
+        "name": "TextBox 16",
+        "kind": "textbox",
+        "text": "M. Nameer Khan 22I-1695",
+        "position": {
+          "left": 220,
+          "top": 804,
+          "width": 700,
+          "height": 55
+        },
+        "style": {
+          "fontSize": 38.67,
+          "typeface": "DM Sans",
+          "color": "#005A9C",
+          "alignment": "justify"
+        }
+      }
+    ],
+    "notes": {
+      "text": "Notes\n15 seconds. Introduce the team and the project as an analyst decision-support system for a simulated water-treatment network. Goals section including the next slide totals 1 minute 30 seconds.\nOpening: We help analysts work out which vulnerability candidates deserve investigation on critical OT assets, then review evidence and remediation advice.\n\n\nSources\nSupplied presentation: project title, team and supervisor\nREADME.md: current behavior and simulation limits"
+    }
+  },
+  {
+    "id": "sl/hwbqtkby",
+    "index": 1,
+    "elements": [
+      {
+        "id": "sh/ozy1ofad",
+        "name": "Freeform 3",
+        "kind": "shape",
+        "position": {
+          "left": 143.44,
+          "top": 204.33,
+          "width": 288.97,
+          "height": 263.53
+        }
+      },
+      {
+        "id": "sh/b29kza94",
+        "name": "TextBox 4",
+        "kind": "shape",
+        "position": {
+          "left": 143.44,
+          "top": 185.27,
+          "width": 288.97,
+          "height": 282.59
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Calibri",
+          "color": "#000000",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/x4r21kru",
+        "name": "Freeform 6",
+        "kind": "shape",
+        "position": {
+          "left": 1440.28,
+          "top": 224.01,
+          "width": 270.43,
+          "height": 246.43
+        }
+      },
+      {
+        "id": "sh/w3i1sfa9",
+        "name": "TextBox 7",
+        "kind": "shape",
+        "position": {
+          "left": 1440.28,
+          "top": 209.85,
+          "width": 270.43,
+          "height": 260.59
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Calibri",
+          "color": "#000000",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/q5wjelsz",
+        "name": "Freeform 9",
+        "kind": "shape",
+        "position": {
+          "left": 816.62,
+          "top": 210.57,
+          "width": 269.52,
+          "height": 259.87
+        }
+      },
+      {
+        "id": "sh/ove9o7yd",
+        "name": "TextBox 10",
+        "kind": "shape",
+        "position": {
+          "left": 816.62,
+          "top": 195.13,
+          "width": 269.52,
+          "height": 275.31
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Calibri",
+          "color": "#000000",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/mtwrmxg7",
+        "name": "Freeform 12",
+        "kind": "shape",
+        "position": {
+          "left": 165.83,
+          "top": 215.64,
+          "width": 244.16,
+          "height": 225.03
+        }
+      },
+      {
+        "id": "sh/wjy9sry9",
+        "name": "Freeform 14",
+        "kind": "shape",
+        "position": {
+          "left": 23.54,
+          "top": 514.98,
+          "width": 585.52,
+          "height": 539.64
+        }
+      },
+      {
+        "id": "sh/ahwrqhgj",
+        "name": "Freeform 16",
+        "kind": "shape",
+        "position": {
+          "left": 831.65,
+          "top": 223.49,
+          "width": 239.37,
+          "height": 220.62
+        }
+      },
+      {
+        "id": "sh/cnupgny5",
+        "name": "Freeform 18",
+        "kind": "shape",
+        "position": {
+          "left": 667.87,
+          "top": 514.98,
+          "width": 585.52,
+          "height": 539.64
+        }
+      },
+      {
+        "id": "sh/t8byxkn2",
+        "name": "Freeform 20",
+        "kind": "shape",
+        "position": {
+          "left": 1460.07,
+          "top": 230.6,
+          "width": 230.85,
+          "height": 212.76
+        }
+      },
+      {
+        "id": "sh/76twva5c",
+        "name": "Freeform 22",
+        "kind": "shape",
+        "position": {
+          "left": 1289.85,
+          "top": 520.07,
+          "width": 592.09,
+          "height": 545.69
+        }
+      },
+      {
+        "id": "sh/65kfmpor",
+        "name": "Freeform 23",
+        "kind": "shape",
+        "position": {
+          "left": 210.41,
+          "top": 245.01,
+          "width": 165.21,
+          "height": 166.12
+        }
+      },
+      {
+        "id": "sh/hcvy14ne",
+        "name": "Freeform 24",
+        "kind": "shape",
+        "position": {
+          "left": 909.09,
+          "top": 277.8,
+          "width": 84.5,
+          "height": 118.19
+        }
+      },
+      {
+        "id": "sh/gbmxszmt",
+        "name": "Freeform 25",
+        "kind": "shape",
+        "position": {
+          "left": 1527.15,
+          "top": 260.36,
+          "width": 101.76,
+          "height": 150.76
+        }
+      },
+      {
+        "id": "sh/fadgzu58",
+        "name": "TextBox 26",
+        "kind": "textbox",
+        "text": "Water-treatment operations depend on availability. Analysts need to identify which CVE candidates affect critical devices before planning a change.",
+        "position": {
+          "left": 110,
+          "top": 595,
+          "width": 400,
+          "height": 360
+        },
+        "style": {
+          "fontSize": 36,
+          "typeface": "DM Sans",
+          "color": "#172B3A",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/u94fqp4n",
+        "name": "TextBox 27",
+        "kind": "textbox",
+        "text": "Discover observed network assets\nRetrieve and assess CVE candidates\nPrioritize findings using OT context\nReview policies and potential paths\nGenerate advice for human review",
+        "position": {
+          "left": 690,
+          "top": 570,
+          "width": 530,
+          "height": 435
+        },
+        "style": {
+          "fontSize": 33.33,
+          "typeface": "DM Sans",
+          "color": "#172B3A",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/p0vy54na",
+        "name": "TextBox 28",
+        "kind": "textbox",
+        "text": "Simulated IT/OT water-treatment testbed\nEvidence review before confirmation\nHuman decisions, with advisory output",
+        "position": {
+          "left": 1325,
+          "top": 592,
+          "width": 510,
+          "height": 405
+        },
+        "style": {
+          "fontSize": 34.67,
+          "typeface": "DM Sans",
+          "color": "#172B3A",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/4zmxwzmp",
+        "name": "TextBox 29",
+        "kind": "textbox",
+        "text": "Motivation",
+        "position": {
+          "left": 140,
+          "top": 96,
+          "width": 350,
+          "height": 100
+        },
+        "style": {
+          "fontSize": 52,
+          "typeface": "DM Sans",
+          "color": "#005A9C",
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/mlgvq147",
+        "name": "TextBox 30",
+        "kind": "textbox",
+        "text": "Project goals",
+        "position": {
+          "left": 570,
+          "top": 90,
+          "width": 650,
+          "height": 100
+        },
+        "style": {
+          "fontSize": 52,
+          "typeface": "DM Sans",
+          "color": "#005A9C",
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/nmpcj6ls",
+        "name": "TextBox 31",
+        "kind": "textbox",
+        "text": "Project scope",
+        "position": {
+          "left": 1315,
+          "top": 90,
+          "width": 560,
+          "height": 100
+        },
+        "style": {
+          "fontSize": 52,
+          "typeface": "DM Sans",
+          "color": "#005A9C",
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/onydsbmd",
+        "name": "Slide number",
+        "kind": "textbox",
+        "text": "2",
+        "position": {
+          "left": 1810,
+          "top": 1020,
+          "width": 70,
+          "height": 35
+        },
+        "style": {
+          "fontSize": 14.67,
+          "typeface": "DM Sans",
+          "color": "#526575",
+          "alignment": "right"
+        }
+      }
+    ],
+    "notes": {
+      "text": "Notes\n75 seconds. Explain the operational problem, then the objectives. A severe CVE is only useful to an analyst when the product and version evidence support applicability.\nExplain that passive traffic supplies observed endpoints. Configured vendor, product and firmware identities remain unverified until evidence supports them.\nThe platform recommends actions. It does not patch, isolate or reconfigure plant devices. Move to faculty feedback at elapsed 1:30.\n\n\nSources\nREADME.md\nsmart_discover.py\ncve_applicability.py\nhttps://csrc.nist.gov/pubs/sp/800/82/r3/final"
+    }
+  },
+  {
+    "id": "sl/ofy9wn61",
+    "index": 2,
+    "elements": [
+      {
+        "id": "tb/t0j6d0zi",
+        "name": "Table 2",
+        "kind": "table",
+        "text": "Readability\tLarger text, clearer contrast and lighter metric colors\nVulnerability matching\tVendor/product checks, firmware bounds and evidence review\nScoring explanation\tSeparate published severity from custom prioritization\nParameter sources\tFIRST and CISA define inputs. NIST informs OT context\nFormula and weights\tSource audit complete. Weight calibration remains pending",
+        "position": {
+          "left": 156.14,
+          "top": 262.88,
+          "width": 1533.77,
+          "height": 729.75
+        }
+      },
+      {
+        "id": "sh/d0jax03i",
+        "name": "TextBox 3",
+        "kind": "textbox",
+        "text": "Faculty feedback",
+        "position": {
+          "left": 205.11,
+          "top": 154.69,
+          "width": 386.89,
+          "height": 65.33
+        },
+        "style": {
+          "fontSize": 48,
+          "typeface": "DM Sans",
+          "color": "#005A9C",
+          "bold": true,
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/298ryl4v",
+        "name": "TextBox 4",
+        "kind": "textbox",
+        "text": "Response and status",
+        "position": {
+          "left": 900,
+          "top": 154,
+          "width": 670,
+          "height": 75
+        },
+        "style": {
+          "fontSize": 48,
+          "typeface": "DM Sans",
+          "color": "#005A9C",
+          "bold": true,
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/3ah8rqlg",
+        "name": "Source",
+        "kind": "textbox",
+        "text": "Sources: project formula audit, current implementation and dashboard styles",
+        "position": {
+          "left": 120,
+          "top": 1020,
+          "width": 1660,
+          "height": 38
+        },
+        "style": {
+          "fontSize": 14,
+          "typeface": "DM Sans",
+          "color": "#526575",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/obq90bml",
+        "name": "Slide number",
+        "kind": "textbox",
+        "text": "3",
+        "position": {
+          "left": 1810,
+          "top": 1020,
+          "width": 70,
+          "height": 35
+        },
+        "style": {
+          "fontSize": 14.67,
+          "typeface": "DM Sans",
+          "color": "#526575",
+          "alignment": "right"
+        }
+      }
+    ],
+    "notes": {
+      "text": "Notes\n60 seconds. These feedback topics come from the supplied deck and our evaluation discussion. Do not claim the panel raised additional issues without a record.\nExplain the visual changes with the live dashboard. CVE matches now retain evidence status and inclusive/exclusive version bounds.\nThe source audit resolves what each source means. Calibration of the custom weights still needs independent evaluation, so do not say that all formula feedback is fully resolved.\n\n\nSources\nReports/FORMULA_SOURCE_AUDIT_2026-12-04.md\nDashboard/static/readability.css\ncve_applicability.py\nReports/report-review-2026-12-06/REVIEW.md"
+    }
+  },
+  {
+    "id": "sl/0pu99q",
+    "index": 3,
+    "elements": [
+      {
+        "id": "sh/mp87yx0j",
+        "name": "Title",
+        "kind": "textbox",
+        "text": "Scoring sources and remaining validation",
+        "position": {
+          "left": 120,
+          "top": 66,
+          "width": 1680,
+          "height": 100
+        },
+        "style": {
+          "fontSize": 61.33,
+          "typeface": "DM Sans",
+          "color": "#005A9C",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/9sjqtcja",
+        "name": "Subtitle",
+        "kind": "textbox",
+        "text": "Published inputs support the definitions. The combined score uses project assumptions",
+        "position": {
+          "left": 120,
+          "top": 180,
+          "width": 1680,
+          "height": 60
+        },
+        "style": {
+          "fontSize": 36,
+          "typeface": "DM Sans",
+          "color": "#1C3E5D",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "tb/5cbu583m",
+        "kind": "table",
+        "text": "CVSS\tTechnical severity, with Environmental scoring when a full vector exists\nEPSS\tProbability of exploitation in the next 30 days\nCISA KEV\tCatalog evidence of known exploitation\nOT context\tPlant criticality, recent IDS events and confirmed anomalies\nCustom combination\tVersion cave-ot-3. Coefficients require independent calibration",
+        "position": {
+          "left": 120,
+          "top": 290,
+          "width": 1680,
+          "height": 650
+        }
+      },
+      {
+        "id": "sh/vu18vm1g",
+        "name": "Source",
+        "kind": "textbox",
+        "text": "Sources: FIRST CVSS v3.1 and EPSS, CISA KEV, NIST SP 800-82 Rev. 3, project formula audit",
+        "position": {
+          "left": 120,
+          "top": 1020,
+          "width": 1660,
+          "height": 38
+        },
+        "style": {
+          "fontSize": 14,
+          "typeface": "DM Sans",
+          "color": "#526575",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/atsr2h0v",
+        "name": "Slide number",
+        "kind": "textbox",
+        "text": "4",
+        "position": {
+          "left": 1810,
+          "top": 1020,
+          "width": 70,
+          "height": 35
+        },
+        "style": {
+          "fontSize": 14.67,
+          "typeface": "DM Sans",
+          "color": "#526575",
+          "alignment": "right"
+        }
+      }
+    ],
+    "notes": {
+      "text": "Notes\n45 seconds. CVSS expresses severity, EPSS estimates exploitation probability and KEV identifies known exploitation. Their published definitions do not prescribe our combination.\nThe current implementation uses configurable project constants and a capped display score. State clearly that these coefficients remain experimental and have not undergone independent calibration.\nIf asked for the exact calculation, use backup slide 11. No numerical weights were changed during the code cleanup. Feedback section totals 1:45, ending at elapsed 3:15.\n\n\nSources\nhttps://www.first.org/cvss/v3.1/specification-document\nhttps://www.first.org/cvss/v3.1/user-guide#2-1-CVSS-Measures-Severity-not-Risk\nhttps://www.first.org/epss/\nhttps://www.cisa.gov/known-exploited-vulnerabilities-catalog\nhttps://csrc.nist.gov/pubs/sp/800/82/r3/final\nReports/FORMULA_SOURCE_AUDIT_2026-12-04.md\ncontextual_risk.py\nrisk_policy.py"
+    }
+  },
+  {
+    "id": "sl/jyx0ra1s",
+    "index": 4,
+    "elements": [
+      {
+        "id": "sh/1cj2d8b6",
+        "name": "TextBox 2",
+        "kind": "textbox",
+        "text": "Work since the previous evaluation",
+        "position": {
+          "left": 120,
+          "top": 65,
+          "width": 1680,
+          "height": 100
+        },
+        "style": {
+          "fontSize": 60,
+          "typeface": "DM Sans",
+          "color": "#005A9C",
+          "bold": true,
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/0ba143al",
+        "name": "TextBox 3",
+        "kind": "textbox",
+        "text": "Evidence review\nReview identity, version and advisory evidence before confirming applicability",
+        "position": {
+          "left": 120,
+          "top": 350,
+          "width": 480,
+          "height": 255
+        },
+        "style": {
+          "fontSize": 41.33,
+          "typeface": "DM Sans",
+          "color": "#1C3E5D",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/rm1k7yt4",
+        "name": "TextBox 4",
+        "kind": "textbox",
+        "text": "AI remediation\nRetrieve finding context, generate advice and apply deterministic checks",
+        "position": {
+          "left": 720,
+          "top": 350,
+          "width": 480,
+          "height": 255
+        },
+        "style": {
+          "fontSize": 41.33,
+          "typeface": "DM Sans",
+          "color": "#1C3E5D",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/ql8jytsj",
+        "name": "TextBox 5",
+        "kind": "textbox",
+        "text": "Human decisions\nApprove, reject or defer advice with an audit record",
+        "position": {
+          "left": 1320,
+          "top": 350,
+          "width": 480,
+          "height": 255
+        },
+        "style": {
+          "fontSize": 41.33,
+          "typeface": "DM Sans",
+          "color": "#1C3E5D",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/doj29oba",
+        "name": "TextBox 6",
+        "kind": "textbox",
+        "text": "Integrated analysis\nConnect assets, findings, policy results and potential paths",
+        "position": {
+          "left": 240,
+          "top": 740,
+          "width": 660,
+          "height": 220
+        },
+        "style": {
+          "fontSize": 41.33,
+          "typeface": "DM Sans",
+          "color": "#1C3E5D",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/sna103ap",
+        "name": "TextBox 7",
+        "kind": "textbox",
+        "text": "Code and testing\nRefactor core logic, document modules and record automated results",
+        "position": {
+          "left": 1060,
+          "top": 740,
+          "width": 660,
+          "height": 220
+        },
+        "style": {
+          "fontSize": 41.33,
+          "typeface": "DM Sans",
+          "color": "#1C3E5D",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/3ihk3et8",
+        "name": "Subtitle",
+        "kind": "textbox",
+        "text": "Evidence review and remediation now form an integrated analyst workflow",
+        "position": {
+          "left": 180,
+          "top": 182,
+          "width": 1560,
+          "height": 70
+        },
+        "style": {
+          "fontSize": 38.67,
+          "typeface": "DM Sans",
+          "color": "#1C3E5D",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/ih8ju9sn",
+        "name": "Source",
+        "kind": "textbox",
+        "text": "Sources: implementation status, code cleanup results and saved verification reports, 4 December 2026",
+        "position": {
+          "left": 120,
+          "top": 1020,
+          "width": 1660,
+          "height": 38
+        },
+        "style": {
+          "fontSize": 14,
+          "typeface": "DM Sans",
+          "color": "#526575",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/kbm987y5",
+        "name": "Slide number",
+        "kind": "textbox",
+        "text": "5",
+        "position": {
+          "left": 1810,
+          "top": 1020,
+          "width": 70,
+          "height": 35
+        },
+        "style": {
+          "fontSize": 14.67,
+          "typeface": "DM Sans",
+          "color": "#526575",
+          "alignment": "right"
+        }
+      }
+    ],
+    "notes": {
+      "text": "Notes\n60 seconds. Describe the work since the previous evaluation without suggesting every feature was first created in this period. The advisor existed previously but was not demonstrated, and has since received integration and review safeguards.\nEvidence review separates candidates from confirmed applicability. Advice generation requires a confirmed, current eligible finding.\nDistinguish human advice decisions from policy recommendations: APPROVE/RESTRICT/REMEDIATE/NEEDS_REVIEW belongs to the policy engine. Advice review uses APPROVED/REJECTED/DEFERRED.\n\n\nSources\nReports/CODE_CLEANUP_RESULTS_2026-12-04.md\nDashboard/evidence_api.py\nDashboard/remediation_api.py\npolicy_gatekeeper.py"
+    }
+  },
+  {
+    "id": "sl/fbjqda",
+    "index": 5,
+    "elements": [
+      {
+        "id": "sh/s7itc7yh",
+        "name": "Title",
+        "kind": "textbox",
+        "text": "Remediation advisor and human review",
+        "position": {
+          "left": 120,
+          "top": 66,
+          "width": 1680,
+          "height": 100
+        },
+        "style": {
+          "fontSize": 61.33,
+          "typeface": "DM Sans",
+          "color": "#005A9C",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/r69c32hw",
+        "name": "Subtitle",
+        "kind": "textbox",
+        "text": "Advice stays attached to the finding and its supporting evidence",
+        "position": {
+          "left": 120,
+          "top": 180,
+          "width": 1680,
+          "height": 65
+        },
+        "style": {
+          "fontSize": 38.67,
+          "typeface": "DM Sans",
+          "color": "#1C3E5D",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/65gbaxgb",
+        "name": "Step 1",
+        "kind": "textbox",
+        "text": "1",
+        "position": {
+          "left": 135,
+          "top": 315,
+          "width": 80,
+          "height": 80
+        },
+        "style": {
+          "fontSize": 52,
+          "typeface": "DM Sans",
+          "color": "#005A9C",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/1cru9czy",
+        "name": "Panel heading 1",
+        "kind": "textbox",
+        "text": "Check eligibility",
+        "position": {
+          "left": 270,
+          "top": 315,
+          "width": 540,
+          "height": 65
+        },
+        "style": {
+          "fontSize": 41.33,
+          "typeface": "DM Sans",
+          "color": "#1C3E5D",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/gbidg7yd",
+        "name": "Step detail 1",
+        "kind": "textbox",
+        "text": "Use a confirmed, current finding",
+        "position": {
+          "left": 850,
+          "top": 318,
+          "width": 900,
+          "height": 100
+        },
+        "style": {
+          "fontSize": 37.33,
+          "typeface": "DM Sans",
+          "color": "#172B3A",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/fa9c7mhs",
+        "name": "Step 2",
+        "kind": "textbox",
+        "text": "2",
+        "position": {
+          "left": 135,
+          "top": 461,
+          "width": 80,
+          "height": 80
+        },
+        "style": {
+          "fontSize": 52,
+          "typeface": "DM Sans",
+          "color": "#005A9C",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/e90vehg7",
+        "name": "Panel heading 2",
+        "kind": "textbox",
+        "text": "Retrieve context",
+        "position": {
+          "left": 270,
+          "top": 461,
+          "width": 540,
+          "height": 65
+        },
+        "style": {
+          "fontSize": 41.33,
+          "typeface": "DM Sans",
+          "color": "#1C3E5D",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/p0budwzu",
+        "name": "Step detail 2",
+        "kind": "textbox",
+        "text": "Include CVE evidence and plant policy",
+        "position": {
+          "left": 850,
+          "top": 464,
+          "width": 900,
+          "height": 100
+        },
+        "style": {
+          "fontSize": 37.33,
+          "typeface": "DM Sans",
+          "color": "#172B3A",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/of2dkry9",
+        "name": "Step 3",
+        "kind": "textbox",
+        "text": "3",
+        "position": {
+          "left": 135,
+          "top": 607,
+          "width": 80,
+          "height": 80
+        },
+        "style": {
+          "fontSize": 52,
+          "typeface": "DM Sans",
+          "color": "#005A9C",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/q9onehsj",
+        "name": "Panel heading 3",
+        "kind": "textbox",
+        "text": "Review advice",
+        "position": {
+          "left": 270,
+          "top": 607,
+          "width": 540,
+          "height": 65
+        },
+        "style": {
+          "fontSize": 41.33,
+          "typeface": "DM Sans",
+          "color": "#1C3E5D",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/baxonm94",
+        "name": "Step detail 3",
+        "kind": "textbox",
+        "text": "Check unsafe, unsupported or stale output",
+        "position": {
+          "left": 850,
+          "top": 610,
+          "width": 900,
+          "height": 100
+        },
+        "style": {
+          "fontSize": 37.33,
+          "typeface": "DM Sans",
+          "color": "#172B3A",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/cv65grap",
+        "name": "Step 4",
+        "kind": "textbox",
+        "text": "4",
+        "position": {
+          "left": 135,
+          "top": 753,
+          "width": 80,
+          "height": 80
+        },
+        "style": {
+          "fontSize": 52,
+          "typeface": "DM Sans",
+          "color": "#005A9C",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/dwf6pwra",
+        "name": "Panel heading 4",
+        "kind": "textbox",
+        "text": "Record decision",
+        "position": {
+          "left": 270,
+          "top": 753,
+          "width": 540,
+          "height": 65
+        },
+        "style": {
+          "fontSize": 41.33,
+          "typeface": "DM Sans",
+          "color": "#1C3E5D",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/yx8ni1sv",
+        "name": "Step detail 4",
+        "kind": "textbox",
+        "text": "Approve, reject or defer with a rationale",
+        "position": {
+          "left": 850,
+          "top": 756,
+          "width": 900,
+          "height": 100
+        },
+        "style": {
+          "fontSize": 37.33,
+          "typeface": "DM Sans",
+          "color": "#172B3A",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/zyhorm90",
+        "name": "Review boundary",
+        "kind": "textbox",
+        "text": "The advisor never changes device configuration",
+        "position": {
+          "left": 270,
+          "top": 930,
+          "width": 1500,
+          "height": 60
+        },
+        "style": {
+          "fontSize": 38.67,
+          "typeface": "DM Sans",
+          "color": "#005A9C",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/0zq5kral",
+        "name": "Source",
+        "kind": "textbox",
+        "text": "Sources: remediation API, gatekeeper rules and disposable real-provider integration test",
+        "position": {
+          "left": 120,
+          "top": 1020,
+          "width": 1660,
+          "height": 38
+        },
+        "style": {
+          "fontSize": 14,
+          "typeface": "DM Sans",
+          "color": "#526575",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/l0z6twr6",
+        "name": "Slide number",
+        "kind": "textbox",
+        "text": "6",
+        "position": {
+          "left": 1810,
+          "top": 1020,
+          "width": 70,
+          "height": 35
+        },
+        "style": {
+          "fontSize": 14.67,
+          "typeface": "DM Sans",
+          "color": "#526575",
+          "alignment": "right"
+        }
+      }
+    ],
+    "notes": {
+      "text": "Notes\n60 seconds. Show the distinction between evidence review and remediation review. First establish applicability, then request an advisory summary.\nThe gatekeeper returns ALLOW, BLOCK or NEEDS_REVIEW. Human review status is PENDING, APPROVED, REJECTED or DEFERRED. Approval rechecks evidence so an old recommendation cannot silently authorize a changed finding.\nSafety checks implement project rules, not a guarantee of industrial safety. The recorded real-provider test used a deliberately fictional asset and CVE in a disposable database schema. It demonstrates integration, not advice accuracy.\n\n\nSources\nDashboard/remediation_api.py\npolicy_gatekeeper.py\nTesting/reports/cleanup-ai-2026-12-04.json"
+    }
+  },
+  {
+    "id": "sl/gnmp4jqx",
+    "index": 6,
+    "elements": [
+      {
+        "id": "tb/9gbqtcv2",
+        "name": "Table 2",
+        "kind": "table",
+        "text": "Regression suite\t239 passed, zero failures or skips\t4 Dec 2026\nRefactor equivalence\t2,000 synthetic cases, zero mismatches\t4 Dec 2026\nMonitoring integration\t2 fresh cycles, 15 assets, 187 CVE candidates\t4 Dec 2026\nAI integration\t1 real provider call on a fictional finding\t4 Dec 2026\nDecision audit\tReview returned HTTP 200 and saved audit row\t4 Dec 2026\nEncrypted restore\t15 assets and 187 associations restored\t4 Dec 2026",
+        "position": {
+          "left": 156.14,
+          "top": 262.88,
+          "width": 1533.77,
+          "height": 729.75
+        }
+      },
+      {
+        "id": "sh/dcbud0ra",
+        "name": "TextBox 3",
+        "kind": "textbox",
+        "text": "Verification",
+        "position": {
+          "left": 165,
+          "top": 155,
+          "width": 420,
+          "height": 70
+        },
+        "style": {
+          "fontSize": 48,
+          "typeface": "DM Sans",
+          "color": "#005A9C",
+          "bold": true,
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/ydkbm5sv",
+        "name": "TextBox 4",
+        "kind": "textbox",
+        "text": "Recorded result",
+        "position": {
+          "left": 680,
+          "top": 155,
+          "width": 650,
+          "height": 70
+        },
+        "style": {
+          "fontSize": 48,
+          "typeface": "DM Sans",
+          "color": "#005A9C",
+          "bold": true,
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/zedcfa9g",
+        "name": "TextBox 5",
+        "kind": "textbox",
+        "text": "Evidence date",
+        "position": {
+          "left": 1390,
+          "top": 155,
+          "width": 400,
+          "height": 70
+        },
+        "style": {
+          "fontSize": 45.33,
+          "typeface": "DM Sans",
+          "color": "#005A9C",
+          "bold": true,
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/kzmdova1",
+        "name": "Source",
+        "kind": "textbox",
+        "text": "Source: saved local verification reports. These checks do not establish model accuracy or plant safety",
+        "position": {
+          "left": 120,
+          "top": 1020,
+          "width": 1660,
+          "height": 38
+        },
+        "style": {
+          "fontSize": 14,
+          "typeface": "DM Sans",
+          "color": "#526575",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/l0vuh0rm",
+        "name": "Slide number",
+        "kind": "textbox",
+        "text": "7",
+        "position": {
+          "left": 1810,
+          "top": 1020,
+          "width": 70,
+          "height": 35
+        },
+        "style": {
+          "fontSize": 14.67,
+          "typeface": "DM Sans",
+          "color": "#526575",
+          "alignment": "right"
+        }
+      }
+    ],
+    "notes": {
+      "text": "Notes\n60 seconds. These are recorded local runs from 4 December, not fresh accuracy experiments or a claim that CI is green.\nThe regression suite passed all 239 cases. The 2,000 synthetic comparisons check preservation of behavior after refactoring, not whether the decisions are objectively correct.\nThe monitoring run observed 15 assets and 187 CVE candidates. Candidate count is not confirmed vulnerability count. The advisor call used fictional evidence and an isolated schema. Recovery also used a disposable target and left production records unchanged.\nCode quality improvements include purpose docstrings across 156 Python modules, clearer core functions and separation of page scripts/styles. SRS performance and independent accuracy gaps remain open. Progress section totals 3 minutes, ending at elapsed 6:15.\n\n\nSources\nTesting/reports/cleanup-final-2026-12-04.xml\nTesting/reports/refactor-equivalence-2026-12-04.json\nTesting/reports/cleanup-live-2026-12-04.json\nTesting/reports/cleanup-ai-2026-12-04.json\nTesting/reports/cleanup-backup-2026-12-04.json\nReports/CODE_CLEANUP_RESULTS_2026-12-04.md"
+    }
+  },
+  {
+    "id": "sl/m90b6t0r",
+    "index": 7,
+    "elements": [
+      {
+        "id": "sh/xc3mho32",
+        "name": "TextBox 2",
+        "kind": "textbox",
+        "text": "Live demonstration",
+        "position": {
+          "left": 280,
+          "top": 230,
+          "width": 1380,
+          "height": 180
+        },
+        "style": {
+          "fontSize": 96,
+          "typeface": "DM Sans",
+          "color": "#005A9C",
+          "bold": true,
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/cbu58j2h",
+        "name": "TextBox 3",
+        "kind": "textbox",
+        "text": "Evidence review and remediation advisor",
+        "position": {
+          "left": 220,
+          "top": 475,
+          "width": 1480,
+          "height": 95
+        },
+        "style": {
+          "fontSize": 52,
+          "typeface": "DM Sans",
+          "color": "#1C3E5D",
+          "bold": true,
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/ydcnatkn",
+        "name": "Freeform 5",
+        "kind": "shape",
+        "position": {
+          "left": 1556.05,
+          "top": 659.63,
+          "width": 941.1,
+          "height": 840.74
+        }
+      },
+      {
+        "id": "sh/kzu5c32t",
+        "name": "Freeform 7",
+        "kind": "shape",
+        "position": {
+          "left": -776.95,
+          "top": -408.09,
+          "width": 1147.65,
+          "height": 1080.88
+        }
+      },
+      {
+        "id": "sh/m1cnetkj",
+        "name": "Freeform 9",
+        "kind": "shape",
+        "position": {
+          "left": -760.95,
+          "top": -392.09,
+          "width": 1147.65,
+          "height": 1080.88
+        }
+      },
+      {
+        "id": "sh/s7yt4b21",
+        "name": "Demo route",
+        "kind": "textbox",
+        "text": "Select a finding, inspect evidence, generate advice and record a decision",
+        "position": {
+          "left": 280,
+          "top": 655,
+          "width": 1380,
+          "height": 145
+        },
+        "style": {
+          "fontSize": 41.33,
+          "typeface": "DM Sans",
+          "color": "#005A9C",
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/d87uxg3m",
+        "name": "Backup navigation",
+        "kind": "textbox",
+        "text": "Technical backup follows for questions",
+        "position": {
+          "left": 570,
+          "top": 860,
+          "width": 780,
+          "height": 60
+        },
+        "style": {
+          "fontSize": 30.67,
+          "typeface": "DM Sans",
+          "color": "#526575",
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/q5gb21kb",
+        "name": "Slide number",
+        "kind": "textbox",
+        "text": "8",
+        "position": {
+          "left": 1810,
+          "top": 1020,
+          "width": 70,
+          "height": 35
+        },
+        "style": {
+          "fontSize": 14.67,
+          "typeface": "DM Sans",
+          "color": "#526575",
+          "alignment": "right"
+        }
+      }
+    ],
+    "notes": {
+      "text": "Notes\n15 seconds to hand over. Prepared introduction totals 6:30: goals 1:30, faculty feedback 1:45 and progress 3:00, plus this handoff. Leave the remaining allocated time for the development-project demo.\nDemo route: show dashboard freshness, select an asset and candidate, explain identity/applicability evidence, then open an eligible confirmed finding in remediation. Explain the provider output and gatekeeper verdict before recording a human decision.\nUse a clearly labeled prepared/disposable example when real applicability is unconfirmed. Never manufacture verification just to make a demo recommendation eligible.\nAuthentication is disabled in this local demo at the user's request. Do not claim the live session demonstrates access-control enforcement. Backup slides 9–13 support questions.\n\n\nSources\nReports/DEMO_GUIDE.md\nREADME.md\nDashboard/templates/base.html"
+    }
+  },
+  {
+    "id": "sl/i107q5of",
+    "index": 8,
+    "elements": [
+      {
+        "id": "sh/2h0ni107",
+        "name": "Title",
+        "kind": "textbox",
+        "text": "System architecture",
+        "position": {
+          "left": 240.53,
+          "top": 60,
+          "width": 1438.95,
+          "height": 85.85
+        },
+        "style": {
+          "fontSize": 60,
+          "typeface": "DM Sans",
+          "color": "#005A9C",
+          "bold": true,
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/5o7mhcju",
+        "name": "Presentation layer",
+        "kind": "shape",
+        "position": {
+          "left": 108,
+          "top": 181.33,
+          "width": 1704,
+          "height": 138.67
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Calibri",
+          "color": "#000000",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/kny587i9",
+        "name": "Rounded Rectangle 28",
+        "kind": "textbox",
+        "text": "Presentation",
+        "position": {
+          "left": 124,
+          "top": 197.33,
+          "width": 306.67,
+          "height": 106.67
+        },
+        "style": {
+          "fontSize": 34.67,
+          "typeface": "Aileron Bold",
+          "color": "#FFFFFF",
+          "bold": true,
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/atcjidg7",
+        "name": "Rounded Rectangle 29",
+        "kind": "textbox",
+        "text": "Flask Dashboard",
+        "position": {
+          "left": 454.67,
+          "top": 197.33,
+          "width": 434.67,
+          "height": 106.67
+        },
+        "style": {
+          "fontSize": 32,
+          "typeface": "Aileron",
+          "color": "#000000",
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/vu5kbihc",
+        "name": "Rounded Rectangle 30",
+        "kind": "textbox",
+        "text": "Security Views",
+        "position": {
+          "left": 908,
+          "top": 197.33,
+          "width": 434.67,
+          "height": 106.67
+        },
+        "style": {
+          "fontSize": 32,
+          "typeface": "Aileron",
+          "color": "#000000",
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/wve1knyx",
+        "name": "Rounded Rectangle 31",
+        "kind": "textbox",
+        "text": "Remediation Review",
+        "position": {
+          "left": 1361.33,
+          "top": 197.33,
+          "width": 434.67,
+          "height": 106.67
+        },
+        "style": {
+          "fontSize": 32,
+          "typeface": "Aileron",
+          "color": "#000000",
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/xwn2dszi",
+        "name": "Arrow",
+        "kind": "shape",
+        "position": {
+          "left": 1110.67,
+          "top": 321.33,
+          "width": 26.67,
+          "height": 32
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Calibri",
+          "color": "#000000",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/ihw3mxg3",
+        "name": "Application layer",
+        "kind": "shape",
+        "position": {
+          "left": 108,
+          "top": 354.67,
+          "width": 1704,
+          "height": 138.67
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Calibri",
+          "color": "#000000",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/ji5kf2ho",
+        "name": "Rounded Rectangle 34",
+        "kind": "textbox",
+        "text": "Application",
+        "position": {
+          "left": 124,
+          "top": 370.67,
+          "width": 306.67,
+          "height": 106.67
+        },
+        "style": {
+          "fontSize": 34.67,
+          "typeface": "Aileron Bold",
+          "color": "#1C3E5D",
+          "bold": true,
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/kjelony9",
+        "name": "Rounded Rectangle 35",
+        "kind": "textbox",
+        "text": "Host snapshot ingestion",
+        "position": {
+          "left": 454.67,
+          "top": 370.67,
+          "width": 434.67,
+          "height": 106.67
+        },
+        "style": {
+          "fontSize": 32,
+          "typeface": "DM Sans",
+          "color": "#172B3A",
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/5kn2hszu",
+        "name": "Rounded Rectangle 36",
+        "kind": "textbox",
+        "text": "Evidence and policy review",
+        "position": {
+          "left": 908,
+          "top": 370.67,
+          "width": 434.67,
+          "height": 106.67
+        },
+        "style": {
+          "fontSize": 32,
+          "typeface": "DM Sans",
+          "color": "#172B3A",
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/e1sjatgz",
+        "name": "Rounded Rectangle 37",
+        "kind": "textbox",
+        "text": "On-demand advice and checks",
+        "position": {
+          "left": 1361.33,
+          "top": 370.67,
+          "width": 434.67,
+          "height": 106.67
+        },
+        "style": {
+          "fontSize": 32,
+          "typeface": "DM Sans",
+          "color": "#172B3A",
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/zmlk3yhk",
+        "name": "Arrow",
+        "kind": "shape",
+        "position": {
+          "left": 1110.67,
+          "top": 494.67,
+          "width": 26.67,
+          "height": 32
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Calibri",
+          "color": "#000000",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/fid07u98",
+        "name": "Security Analysis layer",
+        "kind": "shape",
+        "position": {
+          "left": 108,
+          "top": 528,
+          "width": 1704,
+          "height": 138.67
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Calibri",
+          "color": "#000000",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/ehkzepsn",
+        "name": "Rounded Rectangle 40",
+        "kind": "textbox",
+        "text": "Security Analysis",
+        "position": {
+          "left": 124,
+          "top": 544,
+          "width": 306.67,
+          "height": 106.67
+        },
+        "style": {
+          "fontSize": 34.67,
+          "typeface": "Aileron Bold",
+          "color": "#1C3E5D",
+          "bold": true,
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/1kvi94re",
+        "name": "Rounded Rectangle 41",
+        "kind": "textbox",
+        "text": "CVE Matching",
+        "position": {
+          "left": 454.67,
+          "top": 544,
+          "width": 253.33,
+          "height": 106.67
+        },
+        "style": {
+          "fontSize": 32,
+          "typeface": "Aileron",
+          "color": "#000000",
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/gjmhgzqt",
+        "name": "Rounded Rectangle 42",
+        "kind": "textbox",
+        "text": "Risk Scoring",
+        "position": {
+          "left": 726.67,
+          "top": 544,
+          "width": 253.33,
+          "height": 106.67
+        },
+        "style": {
+          "fontSize": 32,
+          "typeface": "Aileron",
+          "color": "#000000",
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/3md0bu94",
+        "name": "Rounded Rectangle 43",
+        "kind": "textbox",
+        "text": "Anomaly Detection",
+        "position": {
+          "left": 998.67,
+          "top": 544,
+          "width": 253.33,
+          "height": 106.67
+        },
+        "style": {
+          "fontSize": 32,
+          "typeface": "Aileron",
+          "color": "#000000",
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/2l4zip8j",
+        "name": "Rounded Rectangle 44",
+        "kind": "textbox",
+        "text": "Policy Compliance",
+        "position": {
+          "left": 1270.67,
+          "top": 544,
+          "width": 253.33,
+          "height": 106.67
+        },
+        "style": {
+          "fontSize": 32,
+          "typeface": "Aileron",
+          "color": "#000000",
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/povid4ra",
+        "name": "Rounded Rectangle 45",
+        "kind": "textbox",
+        "text": "Attack Paths",
+        "position": {
+          "left": 1542.67,
+          "top": 544,
+          "width": 253.33,
+          "height": 106.67
+        },
+        "style": {
+          "fontSize": 32,
+          "typeface": "Aileron",
+          "color": "#000000",
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/onmhkzqp",
+        "name": "Arrow",
+        "kind": "shape",
+        "position": {
+          "left": 1110.67,
+          "top": 668,
+          "width": 26.67,
+          "height": 32
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Calibri",
+          "color": "#000000",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/bqx0fe9g",
+        "name": "Data layer",
+        "kind": "shape",
+        "position": {
+          "left": 108,
+          "top": 701.33,
+          "width": 1704,
+          "height": 138.67
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Calibri",
+          "color": "#000000",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/qp4jm98v",
+        "name": "Rounded Rectangle 48",
+        "kind": "textbox",
+        "text": "Data",
+        "position": {
+          "left": 124,
+          "top": 717.33,
+          "width": 306.67,
+          "height": 106.67
+        },
+        "style": {
+          "fontSize": 34.67,
+          "typeface": "Aileron Bold",
+          "color": "#FFFFFF",
+          "bold": true,
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/8f6hcj6t",
+        "name": "Rounded Rectangle 49",
+        "kind": "textbox",
+        "text": "PostgreSQL assessments, local audit/accounts and model files",
+        "position": {
+          "left": 454.67,
+          "top": 717.33,
+          "width": 1341.33,
+          "height": 106.67
+        },
+        "style": {
+          "fontSize": 32,
+          "typeface": "DM Sans",
+          "color": "#172B3A",
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/9gfy5o7e",
+        "name": "Arrow",
+        "kind": "shape",
+        "position": {
+          "left": 1110.67,
+          "top": 841.33,
+          "width": 26.67,
+          "height": 32
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Calibri",
+          "color": "#000000",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/mdoza9o3",
+        "name": "Industrial and External layer",
+        "kind": "shape",
+        "position": {
+          "left": 108,
+          "top": 874.67,
+          "width": 1704,
+          "height": 138.67
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Calibri",
+          "color": "#000000",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/nexg3epo",
+        "name": "Rounded Rectangle 52",
+        "kind": "textbox",
+        "text": "Industrial and External",
+        "position": {
+          "left": 124,
+          "top": 890.67,
+          "width": 306.67,
+          "height": 106.67
+        },
+        "style": {
+          "fontSize": 34.67,
+          "typeface": "Aileron Bold",
+          "color": "#1C3E5D",
+          "bold": true,
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/0r6h8z6x",
+        "name": "Rounded Rectangle 53",
+        "kind": "textbox",
+        "text": "Simulated OT Network",
+        "position": {
+          "left": 454.67,
+          "top": 890.67,
+          "width": 321.33,
+          "height": 106.67
+        },
+        "style": {
+          "fontSize": 32,
+          "typeface": "Aileron",
+          "color": "#000000",
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/lcfy147i",
+        "name": "Rounded Rectangle 54",
+        "kind": "textbox",
+        "text": "Suricata fast.log",
+        "position": {
+          "left": 794.67,
+          "top": 890.67,
+          "width": 321.33,
+          "height": 106.67
+        },
+        "style": {
+          "fontSize": 32,
+          "typeface": "DM Sans",
+          "color": "#172B3A",
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/yp4z69or",
+        "name": "Rounded Rectangle 55",
+        "kind": "textbox",
+        "text": "Prepared CVE/threat data",
+        "position": {
+          "left": 1134.67,
+          "top": 890.67,
+          "width": 321.33,
+          "height": 106.67
+        },
+        "style": {
+          "fontSize": 32,
+          "typeface": "DM Sans",
+          "color": "#172B3A",
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/zqxgzupc",
+        "name": "Rounded Rectangle 56",
+        "kind": "textbox",
+        "text": "Groq AI Service",
+        "position": {
+          "left": 1474.67,
+          "top": 890.67,
+          "width": 321.33,
+          "height": 106.67
+        },
+        "style": {
+          "fontSize": 32,
+          "typeface": "Aileron",
+          "color": "#000000",
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/cnmh4z61",
+        "name": "Source",
+        "kind": "textbox",
+        "text": "Backup: logical layers. The engine analyzes traffic before the host ingests its complete snapshot",
+        "position": {
+          "left": 120,
+          "top": 1020,
+          "width": 1660,
+          "height": 38
+        },
+        "style": {
+          "fontSize": 14,
+          "typeface": "DM Sans",
+          "color": "#526575",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/dovyx476",
+        "name": "Slide number",
+        "kind": "textbox",
+        "text": "9",
+        "position": {
+          "left": 1810,
+          "top": 1020,
+          "width": 70,
+          "height": 35
+        },
+        "style": {
+          "fontSize": 14.67,
+          "typeface": "DM Sans",
+          "color": "#526575",
+          "alignment": "right"
+        }
+      },
+      {
+        "id": "sh/t8n6lwvy",
+        "name": "Backup label",
+        "kind": "textbox",
+        "text": "BACKUP",
+        "position": {
+          "left": 1710,
+          "top": 18,
+          "width": 130,
+          "height": 35
+        },
+        "style": {
+          "fontSize": 14.67,
+          "typeface": "DM Sans",
+          "color": "#526575",
+          "alignment": "left"
+        }
+      }
+    ],
+    "notes": {
+      "text": "Notes\nBackup slide, outside the timed introduction. Explain this as a logical layered view, not a literal execution sequence.\nActual sequence: traffic capture and discovery, anomaly/CVE/risk/path analysis, atomic checksummed snapshot, host validation and ingestion, evidence reassessment, policy/path refresh, then analyst views. Remediation generation happens on demand.\nThe host watcher handles files, not packets. PostgreSQL stores assessments, local SQLite stores account/audit information, and models and manifests use file storage.\n\n\nSources\nREADME.md\ndocker/engine\nfile_watcher.py\nDatabase/sync_db.py\nDashboard/remediation_api.py"
+    }
+  },
+  {
+    "id": "sl/x8f69ofe",
+    "index": 9,
+    "elements": [
+      {
+        "id": "tb/ri14rud0",
+        "name": "Table 2",
+        "kind": "table",
+        "text": "CVE applicability\tTF-IDF retrieval, CPE/version checks and analyst evidence\nPrioritization\tCustom cave-ot-3 score with separate severity basis\nAnomaly detection\tIsolation Forest, prior baseline and confirmation guards\nPolicy checks\tDeterministic rules with unknown/not-applicable outcomes\nPotential paths\tBounded NetworkX search on configured topology\nRemediation\tGroq generation, gatekeeper checks and human review",
+        "position": {
+          "left": 156.14,
+          "top": 262.88,
+          "width": 1533.77,
+          "height": 729.75
+        }
+      },
+      {
+        "id": "sh/zi98nu94",
+        "name": "TextBox 3",
+        "kind": "textbox",
+        "text": "Module",
+        "position": {
+          "left": 205.11,
+          "top": 154.69,
+          "width": 386.89,
+          "height": 65.33
+        },
+        "style": {
+          "fontSize": 48,
+          "typeface": "DM Sans",
+          "color": "#005A9C",
+          "bold": true,
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/87ipkzal",
+        "name": "TextBox 4",
+        "kind": "textbox",
+        "text": "Implemented technique",
+        "position": {
+          "left": 800,
+          "top": 155,
+          "width": 760,
+          "height": 75
+        },
+        "style": {
+          "fontSize": 48,
+          "typeface": "DM Sans",
+          "color": "#005A9C",
+          "bold": true,
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/98rqt4r6",
+        "name": "Source",
+        "kind": "textbox",
+        "text": "Backup: potential paths depend on configured connectivity and do not prove exploitation",
+        "position": {
+          "left": 120,
+          "top": 1020,
+          "width": 1660,
+          "height": 38
+        },
+        "style": {
+          "fontSize": 14,
+          "typeface": "DM Sans",
+          "color": "#526575",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/ml07i9sv",
+        "name": "Slide number",
+        "kind": "textbox",
+        "text": "10",
+        "position": {
+          "left": 1810,
+          "top": 1020,
+          "width": 70,
+          "height": 35
+        },
+        "style": {
+          "fontSize": 14.67,
+          "typeface": "DM Sans",
+          "color": "#526575",
+          "alignment": "right"
+        }
+      },
+      {
+        "id": "sh/7m98ru9g",
+        "name": "Backup label",
+        "kind": "textbox",
+        "text": "BACKUP",
+        "position": {
+          "left": 1710,
+          "top": 18,
+          "width": 130,
+          "height": 35
+        },
+        "style": {
+          "fontSize": 14.67,
+          "typeface": "DM Sans",
+          "color": "#526575",
+          "alignment": "left"
+        }
+      }
+    ],
+    "notes": {
+      "text": "Notes\nBackup slide. TF-IDF is candidate retrieval. Product/version checks require evidence and preserve unknown cases. Isolation Forest identifies deviations with project confirmation guards.\nA trained risk classifier is not the deployed decision method. The optional historical classifier does not override deterministic policy.\nPotential paths represent configured reachability assumptions. The search limits paths to seven edges and uses an inverse source-risk traversal cost. That cost is a heuristic, not an exploit probability.\n\n\nSources\ncve_applicability.py\nanomaly_detector.py\ncontextual_risk.py\nPolicy_Compliance/policy_engine.py\nattack_path.py\nReports/CODE_CLEANUP_RESULTS_2026-12-04.md"
+    }
+  },
+  {
+    "id": "sl/xznphx",
+    "index": 10,
+    "elements": [
+      {
+        "id": "sh/ahgnu9kf",
+        "name": "Title",
+        "kind": "textbox",
+        "text": "Current prioritization formula",
+        "position": {
+          "left": 120,
+          "top": 66,
+          "width": 1680,
+          "height": 100
+        },
+        "style": {
+          "fontSize": 61.33,
+          "typeface": "DM Sans",
+          "color": "#005A9C",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/x4r65436",
+        "name": "Subtitle",
+        "kind": "textbox",
+        "text": "Experimental project heuristic, version cave-ot-3",
+        "position": {
+          "left": 120,
+          "top": 180,
+          "width": 1680,
+          "height": 60
+        },
+        "style": {
+          "fontSize": 38.67,
+          "typeface": "DM Sans",
+          "color": "#1C3E5D",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/c3i5wz2l",
+        "name": "Equation",
+        "kind": "textbox",
+        "text": "T = S(0.5 + 0.5C) + 0.75E + 0.75K\n      + 1.5 min(W / 30, 1) + A\nP = round(min(T, 10), 1)",
+        "position": {
+          "left": 160,
+          "top": 300,
+          "width": 1600,
+          "height": 245
+        },
+        "style": {
+          "fontSize": 50.67,
+          "typeface": "DM Sans",
+          "color": "#005A9C",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "tb/itor658z",
+        "kind": "table",
+        "text": "S, C\tS: Environmental severity with full v3.1 vector, otherwise reported CVSS\nC: configured criticality, 0–1\nE, K\tE: EPSS, 0–1. K: KEV membership, 0 or 1\nW, A\tW: recent IDS events weighted 1, 0.6 or 0\nA: confirmed anomaly suspicion, 0–1",
+        "position": {
+          "left": 120,
+          "top": 610,
+          "width": 1680,
+          "height": 335
+        }
+      },
+      {
+        "id": "sh/y50ny9kr",
+        "name": "Source",
+        "kind": "textbox",
+        "text": "Source: contextual_risk.py and risk_policy.py. Constants are project choices and remain uncalibrated",
+        "position": {
+          "left": 120,
+          "top": 1020,
+          "width": 1660,
+          "height": 38
+        },
+        "style": {
+          "fontSize": 14,
+          "typeface": "DM Sans",
+          "color": "#526575",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/l8r69o32",
+        "name": "Slide number",
+        "kind": "textbox",
+        "text": "11",
+        "position": {
+          "left": 1810,
+          "top": 1020,
+          "width": 70,
+          "height": 35
+        },
+        "style": {
+          "fontSize": 14.67,
+          "typeface": "DM Sans",
+          "color": "#526575",
+          "alignment": "right"
+        }
+      },
+      {
+        "id": "sh/k7i50j2h",
+        "name": "Backup label",
+        "kind": "textbox",
+        "text": "BACKUP",
+        "position": {
+          "left": 1710,
+          "top": 18,
+          "width": 130,
+          "height": 35
+        },
+        "style": {
+          "fontSize": 14.67,
+          "typeface": "DM Sans",
+          "color": "#526575",
+          "alignment": "left"
+        }
+      }
+    ],
+    "notes": {
+      "text": "Notes\nBackup slide. This reproduces the implementation, not a formula prescribed by FIRST, NIST or IEC. The local window defaults to 300 seconds and IDS event weights are 1, 0.6 and 0 by severity. Unconfirmed anomalies do not contribute through the live caller.\nWorked example, explicitly hypothetical: S=8, C=0.8, E=0.2, K=1, W=6 and A=0 gives 7.2+0.15+0.75+0.3=8.4. The uncapped total T is retained for sorting, while P is the capped one-decimal display.\nThe 0.5 floor moderates the criticality multiplier, while the caps bound signal contributions. These explain implementation intent, not empirical calibration. Independent labeled validation and sensitivity analysis remain pending.\nCustom priority bands reuse 4/7/9 boundaries and place zero in LOW. They are display bands, not exploitation probabilities. Official CVSS treats zero severity separately as None.\n\n\nSources\ncontextual_risk.py: score_details and get_risk_tier\nrisk_policy.py\nReports/FORMULA_SOURCE_AUDIT_2026-12-04.md\nhttps://www.first.org/cvss/v3.1/specification-document\nhttps://www.first.org/cvss/v3.1/user-guide#2-1-CVSS-Measures-Severity-not-Risk"
+    }
+  },
+  {
+    "id": "sl/fu1gfa1s",
+    "index": 11,
+    "elements": [
+      {
+        "id": "sh/18byd4zy",
+        "name": "Freeform 2",
+        "kind": "shape",
+        "position": {
+          "left": 32.65,
+          "top": 246.01,
+          "width": 442.49,
+          "height": 442.49
+        }
+      },
+      {
+        "id": "sh/g72x4zyd",
+        "name": "Freeform 3",
+        "kind": "shape",
+        "position": {
+          "left": 589.38,
+          "top": 516.94,
+          "width": 588.13,
+          "height": 153.98
+        }
+      },
+      {
+        "id": "sh/ri9g7uhw",
+        "name": "Freeform 4",
+        "kind": "shape",
+        "position": {
+          "left": 1286.39,
+          "top": 875.56,
+          "width": 588.13,
+          "height": 153.98
+        }
+      },
+      {
+        "id": "sh/tkby9kzm",
+        "name": "Freeform 6",
+        "kind": "shape",
+        "position": {
+          "left": 589.38,
+          "top": 875.56,
+          "width": 588.13,
+          "height": 153.98
+        }
+      },
+      {
+        "id": "sh/je9g3ahk",
+        "name": "Freeform 8",
+        "kind": "shape",
+        "position": {
+          "left": 587.16,
+          "top": 368.46,
+          "width": 590.35,
+          "height": 259.03
+        }
+      },
+      {
+        "id": "sh/id0fu50z",
+        "name": "TextBox 9",
+        "kind": "shape",
+        "position": {
+          "left": 587.16,
+          "top": 342.23,
+          "width": 590.35,
+          "height": 285.26
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Calibri",
+          "color": "#000000",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/98rehwve",
+        "name": "Freeform 11",
+        "kind": "shape",
+        "position": {
+          "left": 1284.17,
+          "top": 727.09,
+          "width": 590.35,
+          "height": 259.03
+        }
+      },
+      {
+        "id": "sh/m5gvmhwn",
+        "name": "TextBox 12",
+        "kind": "shape",
+        "position": {
+          "left": 1284.17,
+          "top": 700.85,
+          "width": 590.35,
+          "height": 285.26
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Calibri",
+          "color": "#000000",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/0jydkreh",
+        "name": "Freeform 14",
+        "kind": "shape",
+        "position": {
+          "left": 1284.17,
+          "top": 368.46,
+          "width": 590.35,
+          "height": 259.03
+        }
+      },
+      {
+        "id": "sh/1k7edwv2",
+        "name": "TextBox 15",
+        "kind": "shape",
+        "position": {
+          "left": 1284.17,
+          "top": 342.23,
+          "width": 590.35,
+          "height": 285.26
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Calibri",
+          "color": "#000000",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/zipwbmdc",
+        "name": "Freeform 17",
+        "kind": "shape",
+        "position": {
+          "left": 587.16,
+          "top": 727.09,
+          "width": 590.35,
+          "height": 259.03
+        }
+      },
+      {
+        "id": "sh/kfixwbe1",
+        "name": "TextBox 18",
+        "kind": "shape",
+        "position": {
+          "left": 587.16,
+          "top": 700.85,
+          "width": 590.35,
+          "height": 285.26
+        },
+        "style": {
+          "fontSize": 24,
+          "typeface": "Calibri",
+          "color": "#000000",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/lgbepgvm",
+        "name": "Freeform 19",
+        "kind": "shape",
+        "position": {
+          "left": 554.36,
+          "top": 345.46,
+          "width": 129.22,
+          "height": 164.35
+        }
+      },
+      {
+        "id": "sh/tw7e9gnq",
+        "name": "Freeform 20",
+        "kind": "shape",
+        "position": {
+          "left": 1251.37,
+          "top": 704.09,
+          "width": 129.22,
+          "height": 164.35
+        }
+      },
+      {
+        "id": "sh/svydgb65",
+        "name": "Freeform 21",
+        "kind": "shape",
+        "position": {
+          "left": 1251.37,
+          "top": 345.46,
+          "width": 129.22,
+          "height": 164.35
+        }
+      },
+      {
+        "id": "sh/7u5w765k",
+        "name": "Freeform 22",
+        "kind": "shape",
+        "position": {
+          "left": 554.36,
+          "top": 704.09,
+          "width": 129.22,
+          "height": 164.35
+        }
+      },
+      {
+        "id": "sh/6twve1oz",
+        "name": "Freeform 23",
+        "kind": "shape",
+        "position": {
+          "left": 67.9,
+          "top": 273.72,
+          "width": 67.8,
+          "height": 67.8
+        }
+      },
+      {
+        "id": "sh/5sne5wne",
+        "name": "Freeform 24",
+        "kind": "shape",
+        "position": {
+          "left": 382.61,
+          "top": 273.72,
+          "width": 55.93,
+          "height": 67.8
+        }
+      },
+      {
+        "id": "sh/kredcr6t",
+        "name": "Freeform 25",
+        "kind": "shape",
+        "position": {
+          "left": 117.62,
+          "top": 614.3,
+          "width": 69.95,
+          "height": 57.01
+        }
+      },
+      {
+        "id": "sh/jq5w365o",
+        "name": "Freeform 26",
+        "kind": "shape",
+        "position": {
+          "left": 394.34,
+          "top": 572.93,
+          "width": 63.33,
+          "height": 61.12
+        }
+      },
+      {
+        "id": "sh/i5wva1o3",
+        "name": "TextBox 27",
+        "kind": "textbox",
+        "text": "Remaining validation and future work",
+        "position": {
+          "left": 240.53,
+          "top": 60,
+          "width": 1438.95,
+          "height": 85.85
+        },
+        "style": {
+          "fontSize": 57.33,
+          "typeface": "DM Sans",
+          "color": "#005A9C",
+          "bold": true,
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/w3ed8r6x",
+        "name": "TextBox 29",
+        "kind": "textbox",
+        "text": "Validate ranking on independently labeled OT cases",
+        "position": {
+          "left": 683.58,
+          "top": 469.42,
+          "width": 494.62,
+          "height": 97.97
+        },
+        "style": {
+          "fontSize": 34,
+          "typeface": "DM Sans",
+          "color": "#172B3A",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/m9sb2x4v",
+        "name": "TextBox 30",
+        "kind": "textbox",
+        "text": "Weight calibration",
+        "position": {
+          "left": 683.58,
+          "top": 408.83,
+          "width": 450.78,
+          "height": 50.93
+        },
+        "style": {
+          "fontSize": 34.67,
+          "typeface": "DM Sans",
+          "color": "#172B3A",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/8bat47ml",
+        "name": "TextBox 32",
+        "kind": "textbox",
+        "text": "Correct workflows, add actual results and readable figures",
+        "position": {
+          "left": 1380.6,
+          "top": 828.04,
+          "width": 493.93,
+          "height": 97.97
+        },
+        "style": {
+          "fontSize": 34,
+          "typeface": "DM Sans",
+          "color": "#172B3A",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/9w3uds36",
+        "name": "TextBox 33",
+        "kind": "textbox",
+        "text": "Report alignment",
+        "position": {
+          "left": 1380.6,
+          "top": 767.45,
+          "width": 493.93,
+          "height": 50.93
+        },
+        "style": {
+          "fontSize": 34.67,
+          "typeface": "DM Sans",
+          "color": "#172B3A",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/z61s7il4",
+        "name": "TextBox 35",
+        "kind": "textbox",
+        "text": "Document remaining gaps and approve scope changes",
+        "position": {
+          "left": 1380.6,
+          "top": 469.42,
+          "width": 493.93,
+          "height": 97.97
+        },
+        "style": {
+          "fontSize": 34,
+          "typeface": "DM Sans",
+          "color": "#172B3A",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/07atgnmp",
+        "name": "TextBox 36",
+        "kind": "textbox",
+        "text": "SRS traceability",
+        "position": {
+          "left": 1380.6,
+          "top": 408.83,
+          "width": 493.93,
+          "height": 50.93
+        },
+        "style": {
+          "fontSize": 34.67,
+          "typeface": "DM Sans",
+          "color": "#172B3A",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/q18bad4n",
+        "name": "TextBox 38",
+        "kind": "textbox",
+        "text": "Measure latency, load and realistic operating behavior",
+        "position": {
+          "left": 683.58,
+          "top": 828.04,
+          "width": 493.93,
+          "height": 97.97
+        },
+        "style": {
+          "fontSize": 34,
+          "typeface": "DM Sans",
+          "color": "#172B3A",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/b2hs3il8",
+        "name": "TextBox 39",
+        "kind": "textbox",
+        "text": "Plant and scale tests",
+        "position": {
+          "left": 683.58,
+          "top": 767.45,
+          "width": 493.93,
+          "height": 50.93
+        },
+        "style": {
+          "fontSize": 34.67,
+          "typeface": "DM Sans",
+          "color": "#172B3A",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/3u18fepo",
+        "name": "TextBox 40",
+        "kind": "textbox",
+        "text": "01",
+        "position": {
+          "left": 554.36,
+          "top": 388.7,
+          "width": 107.26,
+          "height": 46.43
+        },
+        "style": {
+          "fontSize": 33.33,
+          "typeface": "DM Sans",
+          "color": "#FFFFFF",
+          "bold": true,
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/2ts769o3",
+        "name": "TextBox 41",
+        "kind": "textbox",
+        "text": "04",
+        "position": {
+          "left": 1251.37,
+          "top": 750.22,
+          "width": 107.26,
+          "height": 46.43
+        },
+        "style": {
+          "fontSize": 33.33,
+          "typeface": "DM Sans",
+          "color": "#FFFFFF",
+          "bold": true,
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/pwjqho7u",
+        "name": "TextBox 42",
+        "kind": "textbox",
+        "text": "02",
+        "position": {
+          "left": 1251.37,
+          "top": 388.7,
+          "width": 107.26,
+          "height": 46.43
+        },
+        "style": {
+          "fontSize": 33.33,
+          "typeface": "DM Sans",
+          "color": "#FFFFFF",
+          "bold": true,
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/4vap8j69",
+        "name": "TextBox 43",
+        "kind": "textbox",
+        "text": "03",
+        "position": {
+          "left": 554.36,
+          "top": 750.22,
+          "width": 107.26,
+          "height": 46.43
+        },
+        "style": {
+          "fontSize": 33.33,
+          "typeface": "DM Sans",
+          "color": "#FFFFFF",
+          "bold": true,
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/fq1obeps",
+        "name": "Slide number",
+        "kind": "textbox",
+        "text": "12",
+        "position": {
+          "left": 1810,
+          "top": 1020,
+          "width": 70,
+          "height": 35
+        },
+        "style": {
+          "fontSize": 14.67,
+          "typeface": "DM Sans",
+          "color": "#526575",
+          "alignment": "right"
+        }
+      },
+      {
+        "id": "sh/up872987",
+        "name": "Backup label",
+        "kind": "textbox",
+        "text": "BACKUP",
+        "position": {
+          "left": 1710,
+          "top": 18,
+          "width": 130,
+          "height": 35
+        },
+        "style": {
+          "fontSize": 14.67,
+          "typeface": "DM Sans",
+          "color": "#526575",
+          "alignment": "left"
+        }
+      }
+    ],
+    "notes": {
+      "text": "Notes\nBackup slide. State these as remaining tasks, not completed outcomes. The December report review found missing exact formula presentation, absent measured results and mismatched workflow terminology.\nCode cleanup and automated tests establish maintainability and tested behavior, not independent prioritization accuracy or industrial safety. The original SRS still requires explicit delivery-gap tracking and approval for changes.\nSemantic retrieval and wider rule coverage are possible later improvements, contingent on labeled evaluation. Do not imply that real-plant deployment or large-network performance has already been demonstrated.\n\n\nSources\ndocs/SRS_TRACEABILITY.md\nReports/report-review-2026-12-06/REVIEW.md\nReports/FORMULA_SOURCE_AUDIT_2026-12-04.md"
+    }
+  },
+  {
+    "id": "sl/udsvah03",
+    "index": 12,
+    "elements": [
+      {
+        "id": "sh/1cfmhgne",
+        "name": "TextBox 2",
+        "kind": "textbox",
+        "text": "References and evidence",
+        "position": {
+          "left": 120,
+          "top": 70,
+          "width": 1680,
+          "height": 95
+        },
+        "style": {
+          "fontSize": 57.33,
+          "typeface": "DM Sans",
+          "color": "#005A9C",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/0b65obm9",
+        "name": "TextBox 3",
+        "kind": "textbox",
+        "text": "[1] FIRST, CVSS v3.1 specification and User Guide, section 2.1\n[2] FIRST, Exploit Prediction Scoring System\n[3] CISA, Known Exploited Vulnerabilities catalog\n[4] NIST, SP 800-82 Rev. 3, Guide to OT Security, 2023\n[5] Salton and Buckley, Term-Weighting Approaches, 1988\n[6] Liu, Ting and Zhou, Isolation Forest, ICDM 2008\n[7] NetworkX Developers, documentation\n[8] CAVE-OT, saved verification and formula audit, December 2026",
+        "position": {
+          "left": 120,
+          "top": 230,
+          "width": 1680,
+          "height": 550.4
+        },
+        "style": {
+          "fontSize": 34,
+          "typeface": "DM Sans",
+          "color": "#005A9C",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/nex4jq5k",
+        "name": "Slide number",
+        "kind": "textbox",
+        "text": "13",
+        "position": {
+          "left": 1810,
+          "top": 1020,
+          "width": 70,
+          "height": 35
+        },
+        "style": {
+          "fontSize": 14.67,
+          "typeface": "DM Sans",
+          "color": "#526575",
+          "alignment": "right"
+        }
+      },
+      {
+        "id": "sh/mdonql4z",
+        "name": "Backup label",
+        "kind": "textbox",
+        "text": "BACKUP",
+        "position": {
+          "left": 1710,
+          "top": 18,
+          "width": 130,
+          "height": 35
+        },
+        "style": {
+          "fontSize": 14.67,
+          "typeface": "DM Sans",
+          "color": "#526575",
+          "alignment": "left"
+        }
+      }
+    ],
+    "notes": {
+      "text": "Notes\nBackup reference slide. Source definitions and the custom implementation have separate provenance. The project's formula audit records the unsupported-weight limitation.\nPublished algorithm references establish the underlying retrieval and anomaly methods, not the correctness of custom thresholds. Local reports contain the exact recorded runs and their limits.\n\n\nSources\nhttps://www.first.org/cvss/v3.1/specification-document\nhttps://www.first.org/cvss/v3.1/user-guide#2-1-CVSS-Measures-Severity-not-Risk\nhttps://www.first.org/epss/\nhttps://www.cisa.gov/known-exploited-vulnerabilities-catalog\nhttps://csrc.nist.gov/pubs/sp/800/82/r3/final\nTesting/reports/cleanup-final-2026-12-04.xml\nTesting/reports/refactor-equivalence-2026-12-04.json\nTesting/reports/cleanup-live-2026-12-04.json\nTesting/reports/cleanup-ai-2026-12-04.json\nTesting/reports/cleanup-backup-2026-12-04.json\nReports/FORMULA_SOURCE_AUDIT_2026-12-04.md"
+    }
+  }
+]

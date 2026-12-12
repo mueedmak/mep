@@ -1,0 +1,440 @@
+{
+  "analysis_type": "POTENTIAL_CONFIGURED_PATH",
+  "max_hops": 7,
+  "assumptions": [
+    "Configured testbed topology",
+    "Bidirectional reachability assumed for configured pairs",
+    "Risk costs are prioritization heuristics, not exploit probabilities"
+  ],
+  "generated_at": "2026-12-11T15:19:42",
+  "total_paths": 13,
+  "paths": [
+    {
+      "entry": "SCADA_Server",
+      "target": "Dosing_Pump_PLC",
+      "path": [
+        "SCADA_Server",
+        "Water_Level_RTU",
+        "Dosing_Pump_PLC"
+      ],
+      "hops": 2,
+      "cost": 0.2988,
+      "max_risk_on_path": 8.8,
+      "unassessed_nodes": [],
+      "cost_placeholder_sources": [],
+      "cost_basis": "Heuristic sum of outgoing-edge 1/max(source priority,0.01); not measured exploit risk"
+    },
+    {
+      "entry": "Engineering_WS",
+      "target": "Dosing_Pump_PLC",
+      "path": [
+        "Engineering_WS",
+        "SCADA_Server",
+        "Water_Level_RTU",
+        "Dosing_Pump_PLC"
+      ],
+      "hops": 3,
+      "cost": 0.4099,
+      "max_risk_on_path": 9.0,
+      "unassessed_nodes": [],
+      "cost_placeholder_sources": [],
+      "cost_basis": "Heuristic sum of outgoing-edge 1/max(source priority,0.01); not measured exploit risk"
+    },
+    {
+      "entry": "HMI_Interface",
+      "target": "Dosing_Pump_PLC",
+      "path": [
+        "HMI_Interface",
+        "SCADA_Server",
+        "Water_Level_RTU",
+        "Dosing_Pump_PLC"
+      ],
+      "hops": 3,
+      "cost": 0.427,
+      "max_risk_on_path": 8.8,
+      "unassessed_nodes": [],
+      "cost_placeholder_sources": [],
+      "cost_basis": "Heuristic sum of outgoing-edge 1/max(source priority,0.01); not measured exploit risk"
+    },
+    {
+      "entry": "Backup_HMI_Interface",
+      "target": "Dosing_Pump_PLC",
+      "path": [
+        "Backup_HMI_Interface",
+        "SCADA_Server",
+        "Water_Level_RTU",
+        "Dosing_Pump_PLC"
+      ],
+      "hops": 3,
+      "cost": 0.4322,
+      "max_risk_on_path": 8.8,
+      "unassessed_nodes": [],
+      "cost_placeholder_sources": [],
+      "cost_basis": "Heuristic sum of outgoing-edge 1/max(source priority,0.01); not measured exploit risk"
+    },
+    {
+      "entry": "SCADA_Server",
+      "target": "Filtration_PLC",
+      "path": [
+        "SCADA_Server",
+        "Water_Level_RTU",
+        "Dosing_Pump_PLC",
+        "WaterQuality_Sensor",
+        "Filtration_PLC"
+      ],
+      "hops": 4,
+      "cost": 0.5427,
+      "max_risk_on_path": 9.2,
+      "unassessed_nodes": [],
+      "cost_placeholder_sources": [],
+      "cost_basis": "Heuristic sum of outgoing-edge 1/max(source priority,0.01); not measured exploit risk"
+    },
+    {
+      "entry": "Engineering_WS",
+      "target": "Filtration_PLC",
+      "path": [
+        "Engineering_WS",
+        "SCADA_Server",
+        "Water_Level_RTU",
+        "Dosing_Pump_PLC",
+        "WaterQuality_Sensor",
+        "Filtration_PLC"
+      ],
+      "hops": 5,
+      "cost": 0.6538,
+      "max_risk_on_path": 9.2,
+      "unassessed_nodes": [],
+      "cost_placeholder_sources": [],
+      "cost_basis": "Heuristic sum of outgoing-edge 1/max(source priority,0.01); not measured exploit risk"
+    },
+    {
+      "entry": "HMI_Interface",
+      "target": "Filtration_PLC",
+      "path": [
+        "HMI_Interface",
+        "SCADA_Server",
+        "Water_Level_RTU",
+        "Dosing_Pump_PLC",
+        "WaterQuality_Sensor",
+        "Filtration_PLC"
+      ],
+      "hops": 5,
+      "cost": 0.6709,
+      "max_risk_on_path": 9.2,
+      "unassessed_nodes": [],
+      "cost_placeholder_sources": [],
+      "cost_basis": "Heuristic sum of outgoing-edge 1/max(source priority,0.01); not measured exploit risk"
+    },
+    {
+      "entry": "Backup_HMI_Interface",
+      "target": "Filtration_PLC",
+      "path": [
+        "Backup_HMI_Interface",
+        "SCADA_Server",
+        "Water_Level_RTU",
+        "Dosing_Pump_PLC",
+        "WaterQuality_Sensor",
+        "Filtration_PLC"
+      ],
+      "hops": 5,
+      "cost": 0.676,
+      "max_risk_on_path": 9.2,
+      "unassessed_nodes": [],
+      "cost_placeholder_sources": [],
+      "cost_basis": "Heuristic sum of outgoing-edge 1/max(source priority,0.01); not measured exploit risk"
+    },
+    {
+      "entry": "SCADA_Server",
+      "target": "Booster_Pump_PLC",
+      "path": [
+        "SCADA_Server",
+        "Water_Level_RTU",
+        "Dosing_Pump_PLC",
+        "WaterQuality_Sensor",
+        "Filtration_PLC",
+        "Flow_Meter_RTU",
+        "Booster_Pump_PLC"
+      ],
+      "hops": 6,
+      "cost": 0.8428,
+      "max_risk_on_path": 9.2,
+      "unassessed_nodes": [
+        "Booster_Pump_PLC"
+      ],
+      "cost_placeholder_sources": [],
+      "cost_basis": "Heuristic sum of outgoing-edge 1/max(source priority,0.01); not measured exploit risk"
+    },
+    {
+      "entry": "Engineering_WS",
+      "target": "Booster_Pump_PLC",
+      "path": [
+        "Engineering_WS",
+        "SCADA_Server",
+        "Water_Level_RTU",
+        "Dosing_Pump_PLC",
+        "WaterQuality_Sensor",
+        "Filtration_PLC",
+        "Flow_Meter_RTU",
+        "Booster_Pump_PLC"
+      ],
+      "hops": 7,
+      "cost": 0.9539,
+      "max_risk_on_path": 9.2,
+      "unassessed_nodes": [
+        "Booster_Pump_PLC"
+      ],
+      "cost_placeholder_sources": [],
+      "cost_basis": "Heuristic sum of outgoing-edge 1/max(source priority,0.01); not measured exploit risk"
+    },
+    {
+      "entry": "HMI_Interface",
+      "target": "Booster_Pump_PLC",
+      "path": [
+        "HMI_Interface",
+        "SCADA_Server",
+        "Water_Level_RTU",
+        "Dosing_Pump_PLC",
+        "WaterQuality_Sensor",
+        "Filtration_PLC",
+        "Flow_Meter_RTU",
+        "Booster_Pump_PLC"
+      ],
+      "hops": 7,
+      "cost": 0.971,
+      "max_risk_on_path": 9.2,
+      "unassessed_nodes": [
+        "Booster_Pump_PLC"
+      ],
+      "cost_placeholder_sources": [],
+      "cost_basis": "Heuristic sum of outgoing-edge 1/max(source priority,0.01); not measured exploit risk"
+    },
+    {
+      "entry": "Backup_HMI_Interface",
+      "target": "Booster_Pump_PLC",
+      "path": [
+        "Backup_HMI_Interface",
+        "SCADA_Server",
+        "Water_Level_RTU",
+        "Dosing_Pump_PLC",
+        "WaterQuality_Sensor",
+        "Filtration_PLC",
+        "Flow_Meter_RTU",
+        "Booster_Pump_PLC"
+      ],
+      "hops": 7,
+      "cost": 0.9761,
+      "max_risk_on_path": 9.2,
+      "unassessed_nodes": [
+        "Booster_Pump_PLC"
+      ],
+      "cost_placeholder_sources": [],
+      "cost_basis": "Heuristic sum of outgoing-edge 1/max(source priority,0.01); not measured exploit risk"
+    },
+    {
+      "entry": "SCADA_Server",
+      "target": "Reservoir_Level_PLC",
+      "path": [
+        "SCADA_Server",
+        "Water_Level_RTU",
+        "Dosing_Pump_PLC",
+        "WaterQuality_Sensor",
+        "Filtration_PLC",
+        "Flow_Meter_RTU",
+        "Booster_Pump_PLC",
+        "Reservoir_Level_PLC"
+      ],
+      "hops": 7,
+      "cost": 100.8428,
+      "max_risk_on_path": 9.2,
+      "unassessed_nodes": [
+        "Booster_Pump_PLC"
+      ],
+      "cost_placeholder_sources": [
+        "Booster_Pump_PLC"
+      ],
+      "cost_basis": "Heuristic sum of outgoing-edge 1/max(source priority,0.01); not measured exploit risk"
+    }
+  ],
+  "nodes": {
+    "Dosing_Pump_PLC": {
+      "zone": "OT",
+      "criticality": 0.97,
+      "vendor": "Schneider Electric",
+      "product": "Modicon M340",
+      "risk_score": 7.4,
+      "is_attacked": 0,
+      "top_cve_id": "CVE-2019-6813",
+      "top_cve_cvss": 7.5,
+      "top_cve_tier": "HIGH",
+      "top_cve_desc": "a cwe-754 improper check for unusual or exceptional conditions vulnerability exists in bmxnor0200h ethernet / serial rtu module all firmware versions and modicon m340 controller all firmware versions"
+    },
+    "Filtration_PLC": {
+      "zone": "OT",
+      "criticality": 0.98,
+      "vendor": "Siemens",
+      "product": "S7-300",
+      "risk_score": 8.7,
+      "is_attacked": 0,
+      "top_cve_id": "CVE-2016-8673",
+      "top_cve_cvss": 8.8,
+      "top_cve_tier": "HIGH",
+      "top_cve_desc": "a vulnerability has been identified in simatic cp 343-1 advanced incl. siplus net variant all versions v3.0.53 simatic cp 443-1 advanced incl. siplus net variant all versions v3.2.17 simatic s7-300 pn"
+    },
+    "Ventilation_Controller": {
+      "zone": "OT",
+      "criticality": 0.55,
+      "vendor": "Siemens",
+      "product": "APOGEE PXC",
+      "risk_score": 6.0,
+      "is_attacked": 0,
+      "top_cve_id": "CVE-2017-9946",
+      "top_cve_cvss": 7.5,
+      "top_cve_tier": "MEDIUM",
+      "top_cve_desc": "a vulnerability has been identified in siemens apogee pxc and talon tc bacnet automation controllers in all versions v3.5. an attacker with network access to the integrated web server 80/tcp and 443/t"
+    },
+    "Water_Level_RTU": {
+      "zone": "OT",
+      "criticality": 0.9,
+      "vendor": "General Electric",
+      "product": "D20MX",
+      "risk_score": 5.4,
+      "is_attacked": 0,
+      "top_cve_id": "CVE-2014-2350",
+      "top_cve_cvss": 7.8,
+      "top_cve_tier": "HIGH",
+      "top_cve_desc": null
+    },
+    "WaterQuality_Sensor": {
+      "zone": "OT",
+      "criticality": 0.88,
+      "vendor": "Schneider Electric",
+      "product": "Modicon M221",
+      "risk_score": 9.2,
+      "is_attacked": 0,
+      "top_cve_id": "CVE-2018-7790",
+      "top_cve_cvss": 9.8,
+      "top_cve_tier": "CRITICAL",
+      "top_cve_desc": "an information management error vulnerability exists in schneider electric s modicon m221 product all references all versions prior to firmware v1.6.2.0 . the vulnerability allows unauthorized users t"
+    },
+    "SCADA_Server": {
+      "zone": "IT",
+      "criticality": 0.95,
+      "vendor": "Dell",
+      "product": "iDRAC 8",
+      "risk_score": 8.8,
+      "is_attacked": 0,
+      "top_cve_id": "CVE-2024-25951",
+      "top_cve_cvss": 8.0,
+      "top_cve_tier": "HIGH",
+      "top_cve_desc": null
+    },
+    "HMI_Interface": {
+      "zone": "IT",
+      "criticality": 0.7,
+      "vendor": "Siemens",
+      "product": "WinCC OA",
+      "risk_score": 7.8,
+      "is_attacked": 0,
+      "top_cve_id": "CVE-2018-13799",
+      "top_cve_cvss": 9.1,
+      "top_cve_tier": "HIGH",
+      "top_cve_desc": "a vulnerability has been identified in simatic wincc oa v3.14 and prior all versions v3.14-p021 . improper access control to a data point of the affected product could allow an unauthenticated remote"
+    },
+    "Turbidity_Sensor_PLC": {
+      "zone": "OT",
+      "criticality": 0.84,
+      "vendor": "Schneider Electric",
+      "product": "Modicon M221",
+      "risk_score": 9.0,
+      "is_attacked": 0,
+      "top_cve_id": "CVE-2018-7790",
+      "top_cve_cvss": 9.8,
+      "top_cve_tier": "CRITICAL",
+      "top_cve_desc": "an information management error vulnerability exists in schneider electric s modicon m221 product all references all versions prior to firmware v1.6.2.0 . the vulnerability allows unauthorized users t"
+    },
+    "UV_Disinfection_PLC": {
+      "zone": "OT",
+      "criticality": 0.96,
+      "vendor": "Schneider Electric",
+      "product": "Modicon M340",
+      "risk_score": 7.4,
+      "is_attacked": 0,
+      "top_cve_id": "CVE-2019-6813",
+      "top_cve_cvss": 7.5,
+      "top_cve_tier": "HIGH",
+      "top_cve_desc": "a cwe-754 improper check for unusual or exceptional conditions vulnerability exists in bmxnor0200h ethernet / serial rtu module all firmware versions and modicon m340 controller all firmware versions"
+    },
+    "Flow_Meter_RTU": {
+      "zone": "OT",
+      "criticality": 0.87,
+      "vendor": "General Electric",
+      "product": "D20MX",
+      "risk_score": 5.4,
+      "is_attacked": 0,
+      "top_cve_id": "CVE-2014-2350",
+      "top_cve_cvss": 7.8,
+      "top_cve_tier": "HIGH",
+      "top_cve_desc": null
+    },
+    "Backup_HMI_Interface": {
+      "zone": "IT",
+      "criticality": 0.65,
+      "vendor": "Siemens",
+      "product": "WinCC OA",
+      "risk_score": 7.5,
+      "is_attacked": 0,
+      "top_cve_id": "CVE-2018-13799",
+      "top_cve_cvss": 9.1,
+      "top_cve_tier": "HIGH",
+      "top_cve_desc": "a vulnerability has been identified in simatic wincc oa v3.14 and prior all versions v3.14-p021 . improper access control to a data point of the affected product could allow an unauthenticated remote"
+    },
+    "Historian": {
+      "zone": "IT",
+      "criticality": 0.6,
+      "vendor": "OSIsoft",
+      "product": "PI Server",
+      "risk_score": 6.8,
+      "is_attacked": 0,
+      "top_cve_id": "CVE-2021-27460",
+      "top_cve_cvss": 9.8,
+      "top_cve_tier": "HIGH",
+      "top_cve_desc": "rockwell automation factorytalk assetcentre v10.00 and earlier components contain .net remoting endpoints that deserialize untrusted data without sufficiently verifying that the resulting data will be"
+    },
+    "Engineering_WS": {
+      "zone": "IT",
+      "criticality": 0.55,
+      "vendor": "Cisco",
+      "product": "ASA Firewall",
+      "risk_score": 9.0,
+      "is_attacked": 0,
+      "top_cve_id": "CVE-2025-20333",
+      "top_cve_cvss": 9.9,
+      "top_cve_tier": "CRITICAL",
+      "top_cve_desc": null
+    },
+    "Reservoir_Level_PLC": {
+      "zone": "OT",
+      "criticality": 0.91,
+      "vendor": "Siemens",
+      "product": "S7-1200",
+      "risk_score": 7.2,
+      "is_attacked": 0,
+      "top_cve_id": "CVE-2018-13815",
+      "top_cve_cvss": 7.5,
+      "top_cve_tier": "HIGH",
+      "top_cve_desc": "a vulnerability has been identified in simatic s7-1200 all versions simatic s7-1500 all versions v2.6 . an attacker could exhaust the available connection pool of an affected device by opening a suffi"
+    },
+    "Booster_Pump_PLC": {
+      "zone": "OT",
+      "criticality": 0.5,
+      "vendor": "",
+      "product": "",
+      "risk_score": 0.0,
+      "is_attacked": 0,
+      "top_cve_id": null,
+      "top_cve_cvss": null,
+      "top_cve_tier": null,
+      "top_cve_desc": null
+    }
+  }
+}

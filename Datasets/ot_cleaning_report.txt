@@ -1,0 +1,4 @@
+Before: 13714
+After: 6192
+Removed: 7522
+KEV in clean OT: 16

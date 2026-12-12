@@ -1,0 +1,15 @@
+✓ Policy compliance API registered at /api/policy/
+✓ Policy compliance API registered
+✓ Remediation advisor API registered at /api/remediation/
+✓ Remediation advisor API registered
+=======================================================
+  CAVE-OT Dashboard
+  http://localhost:5000
+=======================================================
+  [Auto-Start] Running initial Database sync...
+✓ [Auto-Start] Initial Database sync attempted; watcher retries until a complete snapshot is available
+✓ [Auto-Start] Remediation tables verified
+✓ [Auto-Start] File Watcher background process active
+  [Auto-Start] Docker not started — press 'Start Passive Scan' on the dashboard to begin scanning.
+ * Serving Flask app 'app'
+ * Debug mode: off

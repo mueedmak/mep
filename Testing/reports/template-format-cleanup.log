@@ -1,0 +1,203 @@
+
+
+Reformatting 0/11 files            00:00    
+Reformatting 1/11 files            00:02    
+Reformatting 2/11 files �          00:02    
+Reformatting 9/11 files ��������   00:02    
+                                            
+
+Reformatting 11/11 files ���������� 00:02    
+Reformatting 11/11 files ���������� 00:02    
+
+
+Dashboard\templates\alerts.html
+───────────────────────────────────────────────────────────────────────────────
+@@ -54,7 +54,9 @@
+
+             <div id="alerts-empty" class="empty-state" style="display:none">
+                 <i class="bi bi-shield-check"></i>
+                 <p>NO ALERTS DETECTED</p>
+-                <p style="font-size:11px;margin-top:4px">Alerts will appear here when Suricata detects suspicious activity</p>
++                <p style="font-size:11px;margin-top:4px">
++                    Alerts will appear here when Suricata detects suspicious activity
++                </p>
+             </div>
+             <!-- Table shown when alerts exist -->
+             <div id="alerts-table-wrap" style="display:none;overflow-x:auto">
+@@ -80,7 +82,4 @@
+
+         </div>
+     </div>
+ {% endblock %}
+-{% block scripts %}
+-<script src="/static/pages/alerts.js"></script>
+-    
+-{% endblock %}
++{% block scripts %}<script src="/static/pages/alerts.js"></script>{% endblock %}
+
+Dashboard\templates\assets.html
+───────────────────────────────────────────────────────────────────────────────
+@@ -114,7 +114,4 @@
+
+                 background:rgba(0,0,0,0.75);
+                 z-index:9998"></div>
+ {% endblock %}
+-{% block scripts %}
+-<script src="/static/pages/assets.js"></script>
+-    
+-{% endblock %}
++{% block scripts %}<script src="/static/pages/assets.js"></script>{% endblock %}
+
+Dashboard\templates\attack_paths.html
+───────────────────────────────────────────────────────────────────────────────
+@@ -132,7 +132,9 @@
+
+                         font-family:'Share Tech Mono',monospace;
+                         font-size:12px;
+                         text-align:center;
+-                        padding:16px">Select a node in the graph above to view device details.</div>
++                        padding:16px">
++                Select a node in the graph above to view device details.
++            </div>
+         </div>
+     </div>
+     <!-- Ranked path table panel -->
+@@ -156,7 +158,7 @@
+
+     </div>
+ {% endblock %}
+ {% block scripts %}
+-<script src="/static/pages/attack_paths.js"></script>
++    <script src="/static/pages/attack_paths.js"></script>
+     <!-- D3.js v7 from CDN (Requirement 7.1) -->
+     <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+     <!-- Floating tooltip element (Requirement 7.4) -->
+@@ -175,7 +177,6 @@
+
+                 box-shadow:0 0 16px rgba(0,212,255,0.25);
+                 min-width:190px;
+                 line-height:1.8"></div>
+-    
+     <style>
+         /* Highest-risk row highlight (Requirement 7.6) */
+         .table-danger-ot {
+
+Dashboard\templates\base.html
+───────────────────────────────────────────────────────────────────────────────
+@@ -128,10 +128,7 @@
+
+         <script src="/static/bootstrap.bundle.min.js"></script>
+         <!-- Chart.js -->
+         <script src="/static/chart.min.js"></script>
+-        
+-        
+         <script src="/static/pages/base.js"></script>
+-{% block scripts %}
+-        {% endblock %}
++        {% block scripts %}{% endblock %}
+     </body>
+ </html>
+
+Dashboard\templates\evidence.html
+───────────────────────────────────────────────────────────────────────────────
+@@ -137,7 +137,4 @@
+
+         </div>
+     </div>
+ {% endblock %}
+-{% block scripts %}
+-<script src="/static/pages/evidence.js"></script>
+-    
+-{% endblock %}
++{% block scripts %}<script src="/static/pages/evidence.js"></script>{% endblock %}
+
+Dashboard\templates\index.html
+───────────────────────────────────────────────────────────────────────────────
+@@ -152,7 +152,4 @@
+
+     </div>
+     <!-- /#dash-live -->
+ {% endblock %}
+-{% block scripts %}
+-<script src="/static/pages/index.js"></script>
+-    
+-{% endblock %}
++{% block scripts %}<script src="/static/pages/index.js"></script>{% endblock %}
+
+Dashboard\templates\pipeline.html
+───────────────────────────────────────────────────────────────────────────────
+@@ -219,6 +219,5 @@
+
+     </style>
+ {% endblock %}
+ {% block scripts %}
+-<script src="/static/pages/pipeline.js"></script>
+-    
++    <script src="/static/pages/pipeline.js"></script>
+ {% endblock %}
+
+Dashboard\templates\policy.html
+───────────────────────────────────────────────────────────────────────────────
+@@ -531,7 +531,9 @@
+
+                 <div class="empty-state">
+                     <i class="bi bi-clipboard-data"></i>
+                     <p>SELECT AN ASSET TO REVIEW ITS EVIDENCE</p>
+-                    <div class="policy-sub">Choose “View evidence” in the queue to see failed checks and recommended next steps.</div>
++                    <div class="policy-sub">
++                        Choose “View evidence” in the queue to see failed checks and recommended next steps.
++                    </div>
+                 </div>
+             </div>
+         </div>
+@@ -589,7 +591,4 @@
+
+         </form>
+     </dialog>
+ {% endblock %}
+-{% block scripts %}
+-<script src="/static/pages/policy.js"></script>
+-    
+-{% endblock %}
++{% block scripts %}<script src="/static/pages/policy.js"></script>{% endblock %}
+
+Dashboard\templates\remediation.html
+───────────────────────────────────────────────────────────────────────────────
+@@ -10,7 +10,9 @@
+
+                     color:var(--accent-orange)">
+             <strong>Isolated demonstration</strong> — the device and CVE are fictional. AI generation uses the real provider. Review decisions affect only this demo database.
+             <button class="btn-ot ms-3"
+-                    onclick="fetch('/api/demo/reset',{method:'POST'}).then(()=>loadAll())">RESET DEMO</button>
++                    onclick="fetch('/api/demo/reset',{method:'POST'}).then(()=>loadAll())">
++                RESET DEMO
++            </button>
+         </div>
+     {% endif %}
+     <p>
+@@ -160,7 +162,4 @@
+
+         </div>
+     </div>
+ {% endblock %}
+-{% block scripts %}
+-<script src="/static/pages/remediation.js"></script>
+-    
+-{% endblock %}
++{% block scripts %}<script src="/static/pages/remediation.js"></script>{% endblock %}
+
+Dashboard\templates\vulnerabilities.html
+───────────────────────────────────────────────────────────────────────────────
+@@ -127,7 +127,4 @@
+
+         </div>
+     </div>
+ {% endblock %}
+-{% block scripts %}
+-<script src="/static/pages/vulnerabilities.js"></script>
+-    
+-{% endblock %}
++{% block scripts %}<script src="/static/pages/vulnerabilities.js"></script>{% endblock %}
+
+10 files were updated.
+
