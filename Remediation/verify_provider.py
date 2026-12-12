@@ -12,6 +12,9 @@ import remediation_advisor as advisor
 
 
 def key():
+    """Find the Groq API key in the environment, or in the Windows user registry when it is not set
+    in the environment.
+    """
     value = os.environ.get("GROQ_API_KEY", "")
     if not value and os.name == "nt":
         import winreg
@@ -25,6 +28,9 @@ def key():
 
 
 def verify(generate=False):
+    """Check that the Groq API key works by listing models; optionally run one small test
+    generation.
+    """
     credential = key()
     req = urllib.request.Request(
         "https://api.groq.com/openai/v1/models", headers={"User-Agent": "Mozilla/5.0"}
@@ -32,8 +38,8 @@ def verify(generate=False):
     if credential:
         req.add_header("Authorization", "Bearer " + credential)
     try:
-        with urllib.request.urlopen(req, timeout=15) as r:
-            models = json.load(r)
+        with urllib.request.urlopen(req, timeout=15) as http_response:
+            models = json.load(http_response)
     except urllib.error.HTTPError as e:
         return {
             "reachable": True,

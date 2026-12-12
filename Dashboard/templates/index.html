@@ -15,9 +15,9 @@
             </div>
             <div class="col-6 col-xl-3">
                 <div class="stat-card red">
-                    <div class="stat-label">Critical CVEs</div>
-                    <div class="stat-value red" id="s-critical">—</div>
-                    <div class="stat-sub" id="s-high">— high severity</div>
+                    <div class="stat-label" title="CISA SSVC decision Act: act immediately">CISA Act CVEs</div>
+                    <div class="stat-value red" id="s-act">—</div>
+                    <div class="stat-sub" id="s-attend">— Attend</div>
                     <i class="bi bi-shield-fill-exclamation stat-icon"
                        style="color:var(--accent-red)"></i>
                 </div>
@@ -68,11 +68,11 @@
                     </div>
                 </div>
             </div>
-            <!-- Risk tier donut -->
+            <!-- CISA SSVC decision donut -->
             <div class="col-12 col-xl-5">
                 <div class="panel h-100">
                     <div class="panel-header">
-                        <span class="panel-title">Risk Tier Distribution</span>
+                        <span class="panel-title">CISA SSVC Decisions</span>
                         <span style="font-family:'Share Tech Mono',monospace;
                                      font-size:10px;
                                      color:var(--text-muted)">ALL CVEs</span>
@@ -104,7 +104,7 @@
             <div class="col-12 col-md-6">
                 <div class="panel">
                     <div class="panel-header">
-                        <span class="panel-title">IT vs OT Zone Risk</span>
+                        <span class="panel-title">IT vs OT Zones (CISA)</span>
                     </div>
                     <div class="panel-body">
                         <div class="chart-container" style="height:200px">
@@ -114,10 +114,10 @@
                 </div>
             </div>
         </div>
-        <!-- Top critical CVEs table -->
+        <!-- Top CVEs in CISA SSVC order -->
         <div class="panel">
             <div class="panel-header">
-                <span class="panel-title">Highest Risk Total CVEs</span>
+                <span class="panel-title">Top CVEs by CISA SSVC Decision</span>
                 <a href="/vulnerabilities"
                    style="font-family:'Share Tech Mono',monospace;
                           font-size:10px;
@@ -137,8 +137,8 @@
                                 <th>Zone</th>
                                 <th>CVSS</th>
                                 <th>EPSS</th>
-                                <th>Risk Score</th>
-                                <th>Tier</th>
+                                <th title="CVSS v3.1 Environmental with FIPS 199 requirements">Severity</th>
+                                <th>CISA Decision</th>
                             </tr>
                         </thead>
                         <tbody id="top-cves-body">

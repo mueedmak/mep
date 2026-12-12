@@ -25,7 +25,7 @@ PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
 
-from attack_path import DEVICES, build_graph, write_json
+from attack_paths.attack_path import DEVICES, build_graph, write_json
 
 # ===========================================================================
 # Property 1: edge weight inversely encodes risk with zero-division guard
@@ -86,7 +86,7 @@ def test_node_risk_annotation_round_trip(cve_scores: list):
     import json
     import os
 
-    from attack_path import _load_risk_annotations
+    from attack_paths.attack_path import _load_risk_annotations
 
     device_type = "Filtration_PLC"
 

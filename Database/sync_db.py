@@ -21,9 +21,9 @@ sys.path.insert(
 import argparse
 import json
 
-from pipeline_paths import DB_CONFIG, RUNTIME_FOLDER
-from snapshot_io import load_cycle
-from validation import validate_asset, validate_cve
+from common.pipeline_paths import DB_CONFIG, RUNTIME_FOLDER
+from common.snapshot_io import load_cycle
+from common.validation import validate_asset, validate_cve
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -236,7 +236,8 @@ MASTER_ASSETS = [
 
 # ── risk tier thresholds ──────────────────────────────────────────────────────
 def tier(score):
-    from contextual_risk import get_risk_tier
+    """Convert a 0-10 risk score into its tier name (CRITICAL, HIGH, MEDIUM or LOW)."""
+    from risk_scoring.contextual_risk import get_risk_tier
 
     return get_risk_tier(score)
 
@@ -245,14 +246,14 @@ def build_risk_index(scored_path):
     """Build {device_type: {cve_id: {risk_score, risk_tier, c, i, a}}}"""
     if not os.path.exists(scored_path):
         return {}
-    with open(scored_path) as f:
-        data = json.load(f)
+    with open(scored_path) as scored_file:
+        data = json.load(scored_file)
     idx = {}
     for dev in data.get("devices", []):
-        dt = (dev.get("ip"), dev.get("port"))
-        idx[dt] = {}
+        device_key = (dev.get("ip"), dev.get("port"))
+        idx[device_key] = {}
         for cve in dev.get("cves", []):
-            idx[dt][cve["cve_id"]] = {
+            idx[device_key][cve["cve_id"]] = {
                 **cve,
                 "risk_score": cve.get("risk_score", 0.0),
                 "risk_tier": cve.get("risk_tier", "LOW"),
@@ -264,6 +265,7 @@ def build_risk_index(scored_path):
 
 
 def upsert_asset(cur, device):
+    """Insert a discovered device, or update it if it is already known; returns its database id."""
     device = validate_asset(device)
     # respect status from JSON — defaults to ACTIVE if not set
     asset_status = device.get("status", "ACTIVE").upper()
@@ -334,6 +336,9 @@ def upsert_asset(cur, device):
 
 
 def upsert_cve(cur, asset_id, cve, risk_info):
+    """Insert or update one CVE finding for a device, with its risk score and the evidence behind
+    it.
+    """
     cve = validate_cve(cve)
     score = risk_info.get("risk_score", 0.0)
     cur.execute(
@@ -476,8 +481,8 @@ def sync_attack_paths(cur):
     if not os.path.exists(ATTACK_PATHS):
         return 0, 0
 
-    with open(ATTACK_PATHS) as f:
-        data = json.load(f)
+    with open(ATTACK_PATHS) as paths_file:
+        data = json.load(paths_file)
 
     cur.execute("""
         CREATE TABLE IF NOT EXISTS attack_paths (
@@ -510,6 +515,9 @@ def sync_attack_paths(cur):
         ALTER TABLE attack_path_nodes ADD COLUMN IF NOT EXISTS top_cve_cvss FLOAT;
         ALTER TABLE attack_path_nodes ADD COLUMN IF NOT EXISTS top_cve_tier VARCHAR(10);
         ALTER TABLE attack_path_nodes ADD COLUMN IF NOT EXISTS top_cve_desc TEXT;
+        -- Written by Database/evidence_store.apply_all from the CISA standards assessment.
+        ALTER TABLE attack_path_nodes ADD COLUMN IF NOT EXISTS ssvc_decision TEXT;
+        ALTER TABLE attack_path_nodes ADD COLUMN IF NOT EXISTS score_basis TEXT;
     """)
 
     paths_saved = 0
@@ -579,6 +587,7 @@ def sync_attack_paths(cur):
 
 
 def _run_policy_check(db_config):
+    """Re-run the policy rules after a sync so compliance results match the new data."""
     import psycopg2
     from policy_service import run_checks
 
@@ -588,6 +597,9 @@ def _run_policy_check(db_config):
 
 
 def sync(wipe=False, reset_status=False):
+    """Copy one complete monitoring cycle (devices, CVE findings, risk scores, alerts, anomalies,
+    attack paths) from the shared folder into PostgreSQL in a single transaction.
+    """
     global ASSETS, SCORED, SURICATA, ANOMALY, ATTACK_PATHS
     manifest, payload = load_cycle(_SHARED)
     for asset in payload["assets.json"]:
@@ -629,8 +641,8 @@ def sync(wipe=False, reset_status=False):
     if not os.path.exists(ASSETS):
         print(f"ERROR: {ASSETS} not found")
         sys.exit(1)
-    with open(ASSETS, encoding="utf-8-sig") as f:
-        assets_list = json.load(f)
+    with open(ASSETS, encoding="utf-8-sig") as assets_file:
+        assets_list = json.load(assets_file)
 
     # load risk_scored_results.json — CVEs + risk scores keyed by device_type
     risk_idx = build_risk_index(SCORED)
@@ -640,16 +652,16 @@ def sync(wipe=False, reset_status=False):
     # also build cve list index from scored results
     cve_by_type = {}
     if os.path.exists(SCORED):
-        with open(SCORED) as f:
-            scored_data = json.load(f)
+        with open(SCORED) as assets_file:
+            scored_data = json.load(assets_file)
         for dev in scored_data.get("devices", []):
             cve_by_type[(dev.get("ip"), dev.get("port"))] = dev.get("cves", [])
 
     # load suricata_context.json — alerts per device keyed by port
     suricata_by_port = {}
     if os.path.exists(SURICATA):
-        with open(SURICATA) as f:
-            suricata_list = json.load(f)
+        with open(SURICATA) as assets_file:
+            suricata_list = json.load(assets_file)
         for entry in suricata_list:
             suricata_by_port[(entry.get("ip"), entry.get("port"))] = entry
     else:
@@ -658,8 +670,8 @@ def sync(wipe=False, reset_status=False):
     # load anomaly_results.json — behavioral anomaly score per device, keyed by port
     anomaly_by_port = {}
     if os.path.exists(ANOMALY):
-        with open(ANOMALY) as f:
-            anomaly_list = json.load(f)
+        with open(ANOMALY) as assets_file:
+            anomaly_list = json.load(assets_file)
         for entry in anomaly_list:
             anomaly_by_port[(entry.get("ip"), entry.get("port"))] = entry
 
@@ -671,24 +683,24 @@ def sync(wipe=False, reset_status=False):
     # ── Pre-seed all master assets as INACTIVE ────────────────────────────────
     # They will be promoted to ACTIVE when the VM reports them in assets.json
     active_ports = {(a.get("ip"), a.get("port")) for a in assets_list}
-    for ma in MASTER_ASSETS:
-        ma_with_status = dict(ma)
+    for master_asset in MASTER_ASSETS:
+        ma_with_status = dict(master_asset)
         ma_with_status["status"] = (
-            "ACTIVE" if (ma["ip"], ma["port"]) in active_ports else "INACTIVE"
+            "ACTIVE" if (master_asset["ip"], master_asset["port"]) in active_ports else "INACTIVE"
         )
         ma_with_status["packet_count"] = next(
             (
                 a.get("packet_count", 0)
                 for a in assets_list
-                if (a.get("ip"), a.get("port")) == (ma["ip"], ma["port"])
+                if (a.get("ip"), a.get("port")) == (master_asset["ip"], master_asset["port"])
             ),
             0,
         )
         upsert_asset(cur, ma_with_status)
 
     for device in assets_list:
-        dt = (device.get("ip"), device.get("port"))
-        cves = cve_by_type.get(dt, [])
+        device_key = (device.get("ip"), device.get("port"))
+        cves = cve_by_type.get(device_key, [])
 
         anomaly_entry = anomaly_by_port.get((device.get("ip"), device.get("port")))
         if anomaly_entry:
@@ -703,7 +715,7 @@ def sync(wipe=False, reset_status=False):
         )
         assets_saved += 1
 
-        dt_risks = risk_idx.get(dt, {})
+        dt_risks = risk_idx.get(device_key, {})
         for cve in cves:
             risk_info = dt_risks.get(
                 cve["cve_id"],
@@ -726,19 +738,19 @@ def sync(wipe=False, reset_status=False):
 
         print(
             f"  OK {device.get('vendor', '')} {device.get('product', '')} "
-            f"({dt}) — {len(cves)} CVEs, {alert_count} alert types"
+            f"({device_key}) — {len(cves)} CVEs, {alert_count} alert types"
         )
 
     # ── Always add permanent Windows-side assets (not discovered by VM) ─────
-    permanent_ports = {ma["port"] for ma in MASTER_ASSETS}
-    for pa in PERMANENT_ASSETS:
-        asset_id = upsert_asset(cur, pa)
+    permanent_ports = {master_asset["port"] for master_asset in MASTER_ASSETS}
+    for permanent_asset in PERMANENT_ASSETS:
+        asset_id = upsert_asset(cur, permanent_asset)
         # only count if not already counted via MASTER_ASSETS
-        if pa["port"] not in permanent_ports:
+        if permanent_asset["port"] not in permanent_ports:
             assets_saved += 1
-        dt_risks = risk_idx.get(pa.get("device_type", ""), {})
-        for cve in pa.get("cves", []):
-            ri = dt_risks.get(
+        dt_risks = risk_idx.get(permanent_asset.get("device_type", ""), {})
+        for cve in permanent_asset.get("cves", []):
+            device_risk = dt_risks.get(
                 cve["cve_id"],
                 {
                     "risk_score": 0.0,
@@ -748,10 +760,10 @@ def sync(wipe=False, reset_status=False):
                     "a_impact": 0.0,
                 },
             )
-            upsert_cve(cur, asset_id, cve, ri)
+            upsert_cve(cur, asset_id, cve, device_risk)
             cves_saved += 1
         print(
-            f"  OK {pa['vendor']} {pa['product']} ({pa['device_type']}) — {len(pa.get('cves', []))} CVEs [permanent]"
+            f"  OK {permanent_asset['vendor']} {permanent_asset['product']} ({permanent_asset['device_type']}) — {len(permanent_asset.get('cves', []))} CVEs [permanent]"
         )
 
     ap_paths, ap_nodes = sync_attack_paths(cur)

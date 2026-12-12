@@ -8,8 +8,8 @@ import pytest
 from sklearn.feature_extraction.text import TfidfVectorizer
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from cve_applicability import evaluate, product_match
-from cve_discovery import CandidateCorpus, assess_asset
+from vulnerability_matching.cve_applicability import evaluate, product_match
+from vulnerability_matching.cve_discovery import CandidateCorpus, assess_asset
 
 ASSET = {
     "ip": "192.0.2.10",
@@ -275,7 +275,7 @@ def test_no_matches_does_not_mean_safe():
 
 
 def test_cisco_train_versions_parse_as_dotted():
-    from cve_applicability import version
+    from vulnerability_matching.cve_applicability import version
 
     assert version(r"9.1\(7\)4") == (9, 1, 7, 4)
     assert version(r"9.2\(0.104\)") == (9, 2, 0, 104)

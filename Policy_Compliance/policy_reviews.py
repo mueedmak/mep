@@ -56,6 +56,9 @@ CREATE INDEX IF NOT EXISTS policy_manual_review_latest ON policy_manual_reviews(
 
 
 def fingerprint(asset, cves, rules, result):
+    """Hash the exact evidence an analyst reviewed (device facts, CVEs, rules, result) so a review
+    can be marked stale if any of it changes later.
+    """
     snapshot = {
         "asset": {k: asset.get(k) for k in ASSET_FIELDS},
         "cves": sorted(
@@ -75,6 +78,9 @@ def fingerprint(asset, cves, rules, result):
 
 
 def assess(cur, asset_id, lock=False):
+    """Load a device, its CVEs and the active rules, evaluate them, and return everything plus the
+    evidence fingerprint.
+    """
     cur.execute("SELECT * FROM assets WHERE id=%s" + (" FOR UPDATE" if lock else ""), (asset_id,))
     row = cur.fetchone()
     if not row:
@@ -89,6 +95,9 @@ def assess(cur, asset_id, lock=False):
 
 
 def validate_request(data):
+    """Check an analyst review form: valid decision, reviewer name, rationale length,
+    acknowledgement and the evidence token from the page.
+    """
     if not isinstance(data, dict):
         raise ValueError("A JSON object is required")
     action = data.get("decision")
@@ -114,10 +123,16 @@ def validate_request(data):
 
 
 class EvidenceChanged(Exception):
+    """Raised when the device's evidence changed after the analyst opened the review, so the review
+    must be redone.
+    """
     pass
 
 
 def save_review(conn, asset_id, data):
+    """Save an analyst's policy review, refusing it if the evidence changed since the page was
+    loaded.
+    """
     import psycopg2.extras
 
     action, reviewer, rationale, expected, ack = validate_request(data)
@@ -162,6 +177,9 @@ def save_review(conn, asset_id, data):
 
 
 def public_review(row, current_token):
+    """Prepare a stored review for the page: hide internal snapshot data and flag it if it no
+    longer matches current evidence.
+    """
     if row is None:
         return None
     result = dict(row)

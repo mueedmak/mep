@@ -25,7 +25,7 @@ from migrate_audit_fixes import migrate
 from psycopg2 import sql
 
 from Database.evidence_store import identity_fingerprint, save
-from pipeline_paths import DB_CONFIG
+from common.pipeline_paths import DB_CONFIG
 from Remediation.source_records import store
 
 SCHEMA = "caveot_demo_" + uuid.uuid4().hex

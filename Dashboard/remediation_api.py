@@ -15,7 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import json
 import threading
 
-from pipeline_paths import DB_CONFIG
+from common.pipeline_paths import DB_CONFIG
 
 sys.path.append(os.path.join(os.path.dirname(__file__), "..", "Policy_Compliance"))
 sys.path.append(os.path.join(os.path.dirname(__file__), "..", "Remediation"))
@@ -164,6 +164,19 @@ def _generate_one(cur, conn, asset_id, cve_id, force=False):
         raise ValueError("Retrieve a CVE source record before generating remediation")
     asset = _asset_dict(asset_row)
     cve = _cve_dict(vuln_row, description)
+    standards = _standards_result(
+        dict(
+            vuln_row,
+            device_type=asset_row["device_type"],
+            is_anomalous=asset_row.get("is_anomalous"),
+            cvss_vector=(source["record"].get("cvss_vector") if source else None),
+            nvd_references=(source["record"].get("references") if source else None),
+        )
+    )
+    if standards.get("decision"):
+        cve["ssvc_decision"] = (
+            f"{standards['decision']} (severity {standards['severity']}) - {standards['timeline']}"
+        )
     from Remediation.retrieval import fingerprint as evidence_fingerprint
     from Remediation.retrieval import retrieve
 
@@ -271,8 +284,14 @@ def _generate_one(cur, conn, asset_id, cve_id, force=False):
     rec_id = cur.fetchone()["id"]
     cur.execute(
         "UPDATE remediation_recommendations SET evidence_fingerprint=%s,cited_references=%s::jsonb,"
-        "grounding_warnings=%s::jsonb WHERE id=%s",
-        (evidence_token, json.dumps(result.references), json.dumps(result.grounding_warnings), rec_id),
+        "grounding_warnings=%s::jsonb,ssvc_decision_at_generation=%s WHERE id=%s",
+        (
+            evidence_token,
+            json.dumps(result.references),
+            json.dumps(result.grounding_warnings),
+            standards.get("decision"),
+            rec_id,
+        ),
     )
 
     cur.execute(
@@ -323,7 +342,7 @@ def list_recommendations():
             FROM remediation_recommendations r
             JOIN assets a ON a.id = r.asset_id
             {where_sql}
-            ORDER BY r.risk_score_at_generation DESC, r.generated_at DESC;
+            ORDER BY r.generated_at DESC;
         """,
             params,
         )
@@ -345,6 +364,25 @@ def list_recommendations():
             # Historical: the finding is gone or no longer confirmed, so the
             # advice cannot be regenerated; it is kept only as decision history.
             d["historical"] = not (finding and finding["applicability"] == "CONFIRMED")
+            if finding:
+                cur.execute(
+                    "SELECT record FROM cve_source_records WHERE cve_id=%s", (d["cve_id"],)
+                )
+                src = cur.fetchone()
+                record = (src or {}).get("record") or {}
+                d["standards"] = _standards_summary(
+                    _standards_result(
+                        dict(
+                            finding,
+                            device_type=asset["device_type"] if asset else d.get("device_type"),
+                            is_anomalous=asset.get("is_anomalous") if asset else False,
+                            cvss_vector=record.get("cvss_vector"),
+                            nvd_references=record.get("references"),
+                        )
+                    )
+                )
+            else:
+                d["standards"] = {}
             d["evidence_stale"] = not (
                 asset
                 and finding
@@ -357,12 +395,15 @@ def list_recommendations():
                     d[key] = d[key].strftime("%Y-%m-%d %H:%M:%S")
             rows.append(d)
 
-        # Current advice first, then advice needing regeneration, then history.
+        # Current advice first, then advice needing regeneration, then history;
+        # within each, by current CISA SSVC decision and severity.
+        rank = {"Act": 3, "Attend": 2, "Track*": 1, "Track": 0}
         rows.sort(
             key=lambda d: (
                 d["historical"],
                 d["evidence_stale"],
-                -(d.get("risk_score_at_generation") or 0),
+                -rank.get(d["standards"].get("decision"), -1),
+                -(d["standards"].get("severity") or 0),
             )
         )
         hidden = sum(d["historical"] for d in rows)
@@ -379,9 +420,15 @@ def list_recommendations():
         return jsonify({"error": str(e)}), 500
 
 
+# Eligible for advice: confirmed findings whose CISA SSVC decision is Act or Attend
+# (risk_scoring/standards_priority.py). A device with no standards rating stays
+# eligible, marked NEEDS_RATING, so a confirmed finding is never silently dropped.
+STANDARDS_ELIGIBLE = ("Act", "Attend")
+
+
 @remediation_bp.route("/candidates", methods=["GET"])
 def list_candidates():
-    """Confirmed high/critical findings without advice tied to current evidence."""
+    """Confirmed Act/Attend findings without advice tied to current evidence."""
     try:
         conn = get_db_connection()
         cur = conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
@@ -393,19 +440,54 @@ def list_candidates():
         return jsonify({"error": str(e)}), 500
 
 
+def _standards_result(row):
+    """CISA SSVC assessment for a row carrying the standards inputs (see app.py)."""
+    from risk_scoring.standards_priority import assess_finding
+
+    evidence = row.get("risk_evidence")
+    evidence = evidence if isinstance(evidence, dict) else {}
+    inputs = dict(row, ids_contribution=(evidence.get("contributions") or {}).get("ids", 0))
+    try:
+        return assess_finding(inputs)
+    except ValueError as exc:
+        return {"decision": None, "status": "INVALID_INPUT", "message": str(exc)}
+
+
+def _standards_summary(result):
+    keep = ("decision", "status", "message", "timeline", "severity", "severity_basis",
+            "incident_indicator", "incident_indicators", "ssvc", "epss")
+    return {k: result[k] for k in keep if k in result}
+
+
 def _current_candidates(cur):
-    """Find confirmed severe findings lacking advice for the current evidence fingerprint."""
+    """Find confirmed eligible findings lacking advice for the current evidence fingerprint."""
     from Remediation.retrieval import fingerprint
     from Remediation.source_records import is_current
+    from risk_scoring.standards_priority import priority_key
 
     cur.execute("""SELECT a.id AS asset_id,a.device_type,a.vendor,a.product,a.ip,a.port,a.service,a.zone,a.criticality,
         v.cve_id,v.cvss,v.epss,v.kev,v.risk_score,v.risk_tier,to_jsonb(a) AS asset_context,to_jsonb(v) AS finding_context,
+        v.risk_evidence,a.is_anomalous,s.record->>'cvss_vector' AS cvss_vector,s.record->'references' AS nvd_references,
         r.evidence_fingerprint AS recommendation_fingerprint
         FROM vulnerabilities v JOIN assets a ON a.id=v.asset_id
         LEFT JOIN remediation_recommendations r ON r.asset_id=a.id AND r.cve_id=v.cve_id
-        WHERE a.status='ACTIVE' AND v.applicability='CONFIRMED' AND v.risk_tier IN ('CRITICAL','HIGH')
-        ORDER BY COALESCE(v.priority_total,v.risk_score) DESC,v.cve_id LIMIT 100""")
-    candidates = [dict(r) for r in cur.fetchall()]
+        LEFT JOIN cve_source_records s ON s.cve_id=v.cve_id
+        WHERE a.status='ACTIVE' AND v.applicability='CONFIRMED'
+        ORDER BY v.cve_id LIMIT 1000""")
+    candidates = []
+    for r in cur.fetchall():
+        row = dict(r)
+        result = _standards_result(row)
+        for key in ("risk_evidence", "is_anomalous", "cvss_vector", "nvd_references"):
+            row.pop(key, None)
+        row["standards"] = _standards_summary(result)
+        if result.get("decision") not in STANDARDS_ELIGIBLE + (None,):
+            continue
+        candidates.append((row, result))
+    # Same order as the Vulnerabilities page; unrated devices last.
+    candidates.sort(key=lambda pair: (pair[1].get("decision") is None,
+                                      priority_key(pair[1]) if pair[1].get("decision") else ()))
+    candidates = [row for row, _ in candidates[:100]]
     rules = policy_gatekeeper.load_active_rules(cur)
     result = []
     for row in candidates:
@@ -442,7 +524,7 @@ def generate_one():
         if not asset_id or not cve_id:
             return jsonify({"success": False, "message": "asset_id and cve_id are required"}), 400
 
-        from validation import validate_cve
+        from common.validation import validate_cve
 
         validate_cve({"cve_id": cve_id})
         conn = get_db_connection()

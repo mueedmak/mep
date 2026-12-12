@@ -10,6 +10,7 @@ from policy_reviews import SQL
 
 
 def ensure(conn):
+    """Create the analyst policy review table if it does not exist."""
     with conn.cursor() as cur:
         cur.execute(SQL)
 
@@ -17,7 +18,7 @@ def ensure(conn):
 if __name__ == "__main__":
     import psycopg2
 
-    from pipeline_paths import DB_CONFIG
+    from common.pipeline_paths import DB_CONFIG
 
     with psycopg2.connect(**DB_CONFIG) as conn:
         ensure(conn)

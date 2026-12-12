@@ -8,11 +8,14 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "Policy_Compliance"))
-from pipeline_paths import DB_CONFIG
+from common.pipeline_paths import DB_CONFIG
 from Remediation.source_records import fetch_nvd, store
 
 
 def run(limit=10):
+    """Download NVD records for up to 'limit' CVEs that have none yet, highest risk first, pausing
+    between requests.
+    """
     import psycopg2
 
     with psycopg2.connect(**DB_CONFIG) as conn:

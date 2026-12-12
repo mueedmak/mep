@@ -9,6 +9,20 @@ CaveOT.onScanState((running, changed) => {
   }
 });
 
+// Vendor/model per graph device (from /api/attack_path_nodes), so every
+// label can show the plant role together with the configured model.
+let nodeIdentity = {};
+
+/** Two-line HTML: plant role (e.g. "SCADA Server") over its vendor/model. */
+function pathDeviceCell(name) {
+  const info = nodeIdentity[name] || {};
+  const model = deviceModel(info);
+  return (
+    escapeHtml(deviceName({ device_type: name })) +
+    (model ? `<div style="font-size:11px;font-weight:400;color:var(--text-muted)">${escapeHtml(model)}</div>` : '')
+  );
+}
+
 async function loadAttackPaths() {
   try {
     const [pathsResp, nodesResp] = await Promise.all([
@@ -25,6 +39,7 @@ async function loadAttackPaths() {
     // Node enrichment is best-effort — a failure here shouldn't block the
     // path table/graph, it just falls back to heuristic node styling.
     const nodeAnnotations = nodesResp.ok && !nodesData.error ? nodesData : {};
+    nodeIdentity = nodeAnnotations;
 
     const paths = Array.isArray(data) ? data : [];
     populateStatCards(paths);
@@ -56,9 +71,14 @@ function populateStatCards(paths) {
 
   // Highest-risk entry point = entry of the lowest-cost path (paths sorted asc by cost)
   const topPath = paths[0];
-  document.getElementById('ap-entry').textContent = (topPath.entry_asset || '—').replace(/_/g, ' ');
-  document.getElementById('ap-entry-sub').textContent =
-    `cost ${topPath.cost != null ? topPath.cost.toFixed(4) : '—'}`;
+  const entryInfo = { device_type: topPath.entry_asset, ...(nodeIdentity[topPath.entry_asset] || {}) };
+  document.getElementById('ap-entry').textContent = topPath.entry_asset ? deviceName(entryInfo) : '—';
+  document.getElementById('ap-entry-sub').textContent = [
+    deviceModel(entryInfo),
+    `cost ${topPath.cost != null ? topPath.cost.toFixed(4) : '—'}`,
+  ]
+    .filter(Boolean)
+    .join(' · ');
 
   // Highest-risk target = target that appears most often in the lowest-cost paths
   const targetFreq = {};
@@ -67,9 +87,14 @@ function populateStatCards(paths) {
     targetFreq[t] = (targetFreq[t] || 0) + 1;
   });
   const topTarget = Object.entries(targetFreq).sort((a, b) => b[1] - a[1])[0][0];
-  document.getElementById('ap-target').textContent = topTarget.replace(/_/g, ' ');
-  document.getElementById('ap-target-sub').textContent =
-    `${targetFreq[topTarget]} path${targetFreq[topTarget] > 1 ? 's' : ''} reach this asset`;
+  const targetInfo = { device_type: topTarget, ...(nodeIdentity[topTarget] || {}) };
+  document.getElementById('ap-target').textContent = deviceName(targetInfo);
+  document.getElementById('ap-target-sub').textContent = [
+    deviceModel(targetInfo),
+    `${targetFreq[topTarget]} path${targetFreq[topTarget] > 1 ? 's' : ''} reach this asset`,
+  ]
+    .filter(Boolean)
+    .join(' · ');
 }
 
 // ── D3 Force-Directed Graph (Tasks 9.2 & 9.3) ────────────────────────────────
@@ -215,6 +240,8 @@ function renderGraph(paths, nodeAnnotations) {
         top_cve_cvss: real.top_cve_cvss ?? fb.top_cve_cvss ?? null,
         top_cve_tier: real.top_cve_tier || fb.top_cve_tier || null,
         top_cve_desc: real.top_cve_desc || null,
+        ssvc_decision: real.ssvc_decision || null,
+        score_basis: real.score_basis || null,
       };
       return;
     }
@@ -229,6 +256,8 @@ function renderGraph(paths, nodeAnnotations) {
       top_cve_cvss: null,
       top_cve_tier: null,
       top_cve_desc: null,
+      ssvc_decision: null,
+      score_basis: null,
     };
   }
 
@@ -416,12 +445,22 @@ function renderGraph(paths, nodeAnnotations) {
   // ── 8. Tooltip & detail panel (Task 9.3) ──────────────────────────────────
   const tooltip = document.getElementById('ap-tooltip');
 
+  // Node score = CVSS v3.1 Environmental severity of the device's top finding in
+  // CISA SSVC order (Database/evidence_store.apply_all). Engine fallbacks have no decision.
+  const DECISION_COLOR = { Act: '#ff3355', Attend: '#ff8c00', 'Track*': '#ffd700', Track: '#5a8a9f' };
+  function decisionText(d) {
+    if (d.ssvc_decision)
+      return `<span style="color:${DECISION_COLOR[d.ssvc_decision] || 'inherit'};font-weight:bold">${escapeHtml(d.ssvc_decision.toUpperCase())}</span>`;
+    return `<span style="color:var(--text-muted)" title="${escapeHtml(d.score_basis || '')}">Not CISA-assessed</span>`;
+  }
+
   function showTooltip(event, d) {
     const attackedStr = d.is_attacked ? '⚠ YES' : 'No';
     const zoneStr = d.zone || '—';
     const critStr = d.criticality != null ? Number(d.criticality).toFixed(2) : '—';
     const riskStr =
       d.top_cve_id && d.risk_score != null ? Number(d.risk_score).toFixed(1) : 'Not assessed';
+    const severityLabel = d.ssvc_decision ? 'CISA severity' : 'Score (engine fallback)';
 
     const cveBlock = d.top_cve_id
       ? `
@@ -437,13 +476,14 @@ function renderGraph(paths, nodeAnnotations) {
 
     tooltip.innerHTML = `
             <div style="color:var(--accent-cyan);font-weight:bold;margin-bottom:4px">
-                ${d.id.replace(/_/g, ' ')}
+                ${pathDeviceCell(d.id)}
             </div>
             <div><span style="color:var(--text-muted)">Zone:</span>
                  <span style="color:${zoneStr === 'OT' ? '#ff8c00' : '#5a8a9f'}">${zoneStr}</span></div>
             <div><span style="color:var(--text-muted)">Criticality:</span>
                  <span>${critStr}</span></div>
-            <div><span style="color:var(--text-muted)">Risk Score:</span>
+            <div><span style="color:var(--text-muted)">CISA decision:</span> ${decisionText(d)}</div>
+            <div><span style="color:var(--text-muted)">${severityLabel}:</span>
                  <span style="color:var(--accent-orange)">${riskStr}</span></div>
             <div><span style="color:var(--text-muted)">Attacked:</span>
                  <span style="color:${d.is_attacked ? 'var(--accent-red)' : 'var(--text-muted)'}">${attackedStr}</span></div>
@@ -471,6 +511,7 @@ function renderGraph(paths, nodeAnnotations) {
     const critStr = d.criticality != null ? Number(d.criticality).toFixed(2) : '—';
     const riskStr =
       d.top_cve_id && d.risk_score != null ? Number(d.risk_score).toFixed(1) : 'Not assessed';
+    const severityLabel = d.ssvc_decision ? 'CISA severity' : 'Score (engine fallback)';
     const roleStr = ENTRY_POINTS.has(d.id)
       ? 'Entry Point'
       : TARGETS.has(d.id)
@@ -484,7 +525,7 @@ function renderGraph(paths, nodeAnnotations) {
                     <div style="color:var(--text-muted);font-size:10px;
                                 text-transform:uppercase;margin-bottom:2px">Device</div>
                     <div style="color:var(--accent-cyan);font-weight:bold">
-                        ${d.id.replace(/_/g, ' ')}</div>
+                        ${pathDeviceCell(d.id)}</div>
                 </div>
                 <div>
                     <div style="color:var(--text-muted);font-size:10px;
@@ -505,9 +546,14 @@ function renderGraph(paths, nodeAnnotations) {
                 </div>
                 <div>
                     <div style="color:var(--text-muted);font-size:10px;
-                                text-transform:uppercase;margin-bottom:2px">Risk Score</div>
+                                text-transform:uppercase;margin-bottom:2px">${severityLabel}</div>
                     <div style="color:var(--accent-orange);font-size:16px;
                                 font-family:'Orbitron',monospace">${riskStr}</div>
+                </div>
+                <div>
+                    <div style="color:var(--text-muted);font-size:10px;
+                                text-transform:uppercase;margin-bottom:2px">CISA SSVC decision</div>
+                    <div>${decisionText(d)}</div>
                 </div>
                 <div>
                     <div style="color:var(--text-muted);font-size:10px;
@@ -624,14 +670,14 @@ function renderPathTable(paths) {
                 ${isDanger ? '⚠ ' : ''}${i + 1}
             </td>
             <td style="font-weight:600;color:var(--accent-red)">
-                ${(p.entry_asset || '—').replace(/_/g, ' ')}
+                ${p.entry_asset ? pathDeviceCell(p.entry_asset) : '—'}
             </td>
             <td style="font-family:'Share Tech Mono',monospace;font-size:11px;
                        color:var(--text-muted);max-width:320px;white-space:normal">
                 ${pathStr}
             </td>
             <td style="font-weight:600;color:var(--accent-orange)">
-                ${(p.target_asset || '—').replace(/_/g, ' ')}
+                ${p.target_asset ? pathDeviceCell(p.target_asset) : '—'}
             </td>
             <td style="font-family:'Share Tech Mono',monospace;font-size:13px;text-align:center">
                 ${p.hops != null ? p.hops : '—'}
@@ -654,7 +700,7 @@ function renderPathTable(paths) {
                     <th>Path</th>
                     <th>Target</th>
                     <th style="text-align:center">Hops</th>
-                    <th>Max Risk</th>
+                    <th title="Highest CISA severity (CVSS v3.1 Environmental) on the path">Max Severity</th>
                 </tr>
             </thead>
             <tbody>${rows}</tbody>

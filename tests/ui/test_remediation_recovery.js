@@ -1,3 +1,4 @@
+const path = require('path');
 // Exercise refresh and failure recovery without a browser or database writes.
 const assert = require('assert');
 const fs = require('fs');
@@ -83,6 +84,11 @@ handler = async (url) => {
   return reply(url.includes('candidates') ? [] : [fixture]);
 };
 vm.createContext(context);
+// Shared device-label helpers that base.html loads before every page script.
+vm.runInContext(
+  fs.readFileSync(path.join(__dirname, '../../Dashboard/static/pages/device_names.js'), 'utf8'),
+  context,
+);
 vm.runInContext(fs.readFileSync(process.argv[2], 'utf8'), context);
 
 (async () => {

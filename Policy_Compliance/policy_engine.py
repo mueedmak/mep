@@ -2,7 +2,7 @@
 not a claim of complete NIST/NERC certification. Unknown evidence never passes.
 """
 
-from validation import number, validate_asset, validate_cve
+from common.validation import number, validate_asset, validate_cve
 
 DEFAULT_RULES = [
     {"rule_name": "OT Zone Encryption", "zone": "OT", "encrypted": True},

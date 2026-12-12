@@ -65,16 +65,23 @@ _NON_EVALUABLE_RULES = {"Patch Compliance", "Firmware EOL Check"}
 
 
 def _implies_permanent_disable(text: str) -> bool:
-    t = text.lower()
-    return any(p in t for p in _DISABLE_PATTERNS)
+    """Return True if advice text suggests permanently disabling a device or service, which is
+    unsafe in a running plant.
+    """
+    lowered = text.lower()
+    return any(p in lowered for p in _DISABLE_PATTERNS)
 
 
 def _mentions_encryption_or_segmentation(text: str) -> bool:
-    t = text.lower()
-    return any(k in t for k in _ENCRYPTION_KEYWORDS)
+    """Return True if advice text mentions encryption or network segmentation."""
+    lowered = text.lower()
+    return any(k in lowered for k in _ENCRYPTION_KEYWORDS)
 
 
 def _rule_matches(rule: dict, asset: dict, cve: dict) -> bool:
+    """Decide whether one plant policy rule applies to this device and CVE (zone, risk and evidence
+    conditions). Rules that need missing evidence never match.
+    """
     if rule["rule_name"] in _NON_EVALUABLE_RULES:
         field = "days_since_patch" if rule["rule_name"] == "Patch Compliance" else "firmware_eol"
         if asset.get(field) is None:
@@ -255,7 +262,10 @@ def check(
 if __name__ == "__main__":
 
     class _FakeRec:
+        """Stand-in recommendation for this smoke test, so it runs without the AI model or a database."""
+
         def __init__(self, text, window):
+            """Store the advice text and whether it needs a maintenance window."""
             self.recommendation = text
             self.requires_maintenance_window = window
 

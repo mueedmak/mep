@@ -2,14 +2,40 @@
 
 Context-Aware Vulnerability Engine for a simulated OT/ICS water-treatment plant.
 
+## Project team
+
+- **Abdul Mueed Malik** — 22I-1622
+- **Amna Asif** — 22I-8777
+- **M. Nameer Khan** — 22I-1695
+
+This repository contains the maintained CAVE-OT project. The original
+`AmnaAsifSaleem/FYP` repository is kept separate.
+
+## Where is the code?
+
+Each feature has its own folder; [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md) maps
+every feature to its folder, files and dashboard page.
+
+| Feature | Folder |
+|---|---|
+| Passive monitoring, asset discovery, IDS alerts, anomalies | `monitoring/` |
+| CVE matching and applicability | `vulnerability_matching/` |
+| CVSS and contextual risk scoring | `risk_scoring/` |
+| Attack path analysis | `attack_paths/` |
+| Policy compliance | `Policy_Compliance/` |
+| Remediation advisor | `Remediation/` |
+| Database sync and storage | `Database/` |
+| Web dashboard (pages and APIs) | `Dashboard/` |
+| Shared helpers (paths, validation, file I/O) | `common/` |
+
 See [implementation status](Reports/IMPLEMENTATION_STATUS.md) for current results
 and remaining requirements, and the [demo guide](Reports/DEMO_GUIDE.md) for the analyst workflow.
 
 For final evaluation, use the [code-quality guide](docs/CODE_QUALITY.md),
 [source index](docs/SOURCE_INDEX.md), [SRS traceability](docs/SRS_TRACEABILITY.md),
 [test plan](docs/TEST_PLAN.md), and [presentation walkthrough](docs/EVALUATION_PRESENTATION.md).
-The pre-cleanup source is preserved in a separate private backup repository;
-cleanup commits must not be pushed to the original repository.
+The original repository is not the publication target. Project work is
+maintained in [mueedmak/mep](https://github.com/mueedmak/mep).
 
 ## Current behavior
 
@@ -25,11 +51,27 @@ The engine captures simulated traffic, records observed endpoints, retrieves can
 - Remediation requires confirmed CVE applicability, an external Groq key, retrieved local CVE context, deterministic safety checks, and human review. The server rejects blocked approvals and rechecks current evidence. Recommendations do not configure devices.
 - Testbed services use simplified fixed protocol replies. Port 443 currently serves a plaintext HTTP simulation and is not evidence of TLS. Paths assume configured bidirectional reachability and do not prove exploitability.
 
-## Model files (not in git)
+## Model files (Git LFS)
 
-The six trained `.pkl` artifacts in `model/` are excluded from version control (too large, regenerable). Without them the CVE discovery and risk scoring steps will not run.
+The six trained `.pkl` artifacts required by CVE discovery and risk scoring are
+stored using Git Large File Storage (LFS), rather than ordinary Git blobs. Install
+Git LFS before cloning so the real model files are downloaded instead of small
+pointer files:
 
-To regenerate from scratch:
+```powershell
+git lfs install
+git clone https://github.com/mueedmak/mep.git
+cd mep
+git lfs pull
+git lfs ls-files
+```
+
+If a clone was made before Git LFS was installed, run `git lfs install` and
+`git lfs pull` from the repository directory. These local artifacts are needed
+for the vulnerability pipeline; do not delete them when cleaning a machine
+until the Git LFS upload and a fresh-clone download have both been verified.
+
+To rebuild the model artifacts from source data instead of downloading them:
 
 ```powershell
 # 1. Download NVD data into NVD_Data/ and EPSS scores into Datasets/
@@ -39,7 +81,8 @@ python Data_Processing/data_processor.py
 python Model_Training/model_trainer.py
 ```
 
-Alternatively, copy the pre-built `.pkl` files from the VM shared folder or a team member's machine into `model/`.
+The model training process requires the NVD and EPSS input datasets. The Git LFS
+artifacts are the simplest path for a demo clone.
 
 The policy classifier lives separately in `Policy_Compliance/models/` and is also gitignored. Retrain with `python Policy_Compliance/policy_model_trainer.py`.
 
@@ -62,17 +105,30 @@ and server policy for a new deployment.
 
 ## Run on the Windows host
 
-Requires Python 3.11+, local PostgreSQL, and a working Linux container engine. This checkout selects the already-installed Docker Engine in WSL Ubuntu through `docker/backend.json`; Docker Desktop data is preserved. Set backend to `native` to return to Docker Desktop once its Windows socket issue is repaired. The WSL backend maintains a hidden project-owned session while monitoring runs, preventing WSL idle shutdown; `python docker_backend.py compose down` releases it.
+Requires Git LFS, Python 3.11+, PostgreSQL, and Docker Desktop or a working WSL2
+Docker Engine. The committed backend defaults to Docker Desktop (`native`) for a
+fresh Windows clone. If using Docker Engine installed inside WSL, edit
+`docker/backend.json` to set `backend` to `wsl` and the installed distribution
+name. The wrapper uses the selected backend and keeps Docker Desktop data
+separate from a WSL engine.
 
 ```powershell
+git lfs install
+git clone https://github.com/mueedmak/mep.git
+cd mep
+git lfs pull
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
+Copy-Item .env.example .env
+# Edit .env and set CAVE_OT_DB_PASSWORD; set GROQ_API_KEY for AI remediation.
 # First-time database initialization:
 psql -U postgres -c "CREATE DATABASE cave_ot;"
 psql -U postgres -d cave_ot -f Database/db_schema.sql
 psql -U postgres -d cave_ot -f Database/db_schema_policy.sql
 psql -U postgres -d cave_ot -f Database/db_schema_remediation.sql
 python Database/migrate_audit_fixes.py
-python docker_backend.py compose up -d --build
+python monitoring/docker_backend.py compose up -d --build
 python Dashboard/app.py
 ```
 
@@ -86,6 +142,9 @@ backups. Stored scans remain readable when monitoring stops. Do not start a
 second watcher. `run_complete_system.bat` starts this same supported configuration.
 
 Connection variables: `CAVE_OT_DB_HOST`, `CAVE_OT_DB_PORT`, `CAVE_OT_DB_NAME`, `CAVE_OT_DB_USER`, `CAVE_OT_DB_PASSWORD`. The default database user is postgres; set `CAVE_OT_DB_PASSWORD` in your environment before connecting. `CAVE_OT_RUNTIME_DIR` overrides the host shared folder. `CAVE_OT_ENGINE_DIR` overrides engine runtime paths for VM/replay use; `CAVE_OT_DOCKER=1` selects container paths. The dashboard binds to loopback without debug mode by default.
+
+Do not commit `.env`, generated administrator bootstrap secrets, database
+backups, or local runtime snapshots. `.env.example` contains placeholders only.
 
 ## Training and provenance
 

@@ -2,7 +2,7 @@
 
 import json
 
-import cave_monitor as monitor
+from monitoring import cave_monitor as monitor
 
 
 def test_repeating_availability_and_disable(tmp_path, monkeypatch):

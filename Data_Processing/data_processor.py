@@ -29,7 +29,7 @@ import zipfile
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from pipeline_paths import DATASET_FOLDER
+from common.pipeline_paths import DATASET_FOLDER
 
 # ── Config ────────────────────────────────────────────────────────────────────
 

@@ -6,10 +6,13 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import psycopg2
 
-from pipeline_paths import DB_CONFIG
+from common.pipeline_paths import DB_CONFIG
 
 
 def apply(conn):
+    """Make sure the evidence, review and validation tables and constraints exist before the
+    dashboard uses them.
+    """
     from Database.evidence_store import ensure as ensure_evidence
 
     ensure_evidence(conn)

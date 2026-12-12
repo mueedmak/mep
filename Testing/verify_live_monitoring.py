@@ -11,9 +11,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from docker_backend import command
-from pipeline_paths import DB_CONFIG, RUNTIME_FOLDER
-from snapshot_io import load_cycle
+from monitoring.docker_backend import command
+from common.pipeline_paths import DB_CONFIG, RUNTIME_FOLDER
+from common.snapshot_io import load_cycle
 
 
 def docker(*args):

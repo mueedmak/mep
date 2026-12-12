@@ -7,11 +7,11 @@ report's repeated FR1/FR2 labels. Status describes evidence, not certification.
 
 | SRS IDs | Delivered implementation and verification | Status / limitation |
 | --- | --- | --- |
-| M1-FR1, FR2 | `smart_discover.py`, `cave_monitor.py`; live monitoring checks | Implemented in an isolated simulation; real plant non-interference not established |
+| M1-FR1, FR2 | `monitoring/smart_discover.py`, `monitoring/cave_monitor.py`; live monitoring checks | Implemented in an isolated simulation; real plant non-interference not established |
 | M1-FR3, FR4, FR6 | Evidence/inventory ledger, approved/pending/unauthorized states and alerts; evidence/database tests | Implemented; configured names alone do not verify real identity |
 | M1-FR5 | `Policy_Compliance/policy_engine.py`, protocol/zone checks | Implemented for supported project rules |
 | M2-FR1 | CVE retrieval, preserved NVD source records and product constraints | Implemented; real applicability accuracy still needs independent labels |
-| M2-FR2, FR4, FR5 | `contextual_risk.py`, `cvss31.py`, versioned evidence ingestion | Implemented custom prioritization; exact bonus weights lack external normative support/calibration |
+| M2-FR2, FR4, FR5 | `risk_scoring/contextual_risk.py`, `risk_scoring/cvss31.py`, versioned evidence ingestion | Implemented custom prioritization; exact bonus weights lack external normative support/calibration |
 | M2-FR3 | Current tier classification is deterministic | Original ML risk-classification requirement is not delivered; supervisor acceptance or a separately evaluated implementation is needed |
 | M3-FR1–FR5 | Shared deterministic policy service, violations, advisory actions and review audit; policy/database tests | Implemented for supported rules; not complete industrial-framework compliance |
 | M4-FR1, FR4, FR5 | NetworkX graph, seven-edge bound, dashboard and graph tests | Implemented potential connectivity paths |

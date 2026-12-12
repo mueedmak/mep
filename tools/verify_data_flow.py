@@ -9,8 +9,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from pipeline_paths import DB_CONFIG, RUNTIME_FOLDER
-from snapshot_io import atomic_json, load_cycle
+from common.pipeline_paths import DB_CONFIG, RUNTIME_FOLDER
+from common.snapshot_io import atomic_json, load_cycle
 
 
 def verify(seconds=120):

@@ -11,7 +11,7 @@ from Database.evidence_store import (
     save,
     save_applicability,
 )
-from pipeline_paths import DB_CONFIG
+from common.pipeline_paths import DB_CONFIG
 from Remediation.source_records import fetch_nvd
 
 bp = Blueprint("evidence", __name__)

@@ -429,3 +429,14 @@ body.projection-mode .stat-card .stat-sub {
     grid-template-columns: 1fr;
   }
 }
+
+/* Placeholder (hint) text in every input and text box: Bootstrap's default
+   grey was nearly invisible on the dark panels, so use a light slate that is
+   clearly readable yet still lighter-weight than typed text. */
+input::placeholder,
+textarea::placeholder,
+.form-control::placeholder,
+.ot-search::placeholder {
+  color: #cbd5e1;
+  opacity: 1;
+}

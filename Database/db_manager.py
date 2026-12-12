@@ -17,7 +17,7 @@ from datetime import datetime
 import psycopg2
 import psycopg2.extras
 
-from pipeline_paths import DB_CONFIG
+from common.pipeline_paths import DB_CONFIG
 
 # ── Database connection settings ──────────────────────────────
 

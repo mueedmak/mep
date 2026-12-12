@@ -35,5 +35,7 @@ CREATE TABLE IF NOT EXISTS attack_path_nodes (
     top_cve_cvss   FLOAT,
     top_cve_tier   VARCHAR(10),
     top_cve_desc   TEXT,
+    ssvc_decision  TEXT,
+    score_basis    TEXT,
     updated_at     TIMESTAMP   DEFAULT NOW()
 );

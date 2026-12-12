@@ -23,6 +23,7 @@ class ClosingConnection(sqlite3.Connection):
     """Commit or roll back SQLite context blocks and always close their handles."""
 
     def __exit__(self, *args):
+        """Finish the transaction as usual, then always close the database connection."""
         try:
             return super().__exit__(*args)
         finally:
@@ -268,6 +269,9 @@ def install(app):
 
     @app.before_request
     def authorize():
+        """Before every request: when sign-in is enabled, send signed-out users to the login page
+        and check the user's role and CSRF token for changes.
+        """
         if not app.config["AUTH_REQUIRED"]:
             return None
         if request.endpoint in ("login", "static"):
@@ -300,6 +304,9 @@ def install(app):
 
     @app.after_request
     def protect(response):
+        """After every request: add browser security headers that block framing, content sniffing
+        and caching of private pages.
+        """
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["X-Frame-Options"] = "DENY"
         response.headers["Referrer-Policy"] = "same-origin"
@@ -323,6 +330,7 @@ def install(app):
 
     @app.route("/login", methods=["GET", "POST"])
     def login():
+        """Show the login form and sign the user in after checking the password and CSRF token."""
         bootstrap(app)
         error = None
         session.setdefault("csrf_token", secrets.token_urlsafe(32))
@@ -347,11 +355,13 @@ def install(app):
 
     @app.route("/logout", methods=["POST"])
     def logout():
+        """Sign the current user out."""
         session.clear()
         return jsonify(success=True)
 
     @app.route("/api/session")
     def current_session():
+        """Return the signed-in user's name, role and CSRF token for the page scripts."""
         return jsonify(
             username=session.get("username"),
             role=getattr(g, "role", None),

@@ -1,13 +1,14 @@
 # CAVE-OT implementation and validation status
 
-> Source cleanup and fresh integration results on 4 December 2026 are documented
-> in [CODE_CLEANUP_RESULTS_2026-12-04.md](CODE_CLEANUP_RESULTS_2026-12-04.md).
-> That report also records the separate private backup and current no-login demo
-> configuration. Earlier dated results below remain historical evidence.
+Updated 12 December 2026. The maintained codebase has been reorganized by
+feature, with current clone-and-run steps in the root README. The system remains
+a simulated plant and an advisory prototype; standards alignment and synthetic
+test results do not establish production readiness or compliance certification.
 
-Updated 3 December 2026. The local advisory prototype includes the evidence,
-inventory, access-control and AI remediation workflows needed for an analyst
-demonstration. It remains a simulated plant with explicit evidence limitations.
+The 10 December reorganization run records 265 passing tests and no failures in
+`Testing/reports/reorganisation-2026-12-10.xml`. This is a dated report, not a
+fresh test run of every later edit. Suricata rules have a separate live parser
+and packet-probe result in `Reports/SURICATA_WATER_TREATMENT_RULES.md`.
 
 ## Delivered behavior
 
@@ -63,8 +64,9 @@ work. Automatic patching or disconnection is outside the advisory scope.
 
 ## Local state
 
-Changes are saved without a commit or push. Credentials, keys, encrypted backups
-and screenshots are ignored under `.local`. Follow `DEMO_GUIDE.md` for startup
-and presentation. The pre-implementation plan remains in `REMAINING_WORK_PLAN.md`.
-The temporary demonstration authentication bypass was disabled on 3 December;
-normal account, TOTP and CSRF protections are enabled again in the local `.env`.
+The public release is maintained in `mueedmak/mep`; the original
+`AmnaAsifSaleem/FYP` repository remains separate. Six CVE model artifacts are
+distributed with Git LFS. Each clone must have Git LFS enabled and a local `.env`
+configured. Never publish `.env`, API credentials, database backups, or local
+runtime snapshots. Follow the root README and `DEMO_GUIDE.md` for setup and
+presentation.

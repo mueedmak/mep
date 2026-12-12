@@ -58,7 +58,7 @@ import datacleaner
 import model_trainer
 import ot_cleaner
 
-from pipeline_paths import DATASET_FOLDER, MODEL_FOLDER
+from common.pipeline_paths import DATASET_FOLDER, MODEL_FOLDER
 
 # ── Config ───────────────────────────────────────────────────────────────────
 NVD_API_URL = "https://services.nvd.nist.gov/rest/json/cves/2.0"

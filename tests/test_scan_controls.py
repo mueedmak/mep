@@ -12,7 +12,7 @@ for directory in (ROOT, ROOT / "Dashboard"):
     sys.path.insert(0, str(directory))
 import app
 
-import docker_backend
+from monitoring import docker_backend
 
 
 @pytest.fixture(autouse=True)

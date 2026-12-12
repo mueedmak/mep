@@ -6,9 +6,9 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from contextual_risk import get_risk_tier, score_details
-from cvss31 import calculate, roundup
-from ids_context import fast_timestamp, risk_context
+from risk_scoring.contextual_risk import get_risk_tier, score_details
+from risk_scoring.cvss31 import calculate, roundup
+from monitoring.ids_context import fast_timestamp, risk_context
 
 NOW = datetime(2026, 10, 9, 12, tzinfo=timezone.utc)
 VECTOR = "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
@@ -96,7 +96,7 @@ def test_each_event_keeps_its_severity_and_exact_duplicates_are_deduplicated():
 
 
 def test_fast_log_expiry_and_year_rollover(tmp_path):
-    from smart_discover import read_suricata_alerts
+    from monitoring.smart_discover import read_suricata_alerts
 
     log = tmp_path / "fast.log"
     line = "10/09/2026-11:59:00.000000 [**] [1:9000001:1] Write [**] [Priority: 1] {TCP} 192.0.2.2:51000 -> 192.0.2.1:502\n"
@@ -122,7 +122,7 @@ def test_legacy_cia_does_not_fabricate_an_environmental_score():
 
 
 def test_wording_does_not_invent_ids_priority(tmp_path):
-    from smart_discover import read_suricata_alerts
+    from monitoring.smart_discover import read_suricata_alerts
 
     path = tmp_path / "fast.log"
     path.write_text(
@@ -134,7 +134,7 @@ def test_wording_does_not_invent_ids_priority(tmp_path):
 
 
 def test_candidate_discovery_preserves_vector():
-    from cve_discovery import assess_asset
+    from vulnerability_matching.cve_discovery import assess_asset
     from tests.test_cve_matching import ASSET, corpus
 
     data = corpus("OT", [("Siemens", "SIMATIC S7-300")])
@@ -187,9 +187,9 @@ def test_new_empty_ids_window_retires_old_active_signatures():
 @pytest.mark.parametrize(
     "path",
     [
-        "CVE_Pipeline/risk_scorer.py",
-        "CVE_Pipeline/risk_scorer_v2.py",
-        "shared folder/risk_scorer_v2.py",
+        "archive/CVE_Pipeline/risk_scorer.py",
+        "archive/CVE_Pipeline/risk_scorer_v2.py",
+        "archive/vm_shared_folder/risk_scorer_v2.py",
     ],
 )
 def test_legacy_scorer_uses_current_formula_without_undated_ids_boost(path, tmp_path):
@@ -232,7 +232,7 @@ def test_capped_priority_keeps_internal_order():
 
 
 def test_live_caller_rechecks_cached_evidence_and_confirmation(tmp_path, monkeypatch):
-    import cave_monitor
+    from monitoring import cave_monitor
 
     source = tmp_path / "vulnerabilities.json"
     source.write_text(
@@ -292,7 +292,7 @@ def test_risk_provenance_survives_database_ingestion():
 
 
 def test_cvss30_vector_supplies_cia_weights_only():
-    from contextual_risk import score_details
+    from risk_scoring.contextual_risk import score_details
 
     r = score_details(
         {
@@ -311,7 +311,7 @@ def test_cvss30_vector_supplies_cia_weights_only():
 
 
 def test_cvss2_vector_leaves_cia_unknown():
-    from contextual_risk import score_details
+    from risk_scoring.contextual_risk import score_details
 
     r = score_details(
         {"cve_id": "CVE-2005-4499", "cvss": 7.5, "epss": 0, "cvss_vector": "AV:N/AC:L/Au:N/C:P/I:P/A:P"},
@@ -322,7 +322,7 @@ def test_cvss2_vector_leaves_cia_unknown():
 
 
 def test_malformed_cvss30_vector_is_ignored():
-    from contextual_risk import score_details
+    from risk_scoring.contextual_risk import score_details
 
     r = score_details(
         {"cve_id": "X", "cvss": 5, "epss": 0, "cvss_vector": "CVSS:3.0/AV:N/C:Q"}, 0.5, {}

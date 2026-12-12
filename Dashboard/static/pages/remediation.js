@@ -3,6 +3,25 @@ let rmRecs = [];
 let rmPollTimer = null;
 let rmRecommendationRequest = 0;
 const rmDecisionDrafts = new Map();
+// Candidates: confirmed findings whose CISA SSVC decision is Act or Attend.
+const CANDIDATES_URL = '/api/remediation/candidates';
+const SSVC_COLOR = { Act: 'var(--critical)', Attend: 'var(--high)', 'Track*': 'var(--medium)', Track: 'var(--text-muted)' };
+function ssvcBadge(decision) {
+  if (!decision) return '';
+  return `<span style="font-family:'Share Tech Mono',monospace;font-size:10px;font-weight:700;color:${SSVC_COLOR[decision] || 'var(--text-muted)'};border:1px solid currentColor;border-radius:3px;padding:1px 5px">${escapeHtml(decision.toUpperCase())}</span>`;
+}
+function candidateDecision(c) {
+  const s = c.standards || {};
+  if (!s.decision)
+    return `<span style="font-size:11px;color:var(--accent-orange)" title="${escapeHtml(s.message || '')}">NEEDS RATING</span>`;
+  const d = s.ssvc || {};
+  return `${ssvcBadge(s.decision)}
+    ${s.incident_indicator ? '<span style="margin-left:4px;font-size:9px;font-weight:700;color:var(--accent-red)">INCIDENT SIGN</span>' : ''}
+    <div style="font-size:10px;color:var(--text-muted);margin-top:3px;white-space:normal;max-width:260px">
+      Severity ${escapeHtml(s.severity)} · ${escapeHtml(d.exploitation)} / automatable ${escapeHtml(d.automatable)} / ${escapeHtml(d.technical_impact)} / mission ${escapeHtml(d.mission_and_well_being)}
+      <div>${escapeHtml(s.timeline || '')}</div>
+    </div>`;
+}
 
 // Saved recommendations remain reviewable even while monitoring is stopped.
 loadAll();
@@ -86,7 +105,7 @@ async function loadRecommendations() {
       document.getElementById('rm-rec-loading').style.display = 'none';
       document.getElementById('rm-rec-wrap').style.display = 'block';
       document.getElementById('rm-rec-tbody').innerHTML =
-        `<tr><td colspan="7" class="text-center py-4" style="color:var(--accent-red);font-family:'Share Tech Mono',monospace;font-size:12px">
+        `<tr><td colspan="6" class="text-center py-4" style="color:var(--accent-red);font-family:'Share Tech Mono',monospace;font-size:12px">
                     ERROR: ${escapeHtml(data.error || 'Unknown server error')}</td></tr>`;
       return;
     }
@@ -123,7 +142,7 @@ async function loadRecommendations() {
       .filter((row) => row.style.display !== 'none')
       .map((row) => row.id);
     if (!rmRecs.length) {
-      tbody.innerHTML = `<tr><td colspan="7" class="text-center py-4" style="color:var(--text-muted);font-family:'Share Tech Mono',monospace;font-size:12px">No recommendations yet. Confirm CVE applicability before generation; policy actions are available in the evidence review.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="6" class="text-center py-4" style="color:var(--text-muted);font-family:'Share Tech Mono',monospace;font-size:12px">No recommendations yet. Confirm CVE applicability before generation; policy actions are available in the evidence review.</td></tr>`;
       return;
     }
     tbody.innerHTML = rmRecs.map((rec) => renderRow(rec)).join('');
@@ -146,7 +165,7 @@ async function loadRecommendations() {
     document.getElementById('rm-rec-loading').style.display = 'none';
     document.getElementById('rm-rec-wrap').style.display = 'block';
     document.getElementById('rm-rec-tbody').innerHTML =
-      `<tr><td colspan="7" class="text-center py-4" style="color:var(--accent-red);font-family:'Share Tech Mono',monospace;font-size:12px">
+      `<tr><td colspan="6" class="text-center py-4" style="color:var(--accent-red);font-family:'Share Tech Mono',monospace;font-size:12px">
                 NETWORK ERROR — ${escapeHtml(e.message)}</td></tr>`;
   }
 }
@@ -178,19 +197,14 @@ function renderRow(rec) {
   return `
         <tr>
             <td onclick="toggleDetail(${rec.id})" style="cursor:pointer">
-                <div style="font-weight:600">${escapeHtml(rec.vendor)} ${escapeHtml(rec.product)}</div>
-                <div style="font-size:11px;color:var(--text-muted)">${escapeHtml(rec.ip)}:${rec.port} · <span class="zone-${escapeHtml(rec.zone)}">${escapeHtml(rec.zone)}</span></div>
+                ${deviceCell(rec, `${rec.ip}:${rec.port}`)}
+                <div style="font-size:11px"><span class="zone-${escapeHtml(rec.zone)}">${escapeHtml(rec.zone)}</span></div>
             </td>
             <td onclick="toggleDetail(${rec.id})" style="cursor:pointer">
                 <a href="https://nvd.nist.gov/vuln/detail/${escapeHtml(rec.cve_id)}" target="_blank" style="font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--accent-cyan);text-decoration:none">${escapeHtml(rec.cve_id)}</a>
-                <div style="font-size:10px;color:var(--text-muted)">${rec.risk_tier_at_generation} · risk ${Number(rec.risk_score_at_generation).toFixed(1)}</div>
+                <div style="font-size:10px;color:var(--text-muted);margin-top:2px">${rec.standards?.decision ? `${ssvcBadge(rec.standards.decision)} severity ${escapeHtml(rec.standards.severity)}` : 'CISA decision unavailable'}</div>
             </td>
             <td onclick="toggleDetail(${rec.id})" style="cursor:pointer;font-size:12px;max-width:320px;white-space:normal">${escapeHtml(short)}</td>
-            <td>${
-              rec.requires_maintenance_window
-                ? '<span style="color:var(--accent-orange);font-size:11px"><i class="bi bi-exclamation-triangle"></i> required</span>'
-                : '<span style="color:var(--text-muted);font-size:11px">not required</span>'
-            }</td>
             <td onclick="toggleDetail(${rec.id})" style="cursor:pointer;max-width:220px">
                 ${verdictBadge(rec.gatekeeper_verdict)}
                 <div style="font-size:10px;color:var(--text-muted);white-space:normal;margin-top:4px">${escapeHtml(gatekeeperReasonShort(rec))}</div>
@@ -199,7 +213,7 @@ function renderRow(rec) {
             <td>${decisionCell}</td>
         </tr>
         <tr id="detail-${rec.id}" style="display:none">
-            <td colspan="7" style="background:var(--bg-dark);padding:16px">
+            <td colspan="6" style="background:var(--bg-dark);padding:16px">
                 ${renderDetail(rec)}
             </td>
         </tr>`;
@@ -282,7 +296,7 @@ async function loadCandidates() {
   document.getElementById('rm-candidates-loading').style.display = 'block';
   document.getElementById('rm-candidates-wrap').style.display = 'none';
   try {
-    const r = await fetch('/api/remediation/candidates');
+    const r = await fetch(CANDIDATES_URL);
     let candidates = await r.json();
     if (!r.ok || !Array.isArray(candidates))
       throw new Error(candidates.error || 'Candidates unavailable');
@@ -293,19 +307,19 @@ async function loadCandidates() {
     document.getElementById('rm-candidates-count').textContent = candidates.length + ' candidates';
     const tbody = document.getElementById('rm-candidates-tbody');
     if (!candidates.length) {
-      tbody.innerHTML = `<tr><td colspan="7" class="text-center py-4" style="color:var(--accent-green);font-family:'Share Tech Mono',monospace;font-size:12px">No new confirmed high/critical CVEs are eligible. Review applicability in Evidence review and check existing recommendations.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="7" class="text-center py-4" style="color:var(--accent-green);font-family:'Share Tech Mono',monospace;font-size:12px">No confirmed CVE has a CISA SSVC decision of Act or Attend without current advice. Review applicability in Evidence review and check existing recommendations.</td></tr>`;
       return;
     }
     tbody.innerHTML = candidates
       .map(
         (c) => `
             <tr>
-                <td><div style="font-weight:600">${escapeHtml(c.vendor)} ${escapeHtml(c.product)}</div><div style="font-size:11px;color:var(--text-muted)">${escapeHtml(c.ip)}:${c.port}</div></td>
+                <td>${deviceCell(c, `${c.ip}:${c.port}`)}</td>
                 <td><span class="zone-${escapeHtml(c.zone)}">${escapeHtml(c.zone)}</span></td>
                 <td><span style="font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--accent-cyan)">${escapeHtml(c.cve_id)}</span></td>
                 <td>${c.cvss}</td>
-                <td>${Number(c.risk_score).toFixed(1)}</td>
-                <td>${tierBadge(c.risk_tier)}</td>
+                <td>${escapeHtml(c.standards?.severity ?? '—')}</td>
+                <td>${candidateDecision(c)}</td>
                 <td><button class="btn-ot" style="padding:4px 10px;font-size:10px" onclick="generateOne(${c.asset_id}, '${escapeHtml(c.cve_id)}', this)">GENERATE</button></td>
             </tr>`,
       )
@@ -356,7 +370,11 @@ async function generateAll() {
   status.textContent = 'Starting...';
 
   try {
-    const response = await fetch('/api/remediation/generate/all', { method: 'POST' });
+    const response = await fetch('/api/remediation/generate/all', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({}),
+    });
     const data = await response.json();
     if (!response.ok || !data.success) {
       throw new Error(data.message || data.error || 'Request rejected');
@@ -437,6 +455,6 @@ async function checkGenerationStatus() {
 }
 checkGenerationStatus();
 CaveOT.pollWhenChanged(
-  () => [recommendationsUrl(), '/api/remediation/candidates'],
+  () => [recommendationsUrl(), CANDIDATES_URL],
   loadAll,
 );

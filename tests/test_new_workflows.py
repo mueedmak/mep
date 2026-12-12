@@ -4,7 +4,7 @@ import networkx as nx
 import pytest
 
 from Database.evidence_store import identity_fingerprint, validate_evidence
-from pipeline_paths import load_environment
+from common.pipeline_paths import load_environment
 from Remediation.remediation_advisor import RemediationOutput
 
 
@@ -52,7 +52,7 @@ def test_recommendation_summary_limit():
 
 
 def test_path_limit_finds_eligible_alternative(monkeypatch):
-    import attack_path
+    from attack_paths import attack_path
 
     monkeypatch.setattr(attack_path, "ENTRY_POINTS", ["start"])
     monkeypatch.setattr(attack_path, "TARGETS", ["target"])

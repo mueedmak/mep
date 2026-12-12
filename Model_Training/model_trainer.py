@@ -15,8 +15,8 @@ from sklearn.metrics.pairwise import cosine_similarity
 from tqdm import tqdm
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from pipeline_paths import DATASET_FOLDER
-from pipeline_paths import MODEL_FOLDER as OUTPUT_FOLDER
+from common.pipeline_paths import DATASET_FOLDER
+from common.pipeline_paths import MODEL_FOLDER as OUTPUT_FOLDER
 
 
 def build_corpus(df):

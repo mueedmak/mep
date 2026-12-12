@@ -128,6 +128,9 @@ def enrich_risk_scores(devices):
 
 def main():
     # Default file is model_input.json in the parent folder
+    """Command-line entry point: load a model_input.json file of devices and CVEs into the
+    database.
+    """
     if len(sys.argv) > 1:
         filepath = sys.argv[1]
         # If relative path given, look in parent folder first

@@ -10,7 +10,7 @@ for path in (ROOT, ROOT / "Database"):
 
 
 def test_fast_log_priority_and_destination_are_preserved(tmp_path):
-    from smart_discover import read_suricata_alerts
+    from monitoring.smart_discover import read_suricata_alerts
 
     log = tmp_path / "fast.log"
     log.write_text(
@@ -66,7 +66,7 @@ def test_signature_does_not_inherit_another_signatures_attack_priority():
 def test_plaintext_transport_comes_from_payload_not_port():
     from scapy.all import IP, TCP, Raw
 
-    from smart_discover import observed_transport
+    from monitoring.smart_discover import observed_transport
 
     assert observed_transport(IP() / TCP(dport=443) / Raw(b"HTTP/1.1 200 OK\r\n"), "HTTPS") == (
         False,

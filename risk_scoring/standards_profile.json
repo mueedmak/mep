@@ -1,0 +1,102 @@
+{
+  "profile_version": "testbed-standards-1",
+  "status": "DRAFT - ratings must be confirmed by the plant's engineers (FIPS 199: categorization is done by the organization)",
+  "sources": {
+    "FIPS199": "NIST FIPS 199 (2004), Standards for Security Categorization: LOW = limited, MODERATE = serious, HIGH = severe or catastrophic adverse effect (incl. loss of life or serious life-threatening injuries)",
+    "SP800-82r3": "NIST SP 800-82r3 (2023) Sec. 4.3.2 Categorize (FIPS 199 applied to OT; worked SCADA example SC = {(C,LOW),(I,HIGH),(A,HIGH)}) and Table 3 (OT impact levels: people on-site/off-site, environment, outage)",
+    "SSVC": "CISA SSVC Guide (Nov 2022) Table 5 Mission Prevalence and Table 6 Public Well-Being Impact",
+    "mission": "Mission essential function (MEF) of the utility: deliver safe drinking water to the community"
+  },
+  "assets": {
+    "Filtration_PLC": {
+      "fips199": {"C": "LOW", "I": "HIGH", "A": "HIGH"},
+      "mission_prevalence": "essential",
+      "public_well_being": "irreversible",
+      "reason": "Directly performs filtration (MEF). Manipulated or stopped filtration passes pathogens into supply: immediate public health threat (SSVC Table 6 Irreversible/Environment; FIPS 199 HIGH; SP 800-82r3 Table 3 people off-site). Process values are not secret (C LOW, as in the SP 800-82r3 SCADA example)."
+    },
+    "Dosing_Pump_PLC": {
+      "fips199": {"C": "LOW", "I": "HIGH", "A": "HIGH"},
+      "mission_prevalence": "essential",
+      "public_well_being": "irreversible",
+      "reason": "Controls chemical (chlorine) dosing. Overdose or underdose is an immediate public health threat (SSVC Table 6 Irreversible; FIPS 199 HIGH: serious life-threatening harm)."
+    },
+    "UV_Disinfection_PLC": {
+      "fips199": {"C": "LOW", "I": "HIGH", "A": "HIGH"},
+      "mission_prevalence": "essential",
+      "public_well_being": "irreversible",
+      "reason": "Final disinfection barrier. Loss or manipulation lets untreated water reach consumers: immediate public health threat (SSVC Table 6 Irreversible; FIPS 199 HIGH)."
+    },
+    "SCADA_Server": {
+      "fips199": {"C": "LOW", "I": "HIGH", "A": "HIGH"},
+      "mission_prevalence": "essential",
+      "public_well_being": "material",
+      "reason": "Uses the SP 800-82r3 Sec. 4.3.2 SCADA example categorization exactly. Operators lose view and control of the process, which reduces cyber-physical safety margins (SSVC Table 6 Material); field PLC interlocks still act."
+    },
+    "HMI_Interface": {
+      "fips199": {"C": "LOW", "I": "HIGH", "A": "HIGH"},
+      "mission_prevalence": "essential",
+      "public_well_being": "material",
+      "reason": "Primary operator console for the MEF. False displays or loss of control reduce safety margins (SSVC Table 6 Material; FIPS 199 HIGH integrity and availability)."
+    },
+    "Booster_Pump_PLC": {
+      "fips199": {"C": "LOW", "I": "MODERATE", "A": "HIGH"},
+      "mission_prevalence": "essential",
+      "public_well_being": "material",
+      "reason": "Maintains distribution pressure (MEF). Outage stops supply to customers (SP 800-82r3 Table 3 outage, FIPS 199 HIGH availability); wrong commands risk pipe damage, a major externality (SSVC Table 6 Material)."
+    },
+    "Reservoir_Level_PLC": {
+      "fips199": {"C": "LOW", "I": "HIGH", "A": "MODERATE"},
+      "mission_prevalence": "essential",
+      "public_well_being": "material",
+      "reason": "Controls reservoir level. Manipulated level control can overflow or empty storage: property or environmental damage to others (SSVC Table 6 Material; FIPS 199 HIGH integrity). A short outage is buffered by stored water (MODERATE availability)."
+    },
+    "Turbidity_Sensor_PLC": {
+      "fips199": {"C": "LOW", "I": "HIGH", "A": "MODERATE"},
+      "mission_prevalence": "support",
+      "public_well_being": "material",
+      "reason": "Measures water quality that operators and treatment depend on. Falsified readings can hide a filtration failure, reducing safety margins (SSVC Table 6 Material; FIPS 199 HIGH integrity). It supports, rather than performs, treatment (SSVC Table 5 Support)."
+    },
+    "WaterQuality_Sensor": {
+      "fips199": {"C": "LOW", "I": "HIGH", "A": "MODERATE"},
+      "mission_prevalence": "support",
+      "public_well_being": "material",
+      "reason": "Same role as the turbidity sensor: falsified quality data reduces safety margins (SSVC Table 6 Material); supports the MEF (SSVC Table 5 Support)."
+    },
+    "Water_Level_RTU": {
+      "fips199": {"C": "LOW", "I": "HIGH", "A": "MODERATE"},
+      "mission_prevalence": "support",
+      "public_well_being": "material",
+      "reason": "Remote level telemetry feeding control decisions. False levels reduce safety margins (SSVC Table 6 Material); supports the MEF (SSVC Table 5 Support)."
+    },
+    "Flow_Meter_RTU": {
+      "fips199": {"C": "LOW", "I": "HIGH", "A": "MODERATE"},
+      "mission_prevalence": "support",
+      "public_well_being": "material",
+      "reason": "Flow measurement used for flow-paced chemical dosing, so false flow values distort dosing (SSVC Table 6 Material; FIPS 199 HIGH integrity); supports the MEF (SSVC Table 5 Support)."
+    },
+    "Backup_HMI_Interface": {
+      "fips199": {"C": "LOW", "I": "HIGH", "A": "MODERATE"},
+      "mission_prevalence": "support",
+      "public_well_being": "material",
+      "reason": "Standby console: same integrity concern as the primary HMI, but its loss alone does not stop operations (MODERATE availability; SSVC Table 5 Support)."
+    },
+    "Engineering_WS": {
+      "fips199": {"C": "MODERATE", "I": "HIGH", "A": "MODERATE"},
+      "mission_prevalence": "support",
+      "public_well_being": "material",
+      "reason": "Holds PLC projects and can reprogram controllers, so compromise lets an attacker change process logic (FIPS 199 HIGH integrity; SSVC Table 6 Material). Project files are sensitive (MODERATE confidentiality). Not used in routine operation (SSVC Table 5 Support)."
+    },
+    "Historian": {
+      "fips199": {"C": "MODERATE", "I": "MODERATE", "A": "LOW"},
+      "mission_prevalence": "support",
+      "public_well_being": "minimal",
+      "reason": "Stores process records used for compliance reporting: altered records risk a compliance violation (SP 800-82r3 Table 3 Legal, Moderate). Loss does not affect treatment (FIPS 199 LOW availability; SSVC Table 6 Minimal)."
+    },
+    "Ventilation_Controller": {
+      "fips199": {"C": "LOW", "I": "LOW", "A": "LOW"},
+      "mission_prevalence": "minimal",
+      "public_well_being": "minimal",
+      "reason": "Building ventilation, outside the water treatment process. Effects are limited (FIPS 199 LOW; SSVC Table 5 and Table 6 Minimal)."
+    }
+  }
+}

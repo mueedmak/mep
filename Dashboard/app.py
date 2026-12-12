@@ -13,7 +13,7 @@ import subprocess
 import threading
 import time
 
-from pipeline_paths import DB_CONFIG
+from common.pipeline_paths import DB_CONFIG
 
 # Windows consoles default to cp1252, which can't encode the checkmark/warning
 # characters used in a few startup print() calls (e.g. policy_api.py's
@@ -50,6 +50,7 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def get_conn():
+    """Open a PostgreSQL connection that is closed automatically at the end of the web request."""
     from request_connection import connect
 
     return connect(DB_CONFIG)
@@ -62,36 +63,43 @@ def get_conn():
 
 @app.route("/")
 def index():
+    """Dashboard home page: plant summary, charts and scan control."""
     return render_template("index.html")
 
 
 @app.route("/assets")
 def assets_page():
+    """Assets page: every discovered device with identity, zone and status."""
     return render_template("assets.html")
 
 
 @app.route("/vulnerabilities")
 def vulnerabilities_page():
+    """Vulnerabilities page: matched CVEs with their contextual risk scores."""
     return render_template("vulnerabilities.html")
 
 
 @app.route("/alerts")
 def alerts_page():
+    """Alerts page: Suricata intrusion alerts with sorting and signature details."""
     return render_template("alerts.html")
 
 
 @app.route("/policy")
 def policy_page():
+    """Policy Compliance page: the eight plant rules evaluated per device."""
     return render_template("policy.html")
 
 
 @app.route("/attack_paths")
 def attack_paths_page():
+    """Attack Paths page: cheapest routes from IT entry points to critical OT devices."""
     return render_template("attack_paths.html")
 
 
 @app.route("/remediation")
 def remediation_page():
+    """Remediation Advisor page: AI-drafted, policy-checked advice awaiting analyst decision."""
     return render_template("remediation.html")
 
 
@@ -102,6 +110,9 @@ def remediation_page():
 
 @app.route("/api/attack_paths")
 def api_attack_paths():
+    """Return every stored attack path (entry, target, hops, cost, highest risk on the path) as
+    JSON.
+    """
     try:
         conn = get_conn()
         cur = conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
@@ -111,11 +122,11 @@ def api_attack_paths():
             FROM attack_paths
             ORDER BY cost ASC;
         """)
-        rows = [dict(r) for r in cur.fetchall()]
+        rows = [dict(row) for row in cur.fetchall()]
         conn.close()
-        for r in rows:
-            if r.get("computed_at"):
-                r["computed_at"] = r["computed_at"].isoformat()
+        for row in rows:
+            if row.get("computed_at"):
+                row["computed_at"] = row["computed_at"].isoformat()
         return jsonify(rows)
     except ValueError as e:
         return jsonify(error=str(e)), 422
@@ -127,6 +138,9 @@ def api_attack_paths():
 
 @app.route("/api/attack_path_nodes")
 def api_attack_path_nodes():
+    """Return the devices that appear in the attack graph with their zone, criticality and risk,
+    for drawing the graph.
+    """
     try:
         conn = get_conn()
         cur = conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
@@ -134,16 +148,16 @@ def api_attack_path_nodes():
             SELECT device_name, zone, criticality, vendor, product,
                    risk_score, is_attacked,
                    top_cve_id, top_cve_cvss, top_cve_tier, top_cve_desc,
-                   updated_at
+                   ssvc_decision, score_basis, updated_at
             FROM attack_path_nodes WHERE device_name IN (SELECT device_type FROM assets);
         """)
-        rows = {r["device_name"]: dict(r) for r in cur.fetchall()}
+        rows = {node_row["device_name"]: dict(node_row) for node_row in cur.fetchall()}
         conn.close()
         # Prefer descriptions already preserved in the current complete cycle.
         # This also covers Cisco/Dell CVEs retrieved from the general corpus.
         try:
-            from pipeline_paths import RUNTIME_FOLDER
-            from snapshot_io import load_cycle
+            from common.pipeline_paths import RUNTIME_FOLDER
+            from common.snapshot_io import load_cycle
 
             _, payload = load_cycle(RUNTIME_FOLDER)
             descriptions = {
@@ -157,10 +171,10 @@ def api_attack_path_nodes():
                     row["top_cve_desc"] = descriptions.get(row.get("top_cve_id"))
         except (OSError, ValueError, KeyError):
             pass  # Missing description remains explicit; no invented text.
-        for r in rows.values():
-            del r["device_name"]
-            if r.get("updated_at"):
-                r["updated_at"] = r["updated_at"].isoformat()
+        for node_row in rows.values():
+            del node_row["device_name"]
+            if node_row.get("updated_at"):
+                node_row["updated_at"] = node_row["updated_at"].isoformat()
         return jsonify(rows)
     except ValueError as e:
         return jsonify(error=str(e)), 422
@@ -177,6 +191,9 @@ def api_attack_path_nodes():
 
 @app.route("/api/summary")
 def api_summary():
+    """Return the headline numbers for the home page: device, CVE, alert and risk-tier counts and
+    the last sync time.
+    """
     try:
         conn = get_conn()
         cur = conn.cursor()
@@ -200,60 +217,24 @@ def api_summary():
         """)
         total_cves = cur.fetchone()[0]
 
-        cur.execute("""
-            SELECT COUNT(*) FROM vulnerabilities v
-            JOIN assets a ON a.id = v.asset_id
-            WHERE v.applicability IN ('CONFIRMED','POTENTIAL') AND v.risk_tier = 'CRITICAL';
-        """)
-        critical_cves = cur.fetchone()[0]
+        # CISA SSVC decisions (risk_scoring/standards_priority.py) replace the old risk tiers.
+        from risk_scoring.standards_findings import decision_counts, load_findings
 
-        cur.execute("""
-            SELECT COUNT(*) FROM vulnerabilities v
-            JOIN assets a ON a.id = v.asset_id
-            WHERE v.applicability IN ('CONFIRMED','POTENTIAL') AND v.risk_tier = 'HIGH';
-        """)
-        high_cves = cur.fetchone()[0]
-
-        cur.execute("""
-            SELECT COUNT(*) FROM vulnerabilities v
-            JOIN assets a ON a.id = v.asset_id
-            WHERE v.applicability IN ('CONFIRMED','POTENTIAL') AND v.risk_tier = 'MEDIUM';
-        """)
-        medium_cves = cur.fetchone()[0]
-
-        cur.execute("""
-            SELECT COUNT(*) FROM vulnerabilities v
-            JOIN assets a ON a.id = v.asset_id
-            WHERE v.applicability IN ('CONFIRMED','POTENTIAL') AND v.risk_tier = 'LOW';
-        """)
-        low_cves = cur.fetchone()[0]
-
-        cur.execute("""
-            SELECT COUNT(*) FROM vulnerabilities v
-            JOIN assets a ON a.id = v.asset_id
-            WHERE v.applicability IN ('CONFIRMED','POTENTIAL') AND v.kev = TRUE;
-        """)
-        kev_cves = cur.fetchone()[0]
-
-        cur.execute("""
-            SELECT v.cve_id, v.risk_score, a.vendor, a.product, a.ip, a.device_type
-            FROM vulnerabilities v
-            JOIN assets a ON a.id = v.asset_id
-            WHERE v.applicability IN ('CONFIRMED','POTENTIAL') AND v.kev = TRUE
-            ORDER BY COALESCE(v.priority_total,v.risk_score) DESC
-            LIMIT 5;
-        """)
+        findings = load_findings(conn)
+        decisions = decision_counts(findings)
         kev_details = [
             {
-                "cve_id": r[0],
-                "risk_score": r[1],
-                "vendor": r[2],
-                "product": r[3],
-                "ip": r[4],
-                "device_type": r[5],
+                "cve_id": f["cve_id"],
+                "decision": f["standards"].get("decision"),
+                "vendor": f["vendor"],
+                "product": f["product"],
+                "ip": f["ip"],
+                "device_type": f["device_type"],
             }
-            for r in cur.fetchall()
-        ]
+            for f in findings
+            if f["kev"]
+        ][:5]
+        kev_cves = sum(1 for f in findings if f["kev"])
 
         cur.execute("""
             SELECT COALESCE(SUM(al.alert_count), 0) FROM alerts al
@@ -294,10 +275,7 @@ def api_summary():
                 "total_cves": total_cves,
                 "confirmed_cves": confirmed_cves,
                 "potential_cves": potential_cves,
-                "critical_cves": critical_cves,
-                "high_cves": high_cves,
-                "medium_cves": medium_cves,
-                "low_cves": low_cves,
+                "decisions": decisions,
                 "kev_cves": kev_cves,
                 "kev_details": kev_details,
                 "total_alerts": total_alerts,
@@ -321,6 +299,7 @@ def api_summary():
 
 @app.route("/api/assets")
 def api_assets():
+    """Return all devices with their identity, zone, status and CVE counts as JSON."""
     try:
         conn = get_conn()
         cur = conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
@@ -340,13 +319,13 @@ def api_assets():
         from monitoring_view import asset_view
 
         running = _scan_running()
-        rows = [asset_view(r, running) for r in cur.fetchall()]
+        rows = [asset_view(row, running) for row in cur.fetchall()]
         conn.close()
         # Convert datetime to string
-        for r in rows:
+        for row in rows:
             for k in ["first_seen", "last_seen"]:
-                if r.get(k):
-                    r[k] = r[k].strftime("%Y-%m-%d %H:%M:%S")
+                if row.get(k):
+                    row[k] = row[k].strftime("%Y-%m-%d %H:%M:%S")
         return jsonify(rows)
     except ValueError as e:
         return jsonify(error=str(e)), 422
@@ -358,12 +337,13 @@ def api_assets():
 
 @app.route("/api/assets/<int:asset_id>/cves")
 def api_asset_cves(asset_id):
+    """Return the CVEs matched to one device, highest risk first."""
     try:
         conn = get_conn()
         cur = conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
         cur.execute(
             """
-            SELECT v.*, a.vendor, a.product, a.ip
+            SELECT v.*, a.vendor, a.product, a.ip, a.device_type
             FROM vulnerabilities v
             JOIN assets a ON a.id = v.asset_id
             WHERE v.asset_id = %s AND v.applicability IN ('CONFIRMED','POTENTIAL')
@@ -371,12 +351,12 @@ def api_asset_cves(asset_id):
         """,
             (asset_id,),
         )
-        rows = [dict(r) for r in cur.fetchall()]
+        rows = [dict(row) for row in cur.fetchall()]
         conn.close()
-        for r in rows:
+        for row in rows:
             for k in ["discovered_at", "updated_at"]:
-                if r.get(k):
-                    r[k] = r[k].strftime("%Y-%m-%d %H:%M:%S")
+                if row.get(k):
+                    row[k] = row[k].strftime("%Y-%m-%d %H:%M:%S")
         return jsonify(rows)
     except ValueError as e:
         return jsonify(error=str(e)), 422
@@ -393,8 +373,15 @@ def api_asset_cves(asset_id):
 
 @app.route("/api/vulnerabilities")
 def api_vulnerabilities():
+    """Return matched CVEs, optionally filtered by risk tier, limited to a safe maximum number of
+    rows. Each row also carries the standards-only assessment (CISA SSVC decision,
+    FIPS 199 CVSS Environmental score) under "standards"; order=standards sorts by it.
+    """
     try:
         tier = request.args.get("tier", "")
+        order = request.args.get("order", "risk")
+        if order not in ("risk", "standards"):
+            return jsonify(error="order must be risk or standards"), 422
         try:
             limit = int(request.args.get("limit", 200))
         except ValueError:
@@ -410,7 +397,9 @@ def api_vulnerabilities():
         where = "WHERE v.applicability IN ('CONFIRMED','POTENTIAL')" + (
             " AND v.risk_tier = %s" if tier else ""
         )
-        params = (tier, limit) if tier else (limit,)
+        # Standards order is computed in Python, so read every finding before limiting.
+        sql_limit = 1000 if order == "standards" else limit
+        params = (tier, sql_limit) if tier else (sql_limit,)
 
         cur.execute(
             f"""
@@ -422,21 +411,32 @@ def api_vulnerabilities():
                 v.discovered_at,
                 a.ip, a.port, a.vendor, a.product,
                 a.device_type, a.zone, a.status AS asset_status,
-                a.criticality
+                a.criticality, a.is_anomalous,
+                s.record->>'cvss_vector' AS cvss_vector,
+                s.record->'references' AS nvd_references
             FROM vulnerabilities v
             JOIN assets a ON a.id = v.asset_id
+            LEFT JOIN cve_source_records s ON s.cve_id = v.cve_id
             {where}
             ORDER BY COALESCE(v.priority_total,v.risk_score) DESC
             LIMIT %s;
         """,
             params,
         )
-        rows = [dict(r) for r in cur.fetchall()]
+        rows = [dict(row) for row in cur.fetchall()]
         conn.close()
-        for r in rows:
-            if r.get("discovered_at"):
-                r["discovered_at"] = r["discovered_at"].strftime("%Y-%m-%d %H:%M:%S")
-            r["kev"] = bool(r["kev"])
+        for row in rows:
+            if row.get("discovered_at"):
+                row["discovered_at"] = row["discovered_at"].strftime("%Y-%m-%d %H:%M:%S")
+            row["kev"] = bool(row["kev"])
+        from risk_scoring.standards_findings import attach_standards
+        from risk_scoring.standards_priority import current_profile, sort_rows
+
+        profile = current_profile()
+        for row in rows:
+            attach_standards(row, profile)
+        if order == "standards":
+            rows = sort_rows(rows)[:limit]
         return jsonify(rows)
     except ValueError as e:
         return jsonify(error=str(e)), 422
@@ -464,6 +464,7 @@ def api_alert_rules():
 
 @app.route("/api/alerts")
 def api_alerts():
+    """Return recent intrusion alerts joined with the device they targeted."""
     try:
         conn = get_conn()
         cur = conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
@@ -474,11 +475,11 @@ def api_alerts():
             ORDER BY al.detected_at DESC
             LIMIT 100;
         """)
-        rows = [dict(r) for r in cur.fetchall()]
+        rows = [dict(row) for row in cur.fetchall()]
         conn.close()
-        for r in rows:
-            if r.get("detected_at"):
-                r["detected_at"] = r["detected_at"].strftime("%Y-%m-%d %H:%M:%S")
+        for row in rows:
+            if row.get("detected_at"):
+                row["detected_at"] = row["detected_at"].strftime("%Y-%m-%d %H:%M:%S")
         return jsonify(rows)
     except ValueError as e:
         return jsonify(error=str(e)), 422
@@ -495,25 +496,30 @@ def api_alerts():
 
 @app.route("/api/charts/cves_per_device")
 def chart_cves_per_device():
+    """Chart data: number of CVEs per device, split by CISA SSVC decision."""
     try:
         conn = get_conn()
         cur = conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
         cur.execute("""
-            SELECT
-                a.vendor || ' ' || a.product AS device,
-                COUNT(v.id) AS total,
-                COUNT(CASE WHEN v.risk_tier = 'CRITICAL' THEN 1 END) AS critical,
-                COUNT(CASE WHEN v.risk_tier = 'HIGH' THEN 1 END) AS high,
-                COUNT(CASE WHEN v.risk_tier = 'MEDIUM' THEN 1 END) AS medium,
-                COUNT(CASE WHEN v.risk_tier = 'LOW' THEN 1 END) AS low
+            SELECT a.id, a.vendor || ' ' || a.product AS device,
+                   a.device_type, a.vendor, a.product
             FROM assets a
-            LEFT JOIN vulnerabilities v ON v.asset_id = a.id AND v.applicability IN ('CONFIRMED','POTENTIAL')
-            WHERE TRUE
-            GROUP BY a.id, a.vendor, a.product
-            ORDER BY total DESC;
         """)
-        rows = [dict(r) for r in cur.fetchall()]
+        devices = {r["id"]: dict(r, total=0, act=0, attend=0, track_star=0, track=0, needs_rating=0)
+                   for r in cur.fetchall()}
+        from risk_scoring.standards_findings import load_findings
+
+        keys = {"Act": "act", "Attend": "attend", "Track*": "track_star", "Track": "track"}
+        for finding in load_findings(conn):
+            device = devices.get(finding["asset_id"])
+            if device is None:
+                continue
+            device["total"] += 1
+            device[keys.get(finding["standards"].get("decision"), "needs_rating")] += 1
         conn.close()
+        rows = sorted(devices.values(), key=lambda d: (-d["total"], d["device"] or ""))
+        for row in rows:
+            del row["id"]
         return jsonify(rows)
     except ValueError as e:
         return jsonify(error=str(e)), 422
@@ -523,27 +529,16 @@ def chart_cves_per_device():
         return jsonify(error="Unable to complete request"), 500
 
 
-@app.route("/api/charts/risk_distribution")
-def chart_risk_distribution():
+@app.route("/api/charts/decision_distribution")
+def chart_decision_distribution():
+    """Chart data: how many findings have each CISA SSVC decision."""
     try:
         conn = get_conn()
-        cur = conn.cursor()
-        cur.execute("""
-            SELECT v.risk_tier, COUNT(*) as count
-            FROM vulnerabilities v
-            JOIN assets a ON a.id = v.asset_id
-            WHERE v.applicability IN ('CONFIRMED','POTENTIAL')
-            GROUP BY v.risk_tier
-            ORDER BY CASE v.risk_tier
-                WHEN 'CRITICAL' THEN 1
-                WHEN 'HIGH' THEN 2
-                WHEN 'MEDIUM' THEN 3
-                WHEN 'LOW' THEN 4
-            END;
-        """)
-        rows = cur.fetchall()
+        from risk_scoring.standards_findings import decision_counts, load_findings
+
+        counts = decision_counts(load_findings(conn))
         conn.close()
-        return jsonify([{"tier": r[0], "count": r[1]} for r in rows])
+        return jsonify([{"decision": k, "count": v} for k, v in counts.items() if v])
     except ValueError as e:
         return jsonify(error=str(e)), 422
     except psycopg2.Error:
@@ -554,6 +549,7 @@ def chart_risk_distribution():
 
 @app.route("/api/charts/cvss_distribution")
 def chart_cvss_distribution():
+    """Chart data: how many findings fall in each CVSS score band."""
     try:
         conn = get_conn()
         cur = conn.cursor()
@@ -585,23 +581,27 @@ def chart_cvss_distribution():
 
 @app.route("/api/charts/zone_risk")
 def chart_zone_risk():
+    """Chart data per network zone: findings, Act/Attend findings, and the highest
+    CVSS v3.1 Environmental severity (FIPS 199 requirements) in that zone."""
     try:
         conn = get_conn()
-        cur = conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
-        cur.execute("""
-            SELECT
-                a.zone,
-                COUNT(v.id) AS total_cves,
-                ROUND(AVG(v.risk_score)::numeric, 2) AS avg_risk,
-                COUNT(CASE WHEN v.risk_tier = 'CRITICAL' THEN 1 END) AS critical
-            FROM assets a
-            LEFT JOIN vulnerabilities v ON v.asset_id = a.id AND v.applicability IN ('CONFIRMED','POTENTIAL')
-            WHERE TRUE
-            GROUP BY a.zone;
-        """)
-        rows = [dict(r) for r in cur.fetchall()]
+        cur = conn.cursor()
+        cur.execute("SELECT DISTINCT zone FROM assets")
+        zones = {z: {"zone": z, "total_cves": 0, "act_attend": 0, "max_severity": None}
+                 for (z,) in cur.fetchall()}
+        from risk_scoring.standards_findings import load_findings
+
+        for finding in load_findings(conn):
+            zone = zones.setdefault(finding["zone"], {"zone": finding["zone"], "total_cves": 0,
+                                                      "act_attend": 0, "max_severity": None})
+            zone["total_cves"] += 1
+            result = finding["standards"]
+            if result.get("decision") in ("Act", "Attend"):
+                zone["act_attend"] += 1
+            if result.get("severity") is not None:
+                zone["max_severity"] = max(zone["max_severity"] or 0, result["severity"])
         conn.close()
-        return jsonify(rows)
+        return jsonify(sorted(zones.values(), key=lambda z: z["zone"] or ""))
     except ValueError as e:
         return jsonify(error=str(e)), 422
     except psycopg2.Error:
@@ -618,6 +618,7 @@ DOCKER_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file
 
 
 def _scan_running():
+    """Return True if the passive monitoring containers are currently running."""
     from monitoring_view import scan_running
 
     return scan_running()
@@ -627,7 +628,7 @@ def _docker_daemon_ready():
     """True if the Docker daemon is reachable (Docker Desktop fully started, not just launched)."""
     try:
         result = subprocess.run(
-            __import__("docker_backend").command("info"), capture_output=True, timeout=10
+            __import__("monitoring.docker_backend", fromlist=["command"]).command("info"), capture_output=True, timeout=10
         )
         return result.returncode == 0
     except Exception:
@@ -635,6 +636,9 @@ def _docker_daemon_ready():
 
 
 def _find_docker_desktop_exe():
+    """Return the path of the Docker Desktop program if it is installed in a standard location,
+    otherwise None.
+    """
     for path in (
         os.path.expandvars(r"%ProgramFiles%\Docker\Docker\Docker Desktop.exe"),
         os.path.expandvars(r"%LocalAppData%\Docker\Docker Desktop.exe"),
@@ -647,7 +651,7 @@ def _find_docker_desktop_exe():
 
 def _ensure_docker_desktop_and_start():
     """Start the configured backend and raise actionable failures to the controller."""
-    from docker_backend import command, prepare, settings
+    from monitoring.docker_backend import command, prepare, settings
 
     if not _docker_daemon_ready():
         if settings()[0] == "wsl":
@@ -692,11 +696,14 @@ _scan_operation = {"state": "IDLE", "message": "", "error": None}
 
 
 def _scan_worker(action):
+    """Background job behind the Start/Stop Passive Scan button: starts or stops the Docker
+    monitoring stack and records the outcome.
+    """
     try:
         if action == "start":
             _ensure_docker_desktop_and_start()
         else:
-            from docker_backend import command, release_keeper
+            from monitoring.docker_backend import command, release_keeper
 
             result = subprocess.run(
                 command("compose", "down"),
@@ -730,6 +737,7 @@ def _scan_worker(action):
 
 @app.route("/api/scan/status")
 def api_scan_status():
+    """Return whether passive monitoring is running, starting, stopping or stopped."""
     with _scan_lock:
         operation = dict(_scan_operation)
     running = _scan_running()
@@ -741,6 +749,7 @@ def api_scan_status():
 
 
 def _request_scan_action(action):
+    """Start a scan start/stop job unless one is already in progress."""
     with _scan_lock:
         if _scan_operation["state"] in ("STARTING", "STOPPING"):
             return jsonify(
@@ -764,11 +773,13 @@ def _request_scan_action(action):
 
 @app.route("/api/scan/start", methods=["POST"])
 def api_scan_start():
+    """Start passive monitoring (the Docker engine and simulated plant)."""
     return _request_scan_action("start")
 
 
 @app.route("/api/scan/stop", methods=["POST"])
 def api_scan_stop():
+    """Stop passive monitoring."""
     return _request_scan_action("stop")
 
 
@@ -873,7 +884,7 @@ def _start_automated_background_services():
 
     # 2. Launch file_watcher.py in background if not already running
     try:
-        file_watcher_script = os.path.join(BASE_DIR, "file_watcher.py")
+        file_watcher_script = os.path.join(BASE_DIR, "Database", "file_watcher.py")
         if os.path.exists(file_watcher_script):
             from background_services import start as start_services
 
@@ -894,11 +905,14 @@ def _start_automated_background_services():
         print(f"⚠ [Auto-Start] NVD source refresh not scheduled: {e}")
 
     print(
-        "  [Auto-Start] Docker not started — press 'Start Passive Scan' on the dashboard to begin scanning."
+        "  [Auto-Start] Monitoring is not started automatically — use 'Start Passive Scan' on the dashboard if it is not already running."
     )
 
 
 def serve_dashboard():
+    """Start the dashboard web server on port 5000, with its background services (database sync,
+    file watcher, NVD refresh).
+    """
     if app.config["AUTH_REQUIRED"]:
         from security import bootstrap
 

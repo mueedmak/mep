@@ -31,6 +31,7 @@ _CVE_LOOKUP = None
 
 
 def _load_cve_lookup():
+    """Load CVE descriptions from the trained CVE databases once and keep them in memory."""
     global _CVE_LOOKUP
     if _CVE_LOOKUP is not None:
         return _CVE_LOOKUP
@@ -52,11 +53,15 @@ def _load_cve_lookup():
 
 
 def get_cve_description(cve_id: str) -> str:
+    """Return the stored description of a CVE, or an empty string if it is unknown."""
     return _load_cve_lookup().get(cve_id, "")
 
 
 # ── LLM output schema ─────────────────────────────────────────────────────────
 class RemediationOutput(BaseModel):
+    """The structured answer the language model must return: recommendation, rationale, OT safety
+    note, maintenance-window flag, confidence and references.
+    """
     recommendation: str = Field(..., description="Concrete remediation action(s), 2-4 sentences")
     rationale: str = Field(..., description="Why this addresses the CVE/risk")
     ot_safety_note: str = Field(
@@ -70,6 +75,7 @@ class RemediationOutput(BaseModel):
     @field_validator("recommendation")
     @classmethod
     def concise_summary(cls, value):
+        """Reject an empty recommendation or one longer than 150 words."""
         if not value.strip() or len(value.split()) > 150:
             raise ValueError("Recommendation must contain 1-150 words")
         return value.strip()
@@ -77,6 +83,7 @@ class RemediationOutput(BaseModel):
     @field_validator("rationale", "ot_safety_note")
     @classmethod
     def required_explanation(cls, value):
+        """Reject an empty rationale or safety note, or one longer than 8000 characters."""
         if not value.strip() or len(value) > 8000:
             raise ValueError("Provide a non-empty explanation of at most 8000 characters")
         return value.strip()
@@ -108,6 +115,9 @@ Output ONLY valid JSON — no markdown, no explanation outside JSON:
 
 
 def _build_prompt(asset, cve, attack_path_info, policy_context):
+    """Write the prompt for one finding: device facts, CVE details, attack-path exposure, matching
+    plant policies and the retrieved evidence.
+    """
     kev_flag = (
         " CISA KEV: exploitation observed in the wild; this does not establish exploitation on this asset"
         if cve.get("kev")
@@ -141,7 +151,7 @@ ASSET:
 CVE:
   ID        : {cve["cve_id"]}{kev_flag}
   CVSS      : {cve["cvss"]} | EPSS: {epss_note if epss_note else "N/A"}
-  Risk Score: {cve["risk_score"]} ({cve["risk_tier"]})
+  CISA SSVC : {cve.get("ssvc_decision") or "not assessed (device has no standards rating)"}
   Desc      : {cve.get("description") or "No description available — search NVD for " + cve["cve_id"]}
 
 {attack_ctx}
@@ -198,8 +208,8 @@ def _call_groq(user_prompt: str, attempts: int = 3) -> str:
     for attempt in range(1, attempts + 1):
         try:
             req = urllib.request.Request(GROQ_API_URL, data=payload, headers=headers)
-            with urllib.request.urlopen(req, timeout=60) as r:
-                resp = json.loads(r.read().decode("utf-8"))
+            with urllib.request.urlopen(req, timeout=60) as response:
+                resp = json.loads(response.read().decode("utf-8"))
             return resp["choices"][0]["message"]["content"]
         except urllib.error.HTTPError as e:
             body = ""

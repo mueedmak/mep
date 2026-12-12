@@ -12,7 +12,7 @@ def is_current(source, now=None):
     """Thirty days is a project review interval, not a standards guarantee."""
     import os
 
-    from validation import number
+    from common.validation import number
 
     days = number(
         os.environ.get("CAVE_OT_SOURCE_MAX_AGE_DAYS", "30"), "source review interval", 1, 3650

@@ -3,13 +3,16 @@
 import subprocess
 import time
 
-from docker_backend import command
+from monitoring.docker_backend import command
 
 _cached = False
 _expires = 0.0
 
 
 def scan_running():
+    """Return True if the monitoring engine container is running. The answer is cached for a few
+    seconds so page refreshes do not call Docker every time.
+    """
     global _cached, _expires
     if time.monotonic() < _expires:
         return _cached
@@ -36,6 +39,9 @@ def scan_running():
 
 
 def asset_view(asset, running):
+    """Prepare a device for display: when monitoring is stopped its status shows 'Not monitored'
+    instead of a stale ONLINE/OFFLINE value.
+    """
     result = dict(asset)
     result["last_observed_status"] = result.get("status")
     if not running:

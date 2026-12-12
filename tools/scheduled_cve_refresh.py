@@ -18,8 +18,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from pipeline_paths import DATASET_FOLDER, MODEL_FOLDER
-from snapshot_io import atomic_json
+from common.pipeline_paths import DATASET_FOLDER, MODEL_FOLDER
+from common.snapshot_io import atomic_json
 
 LOCAL = ROOT / ".local" / "cve-update"
 STATE = LOCAL / "state.json"
@@ -196,7 +196,7 @@ def deploy(dataset, models):
             shutil.copy2(src, temporary)
             os.replace(temporary, dst)
         subprocess.run(
-            [sys.executable, str(ROOT / "docker_backend.py"), "compose", "up", "-d", "--build"],
+            [sys.executable, str(ROOT / "monitoring" / "docker_backend.py"), "compose", "up", "-d", "--build"],
             cwd=ROOT,
             check=True,
             timeout=1800,
@@ -206,7 +206,7 @@ def deploy(dataset, models):
         result = subprocess.run(
             [
                 sys.executable,
-                str(ROOT / "docker_backend.py"),
+                str(ROOT / "monitoring" / "docker_backend.py"),
                 "compose",
                 "exec",
                 "-T",
@@ -231,7 +231,7 @@ def deploy(dataset, models):
             else:
                 dst.unlink(missing_ok=True)
         subprocess.run(
-            [sys.executable, str(ROOT / "docker_backend.py"), "compose", "up", "-d", "--build"],
+            [sys.executable, str(ROOT / "monitoring" / "docker_backend.py"), "compose", "up", "-d", "--build"],
             cwd=ROOT,
             timeout=1800,
             check=True,

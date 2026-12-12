@@ -17,7 +17,7 @@ _LOCK = threading.Lock()
 
 def _persist():
     """Atomically expose service state without publishing credentials."""
-    from snapshot_io import atomic_json
+    from common.snapshot_io import atomic_json
 
     atomic_json(ROOT / ".local" / "services.json", {**STATE, "updated_at": time.time()})
 
@@ -31,7 +31,7 @@ def watcher_loop():
                 if STOP.is_set():
                     return
                 CHILD = subprocess.Popen(
-                    [sys.executable, str(ROOT / "file_watcher.py")],
+                    [sys.executable, str(ROOT / "Database" / "file_watcher.py")],
                     cwd=ROOT,
                     stdout=subprocess.DEVNULL,
                     stderr=subprocess.DEVNULL,

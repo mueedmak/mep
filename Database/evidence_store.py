@@ -55,6 +55,9 @@ CREATE INDEX IF NOT EXISTS cve_manual_latest ON cve_manual_assessments(asset_id,
 ALTER TABLE remediation_recommendations ADD COLUMN IF NOT EXISTS evidence_fingerprint TEXT;
 ALTER TABLE remediation_recommendations ADD COLUMN IF NOT EXISTS cited_references JSONB;
 ALTER TABLE remediation_recommendations ADD COLUMN IF NOT EXISTS grounding_warnings JSONB;
+ALTER TABLE remediation_recommendations ADD COLUMN IF NOT EXISTS ssvc_decision_at_generation TEXT;
+ALTER TABLE IF EXISTS attack_path_nodes ADD COLUMN IF NOT EXISTS ssvc_decision TEXT;
+ALTER TABLE IF EXISTS attack_path_nodes ADD COLUMN IF NOT EXISTS score_basis TEXT;
 ALTER TABLE vulnerabilities ADD COLUMN IF NOT EXISTS risk_observed_at TIMESTAMPTZ;
 ALTER TABLE vulnerabilities ADD COLUMN IF NOT EXISTS evidence_origin_id BIGINT;
 """
@@ -148,8 +151,8 @@ def apply_all(conn, asset_id=None):
     """Called after raw scan upserts, before policy evaluation, in the same transaction."""
     import psycopg2.extras
 
-    from contextual_risk import score_details
-    from cve_applicability import evaluate
+    from risk_scoring.contextual_risk import score_details
+    from vulnerability_matching.cve_applicability import evaluate
     from Remediation.source_records import is_current
 
     with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
@@ -308,7 +311,7 @@ def apply_all(conn, asset_id=None):
                         reason += f" Analyst evidence #{attestation['id']}."
                     original = finding.get("risk_evidence") or {}
                     contributions = original.get("contributions") or {}
-                    from risk_policy import ALERT_WINDOW_SECONDS
+                    from risk_scoring.risk_policy import ALERT_WINDOW_SECONDS
 
                     observed_at = finding.get("risk_observed_at")
                     fresh = (
@@ -382,29 +385,40 @@ def apply_all(conn, asset_id=None):
                         "UPDATE vulnerabilities SET applicability='POTENTIAL',applicability_evidence='Analyst evidence is stale; identity or firmware changed' WHERE id=%s",
                         (finding["id"],),
                     )
-            # The stored graph annotations must not retain the old severity.
-            cur.execute(
-                """SELECT cve_id,risk_score,risk_tier,cvss FROM vulnerabilities WHERE asset_id=%s
-                AND applicability IN ('POTENTIAL','CONFIRMED') ORDER BY COALESCE(priority_total,risk_score) DESC LIMIT 1""",
-                (aid,),
-            )
-            top = cur.fetchone()
-            if top:
+        # Attack-graph node scores follow the CISA standards assessment, the same
+        # one the Vulnerabilities page shows: the device's first finding in CISA
+        # order, scored by its CVSS v3.1 Environmental severity (FIPS 199
+        # requirements). graph_projection.refresh() then reruns the unchanged
+        # Dijkstra search with weight 1 / max(score, 0.01).
+        from risk_scoring.standards_findings import STANDARDS_BASIS, load_findings
+
+        findings = load_findings(conn)
+        for device in {asset.get("device_type") for asset in assets}:
+            mine = [f for f in findings if f["device_type"] == device]
+            if mine:
+                top = mine[0]  # rated findings come first, in CISA order
+                result = top["standards"]
+                rated = result.get("decision") is not None
                 cur.execute(
-                    """UPDATE attack_path_nodes SET risk_score=%s,top_cve_id=%s,top_cve_tier=%s,
-                    top_cve_cvss=%s WHERE device_name=%s""",
+                    """UPDATE attack_path_nodes SET risk_score=%s,
+                    top_cve_desc=CASE WHEN top_cve_id IS DISTINCT FROM %s THEN NULL ELSE top_cve_desc END,
+                    top_cve_id=%s,top_cve_tier=NULL,top_cve_cvss=%s,ssvc_decision=%s,score_basis=%s
+                    WHERE device_name=%s""",
                     (
-                        top["risk_score"],
+                        result["severity"] if rated else float(top["cvss"] or 0),
                         top["cve_id"],
-                        top["risk_tier"],
+                        top["cve_id"],
                         top["cvss"],
-                        asset.get("device_type"),
+                        result.get("decision"),
+                        STANDARDS_BASIS if rated else "No standards rating for this device: reported CVSS",
+                        device,
                     ),
                 )
             else:
                 cur.execute(
-                    "UPDATE attack_path_nodes SET risk_score=0,top_cve_id=NULL,top_cve_tier=NULL,top_cve_cvss=NULL WHERE device_name=%s",
-                    (asset.get("device_type"),),
+                    """UPDATE attack_path_nodes SET risk_score=0,top_cve_id=NULL,top_cve_tier=NULL,
+                    top_cve_cvss=NULL,ssvc_decision=NULL,score_basis=NULL WHERE device_name=%s""",
+                    (device,),
                 )
     from Database.graph_projection import refresh
 
@@ -421,7 +435,7 @@ def save(conn, asset_id, data):
         asset = cur.fetchone()
         if not asset:
             raise LookupError("Asset not found")
-        from cve_applicability import known
+        from vulnerability_matching.cve_applicability import known
 
         verified_identity = value["verified_identity"] or {
             k: asset.get(k) for k in ("vendor", "product", "firmware")

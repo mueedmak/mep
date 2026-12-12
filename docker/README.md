@@ -1,5 +1,12 @@
 # CAVE-OT — Docker Testbed
 
+> Code locations: the engine scripts now live in feature folders —
+> `monitoring/cave_monitor.py`, `monitoring/smart_discover.py`,
+> `vulnerability_matching/cve_discovery.py`, `attack_paths/attack_path.py`,
+> `Database/file_watcher.py`. Start/stop with
+> `python monitoring/docker_backend.py compose up -d --build` / `compose down`.
+> See `PROJECT_STRUCTURE.md` for the full map.
+
 This replaces the VMware VM as the environment that runs the simulated
 water-treatment plant: device honeypots, Suricata IDS, and
 `cave_monitor.py`'s live discovery → CVE-mapping → risk-scoring →
@@ -47,8 +54,8 @@ identical environment instead of "here's my copy, hope it still boots."
 ### Single source of truth — no separately-maintained copy
 
 `engine/Dockerfile` builds with the **repo root as its build context**
-(`context: ..` in `docker-compose.yml`) and `COPY`s `cave_monitor.py`,
-`attack_path.py`, `smart_discover.py`, `cve_discovery.py`, and `model/*.pkl`
+(`context: ..` in `docker-compose.yml`) and `COPY`s the feature folders (`common/`, `monitoring/`,
+`vulnerability_matching/`, `risk_scoring/`, `attack_paths/`) and `model/*.pkl`
 **directly from the repo root** — the same files used for host-side testing,
 not a duplicate living under `docker/`.
 
@@ -140,13 +147,13 @@ whatever's in `./shared`.
 
 ## Connecting it to the dashboard (host side)
 
-`file_watcher.py`'s `WATCH_DIR` and `Database/sync_db.py`'s `_SHARED` should
+`Database/file_watcher.py`'s `WATCH_DIR` and `Database/sync_db.py`'s `_SHARED` should
 point at this folder's `shared/` directory (already set that way in this
 repo — check both if you've moved the repo somewhere else).
 
 Then, from the repo root:
 ```
-python file_watcher.py
+python Database/file_watcher.py
 python Dashboard/app.py
 ```
 Open `http://localhost:5000` — same dashboard, same pages, sourced from

@@ -75,3 +75,59 @@ Independent applicability labels, ranking quality, vendor-supported remediation
 review, anomaly false-positive rates, representative 100-user load, usability,
 sustained uptime and deployment security remain separate evaluations. Synthetic
 component speed and successful integration do not establish those outcomes.
+
+## Test results — after code reorganisation (2026-12-10)
+
+The code was moved into feature folders (`common/`, `monitoring/`,
+`vulnerability_matching/`, `risk_scoring/`, `attack_paths/`), documented, and
+cryptic local variable names were renamed. Every rename was checked by comparing
+the program's syntax tree before and after, so only names changed, not logic.
+
+| Run | Command | Result |
+|---|---|---|
+| Full regression with database scope | `CAVE_OT_TEST_DB=1 python -m pytest tests -q` | **265 passed, 0 failed, 0 skipped** (42 s) — `Testing/reports/reorganisation-2026-12-10.xml` |
+| Regression without database | `python -m pytest tests -q` | 251 passed, 14 skipped (database cases need `CAVE_OT_TEST_DB=1`) |
+| Live engine from new folders | Docker engine rebuilt; one full cycle observed | discovery → anomaly → CVE scan → attack paths completed; snapshot ingested into PostgreSQL (13 attack paths stored) |
+| Dashboard pages | Each page opened in a browser after restart | Pages load with data, no console errors |
+
+### Test cases by area (count of automated cases)
+
+| Area | Test file(s) | Cases | Result |
+|---|---|---|---|
+| Risk formula terms, tiers, edge cases | `test_risk_formula.py` | 73 | Pass |
+| CVSS 3.1 standard equations, IDS weighting | `test_risk_standards.py` | 28 | Pass |
+| CVE product/firmware applicability | `test_cve_matching.py` | 40 | Pass |
+| Evidence validation and snapshot integrity | `test_evidence_flow.py`, `test_evidence_database.py` | 32 | Pass |
+| Attack paths (unit, properties, integration, sync) | `test_attack_path*.py`, `test_sync_db_attack_paths.py`, `test_unassessed_path_cost.py` | 27 | Pass |
+| Policy rules and analyst review | `test_policy_database_flow.py`, `test_policy_manual_review.py` | 16 | Pass |
+| Remediation advisor (UI, evidence fingerprint) | `test_remediation_ui.py`, `test_remediation_fingerprint.py` | 4 | Pass |
+| NVD source refresh (manual + scheduled) | `test_source_refresh.py`, `test_scheduled_cve_refresh.py` | 6 | Pass |
+| IDS alerts and rule details | `test_ids_evidence.py`, `test_ids_rules.py` | 9 | Pass |
+| Scan start/stop, Docker backend, monitoring view | `test_scan_controls.py`, `test_docker_backend.py`, `test_monitoring_view.py`, `test_availability_demo.py` | 20 | Pass |
+| Security (roles, CSRF, MFA, lockout) | `test_security.py` | 4 | Pass |
+| Dashboard UI scripts (Node.js) | `test_alert_graph_ui.py`, `test_vulnerability_cards.py`, `test_new_workflows.py` | 6 | Pass |
+
+Note: `test_policy_database_flow.py` now replaces the automatic NVD refresh with a
+stub, so the test stays offline and does not depend on the live NVD record of the
+fictional CVE it uses.
+
+### Manual UI test — every dashboard control (2026-12-10)
+
+Each control was clicked in a browser against the live system. Buttons that
+record an analyst decision were opened and cancelled (or sent with an empty
+form) so no artificial decisions entered the real records; their save paths are
+covered by the automated database tests above.
+
+| Page | Controls tested | Result |
+|---|---|---|
+| All pages | Sidebar links; Passive Scan toggle (stop, then start: containers removed and rebuilt, new cycle synced) | Pass |
+| Home | KEV links, VIEW ALL | Pass |
+| Assets | ALL / ACTIVE / NON-ACTIVE / NOT MONITORED / OT ZONE / IT ZONE filters (OT 10 + IT 5 = 15), search, device card opens CVE list, ✕ closes | Pass |
+| Vulnerabilities | Tier filters (3 + 19 + 79 + 9 = 110), date range, search, sort by CVE ID / CVSS / EPSS / Risk / Discovered both directions | Pass |
+| Alerts | Sort menu + direction for detected / severity / zone / protocol, sortable headers, REFRESH, signature popup (policy and Suricata) and ✕ | Pass |
+| Policy | Decision filters, search, REFRESH, EVALUATE ALL, Evaluate, View evidence, RE-EVALUATE ASSET, Manual decision form (empty save blocked), Cancel | Pass |
+| Attack Paths | Zoom in / out / reset, node hover tooltip and Node Detail panel | Pass |
+| Evidence review | Device selector, JUDGE dialog (empty save blocked, ✕ closes), SAVE EVIDENCE and SAVE PASSAGE (empty save blocked), advisory CVE selector | Pass |
+| Remediation | SHOW HISTORY (7 → 24), SHOW BLOCKED, REFRESH, GENERATE FOR ALL (no eligible candidates), APPROVE / REJECT / DEFER routes (checked against a non-existent record → 404) | Pass |
+
+After the final dashboard restart all eight pages loaded with no browser console errors.

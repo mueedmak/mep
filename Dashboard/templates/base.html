@@ -5,6 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta name="csrf-token" content="{{ session.get('csrf_token', '') }}">
         <script src="/static/session.js"></script>
+        <link rel="icon" href="data:,"> <!-- no favicon file; stops a 404 request on every page -->
         <title>CAVE-OT —
             {% block title %}Dashboard{% endblock %}
         </title>
@@ -118,6 +119,7 @@
         <script src="/static/bootstrap.bundle.min.js"></script>
         <!-- Chart.js -->
         <script src="/static/chart.min.js"></script>
+        <script src="/static/pages/device_names.js"></script>
         <script src="/static/pages/base.js"></script>
         {% block scripts %}{% endblock %}
     </body>

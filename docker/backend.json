@@ -1,4 +1,4 @@
 {
-  "backend": "wsl",
+  "backend": "native",
   "distro": "Ubuntu"
 }

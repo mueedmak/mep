@@ -13,14 +13,16 @@ def describe(path):
     """Identify file responsibility and distinguish historical code from runtime."""
     name = path.relative_to(ROOT).as_posix()
     role = "Runtime / supporting configuration"
-    if name.startswith("shared folder/"):
+    if name.startswith(("archive/", "shared folder/")):
         role = "Historical VM reference"
     elif name.startswith(("tests/", "Testing/", "tools/")):
         role = "Verification / maintenance"
     elif name.startswith(("Model_Evaluation/", "Model_Training/", "Data_Processing/", "vm_extra/")):
         role = "Offline preparation / experiment"
-    elif name.startswith("CVE_Pipeline/"):
-        role = "Compatibility / offline pipeline"
+    elif name.startswith(("monitoring/", "vulnerability_matching/", "risk_scoring/", "attack_paths/")):
+        role = "Monitoring engine feature (" + name.split("/")[0] + ")"
+    elif name.startswith("common/"):
+        role = "Shared helper"
     if path.suffix == ".py":
         module = ast.parse(path.read_text(encoding="utf-8-sig"))
         purpose = (ast.get_docstring(module) or "Purpose needs review").strip().splitlines()[0]

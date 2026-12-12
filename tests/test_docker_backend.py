@@ -8,7 +8,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-import docker_backend
+from monitoring import docker_backend
 
 
 def test_wsl_command_uses_argument_list(monkeypatch, tmp_path):

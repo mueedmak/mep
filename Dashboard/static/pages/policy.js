@@ -105,13 +105,13 @@ function showAsset(asset, scroll = true) {
   const r = result(asset),
     d = decision(asset),
     checks = Array.isArray(r.checks) ? r.checks : [];
-  byId('detail-title').textContent = 'Rule Evidence · ' + (asset.product || 'Unknown device');
+  byId('detail-title').textContent = 'Rule Evidence · ' + deviceName(asset);
   const box = byId('policy-detail');
   box.replaceChildren();
   const header = textElement('div', '', 'policy-detail-header'),
     identity = textElement('div', '');
   identity.append(
-    textElement('h3', `${asset.vendor || 'Unknown'} ${asset.product || 'device'}`),
+    textElement('h3', deviceLabel(asset)),
     textElement(
       'div',
       `${asset.ip || 'Unknown'}:${asset.port || '—'} · ${asset.service || 'Unknown service'} · ${asset.status_label || asset.status || 'Unknown status'}`,
@@ -208,7 +208,7 @@ function render() {
     .filter(
       (a) =>
         (!currentDecision || decision(a) === currentDecision) &&
-        `${a.vendor || ''} ${a.product || ''} ${a.ip || ''} ${a.service || ''}`
+        `${deviceLabel(a)} ${a.ip || ''} ${a.service || ''}`
           .toLowerCase()
           .includes(search),
     )
@@ -226,8 +226,8 @@ function render() {
     if (asset.id === selectedAssetId) tr.classList.add('selected-row');
     const assetCell = document.createElement('td');
     assetCell.append(
-      textElement('div', asset.vendor || 'Unknown vendor', 'policy-asset-name'),
-      textElement('div', asset.product || 'Unknown product', 'policy-sub'),
+      textElement('div', deviceName(asset), 'policy-asset-name'),
+      textElement('div', deviceModel(asset) || 'Unknown model', 'policy-sub'),
       textElement('div', `${asset.ip || 'Unknown'}:${asset.port || '—'}`, 'policy-sub policy-mono'),
     );
     tr.append(assetCell);
@@ -380,7 +380,7 @@ async function populateManualReview(id) {
   const data = await api(`/api/policy/review/${id}`);
   manualReview = data;
   byId('analyst-asset').textContent =
-    `${data.asset.vendor || 'Unknown'} ${data.asset.product || ''} · ${data.asset.ip}:${data.asset.port}`;
+    `${deviceLabel(data.asset)} · ${data.asset.ip}:${data.asset.port}`;
   const counts = ruleCounts(data.assessment);
   byId('analyst-system').textContent =
     `System recommendation: ${data.assessment.decision} · ${counts.fail} failed · ${counts.missing} missing evidence · ${counts.pass} passed`;

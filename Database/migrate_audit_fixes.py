@@ -6,7 +6,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import psycopg2
 
-from pipeline_paths import DB_CONFIG
+from common.pipeline_paths import DB_CONFIG
 
 VERSION = "20261006_evidence_policy_v2"
 SQL = """
@@ -27,6 +27,9 @@ ALTER TABLE policy_compliance ADD COLUMN IF NOT EXISTS coverage FLOAT DEFAULT 0;
 
 
 def migrate(conn):
+    """Apply this schema version's fixes once (guarded by a database lock and a migration record),
+    then the runtime constraints.
+    """
     with conn.cursor() as cur:
         cur.execute("SELECT pg_advisory_xact_lock(20261006)")
         cur.execute(SQL)

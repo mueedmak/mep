@@ -14,8 +14,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import joblib
 from sklearn.feature_extraction.text import TfidfVectorizer
 
-from pipeline_paths import DATASET_FOLDER, MODEL_FOLDER
-from snapshot_io import atomic_json
+from common.pipeline_paths import DATASET_FOLDER, MODEL_FOLDER
+from common.snapshot_io import atomic_json
 
 
 def corpus(df):

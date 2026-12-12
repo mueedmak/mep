@@ -7,3 +7,4 @@
 *.docx binary
 *.woff binary
 *.woff2 binary
+model/*.pkl filter=lfs diff=lfs merge=lfs -text

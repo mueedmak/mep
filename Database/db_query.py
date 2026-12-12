@@ -22,6 +22,7 @@ from db_manager import (
 
 
 def show_summary(conn):
+    """Print the headline database counts: devices, CVEs, alerts and risk tiers."""
     s = get_dashboard_summary(conn)
     print("\n" + "=" * 55)
     print("CAVE-OT DATABASE SUMMARY")
@@ -39,6 +40,7 @@ def show_summary(conn):
 
 
 def show_assets(conn):
+    """Print every device in a table."""
     assets = get_all_assets(conn)
     print("\n" + "=" * 95)
     print("ALL ASSETS")
@@ -57,6 +59,7 @@ def show_assets(conn):
 
 
 def show_critical(conn):
+    """Print the 30 highest-risk CRITICAL and HIGH findings."""
     cves = get_critical_vulnerabilities(conn, limit=30)
     print("\n" + "=" * 105)
     print("CRITICAL & HIGH VULNERABILITIES")
@@ -75,6 +78,7 @@ def show_critical(conn):
 
 
 def show_alerts(conn):
+    """Print the most recent intrusion alerts with the device they targeted."""
     cur = conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
     cur.execute("""
         SELECT al.id, al.detected_at, al.alert_signature,
@@ -101,6 +105,7 @@ def show_alerts(conn):
 
 
 def main():
+    """Command-line entry point: 'python Database/db_query.py [assets|critical|alerts|all]'."""
     conn = get_connection()
     command = sys.argv[1] if len(sys.argv) > 1 else "all"
 

@@ -46,8 +46,76 @@ PRIORITY_MEANING = {
     3: "routine service visibility",
 }
 
+# ── Standards basis per rule group ───────────────────────────────────────────
+# These are custom CAVE-OT rules, not an official ruleset. Each group cites the
+# official documents it is justified against, matching
+# Reports/SURICATA_WATER_TREATMENT_RULES.md. The standards set objectives
+# (monitor OT traffic, baseline, tune); none prescribes CAVE-OT's ports,
+# priorities or numeric thresholds.
+_NIST_MONITORING = {
+    "name": "NIST SP 800-82 Rev. 3",
+    "clause": "§6.3.2.1 Network Monitoring",
+    "use": "Recommends monitoring and baselining OT network communications.",
+    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf#page=146",
+}
+_IEC_SR62 = {
+    "name": "IEC 62443-3-3",
+    "clause": "SR 6.2 Continuous monitoring",
+    "use": "System requirement to continuously monitor the control system for security events.",
+    "url": "https://webstore.iec.ch/en/publication/7033",
+}
+_SURICATA_MODBUS = {
+    "name": "Suricata 7.0.3 documentation",
+    "clause": "Modbus keyword (function codes 5, 6, 15, 16 are writes)",
+    "use": "Defines how the rule identifies Modbus write requests.",
+    "url": "https://docs.suricata.io/en/suricata-7.0.3/rules/modbus-keyword.html",
+}
+_MITRE_T0836 = {
+    "name": "MITRE ATT&CK for ICS",
+    "clause": "T0836 Modify Parameter",
+    "use": "Adversary behaviour this alert helps an analyst investigate.",
+    "url": "https://attack.mitre.org/techniques/T0836/",
+}
+_SURICATA_THRESHOLD = {
+    "name": "Suricata 7.0.3 documentation",
+    "clause": "Thresholding keywords",
+    "use": "Defines the count-per-time-window alert mechanism; the numbers are project-set.",
+    "url": "https://docs.suricata.io/en/suricata-7.0.3/rules/thresholding.html",
+}
+STANDARDS_BASIS = (
+    # (first SID, last SID, group name, cited documents)
+    (9000101, 9000108, "Configured service visibility", (_NIST_MONITORING, _IEC_SR62)),
+    (
+        9000201,
+        9000204,
+        "Modbus write operations",
+        (_NIST_MONITORING, _IEC_SR62, _SURICATA_MODBUS, _MITRE_T0836),
+    ),
+    (
+        9000301,
+        9000315,
+        "Traffic-rate thresholds (experimental)",
+        (_NIST_MONITORING, _IEC_SR62, _SURICATA_THRESHOLD),
+    ),
+)
+
+
+def standards_basis(sid):
+    """Return the rule group and the official documents it is justified against."""
+    try:
+        sid = int(sid)
+    except (TypeError, ValueError):
+        return None
+    for first, last, group, documents in STANDARDS_BASIS:
+        if first <= sid <= last:
+            return {"group": group, "documents": list(documents)}
+    return None
+
 
 def _options(body):
+    """Split a Suricata rule body into (keyword, value) pairs, removing the quotes around text
+    values.
+    """
     out = []
     for key, value in OPTION.findall(body):
         value = value.strip()
@@ -58,6 +126,9 @@ def _options(body):
 
 
 def _ports(text):
+    """Turn a rule's port field such as '[502,503]' into a list of ports; 'any' becomes an empty
+    list.
+    """
     return [p for p in text.strip("[]").split(",") if p] if text != "any" else []
 
 
@@ -166,6 +237,8 @@ def parse(text, status):
             # The archive's comments describe the archive, not the rule.
             "notes": [] if status == "RETIRED" else _sentences(notes),
             "rule_set": rule_set,
+            # Retired rules are kept only to explain old alerts; no basis claimed.
+            "basis": None if status == "RETIRED" else standards_basis(o.get("sid")),
             "rule": line,
         }
         if notes and notes[-1] is not None:

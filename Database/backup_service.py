@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from pipeline_paths import DB_CONFIG
+from common.pipeline_paths import DB_CONFIG
 
 LOCAL = ROOT / ".local"
 HEADER = b"CAVEOT_BACKUP1"

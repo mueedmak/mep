@@ -7,6 +7,7 @@ from policy_gatekeeper import load_active_rules
 
 
 def evaluate_and_save(cur, asset, rules=None):
+    """Evaluate the policy rules for one device and save the per-rule results and overall status."""
     aid = asset["id"]
     rules = load_active_rules(cur) if rules is None else rules
     cur.execute("SELECT * FROM vulnerabilities WHERE asset_id=%s", (aid,))
@@ -60,6 +61,9 @@ def evaluate_and_save(cur, asset, rules=None):
 
 
 def run_checks(conn, asset_id=None):
+    """Evaluate the policy rules for one device (when asset_id is given) or for every device,
+    saving the results.
+    """
     import psycopg2.extras
 
     with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:

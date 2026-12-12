@@ -7,6 +7,9 @@ from pathlib import Path
 
 @contextmanager
 def single_dashboard():
+    """Hold a lock file while the dashboard runs so a second copy cannot start and fight over the
+    same port and background jobs.
+    """
     path = Path(__file__).resolve().parents[1] / ".local" / "dashboard.lock"
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a+b") as handle:

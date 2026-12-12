@@ -16,6 +16,7 @@ SCHEMA_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "db_schem
 
 
 def main():
+    """Create the core tables (assets, vulnerabilities, alerts) from db_schema.sql."""
     print("=" * 50)
     print("CAVE-OT DATABASE SETUP")
     print("=" * 50)

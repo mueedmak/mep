@@ -83,7 +83,7 @@
                     SHOW HISTORY
                 </label>
                 <button class="btn-ot" id="rm-generate-all-btn" onclick="generateAll()">
-                    <i class="bi bi-magic"></i> GENERATE FOR ALL CRITICAL DEVICES
+                    <i class="bi bi-magic"></i> GENERATE FOR ALL CANDIDATES
                 </button>
                 <button class="btn-ot"
                         style="background:transparent;
@@ -116,7 +116,7 @@
     </div>
     <div class="panel mb-4">
         <div class="panel-header">
-            <span class="panel-title">Confirmed high/critical findings needing current advice</span>
+            <span class="panel-title" id="rm-candidates-title">Confirmed findings needing current advice — CISA SSVC Act / Attend</span>
             <span id="rm-candidates-count"
                   style="font-family:'Share Tech Mono',monospace;
                          font-size:11px;
@@ -133,8 +133,8 @@
                         <th>Zone</th>
                         <th>CVE</th>
                         <th>CVSS</th>
-                        <th>Risk</th>
-                        <th>Tier</th>
+                        <th>Severity</th>
+                        <th>CISA decision</th>
                         <th>Action</th>
                     </tr>
                 </thead>
@@ -159,9 +159,8 @@
                 <thead>
                     <tr>
                         <th>Device</th>
-                        <th>CVE / Risk</th>
+                        <th>CVE / CISA decision</th>
                         <th>Recommendation</th>
-                        <th>Maint. Window</th>
                         <th>Gatekeeper</th>
                         <th>Status</th>
                         <th>Decision</th>

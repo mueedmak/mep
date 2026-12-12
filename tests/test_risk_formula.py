@@ -2,7 +2,7 @@
 
 import pytest
 
-from contextual_risk import SEVERITY_WEIGHT, VERSION, get_risk_tier, score_details
+from risk_scoring.contextual_risk import SEVERITY_WEIGHT, VERSION, get_risk_tier, score_details
 
 # ---------------------------------------------------------------------------
 # Helpers — compute expected values independently of the implementation

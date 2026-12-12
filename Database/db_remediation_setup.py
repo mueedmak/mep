@@ -19,6 +19,9 @@ SCHEMA_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "db_schem
 
 
 def main():
+    """Create the remediation advisor tables from db_schema_remediation.sql (safe to run more than
+    once).
+    """
     print("=" * 60)
     print("CAVE-OT REMEDIATION ADVISOR DATABASE SETUP")
     print("=" * 60)

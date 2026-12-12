@@ -8,13 +8,6 @@
        aria-live="polite"></p>
     <!-- Filter + search bar -->
     <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
-        <div class="filter-bar mb-0">
-            <button class="filter-btn active"         onclick="setTier('', this)">ALL</button>
-            <button class="filter-btn f-critical"     onclick="setTier('CRITICAL', this)">CRITICAL</button>
-            <button class="filter-btn f-high"         onclick="setTier('HIGH', this)">HIGH</button>
-            <button class="filter-btn f-medium"       onclick="setTier('MEDIUM', this)">MEDIUM</button>
-            <button class="filter-btn f-low"          onclick="setTier('LOW', this)">LOW</button>
-        </div>
         <label class="ms-auto" style="font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--text-muted)">
             Discovered from
             <input type="date" id="vuln-date-from" class="ot-search" style="width:150px" onchange="applyVulnFilters()">
@@ -26,70 +19,47 @@
         <input class="ot-search"
                type="text"
                id="vuln-search"
-               placeholder="Search CVE ID / vendor / product..."
+               placeholder="Search CVE ID / device / vendor..."
                oninput="searchVulns(this.value)"
                style="width:280px">
+    </div>
+    <!-- Ranking: CISA SSVC decision, then NIST SP 800-61 incident indicators, then
+         CVSS v3.1 Environmental (FIPS 199), then EPSS (risk_scoring/standards_priority.py) -->
+    <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+        <span style="font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--text-muted)">CISA SSVC DECISION</span>
+        <div class="filter-bar mb-0">
+            <button class="filter-btn active" onclick="setDecision('', this)">ALL DECISIONS</button>
+            <button class="filter-btn f-critical" onclick="setDecision('Act', this)">ACT</button>
+            <button class="filter-btn f-high" onclick="setDecision('Attend', this)">ATTEND</button>
+            <button class="filter-btn f-medium" onclick="setDecision('Track*', this)">TRACK*</button>
+            <button class="filter-btn f-low" onclick="setDecision('Track', this)">TRACK</button>
+        </div>
+        <span id="ssvc-counts" style="font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--text-muted)"></span>
     </div>
     <!-- Stats mini row -->
     <div class="row g-2 mb-3" id="vuln-stats">
         <div class="col-6 col-md-3">
-            <div style="background:rgba(255,51,85,0.08);
-                        border:1px solid rgba(255,51,85,0.2);
-                        border-radius:4px;
-                        padding:12px;
-                        text-align:center">
-                <div style="font-family:'Orbitron',monospace;
-                            font-size:22px;
-                            color:var(--critical)"
-                     id="vs-critical">—</div>
-                <div style="font-family:'Share Tech Mono',monospace;
-                            font-size:10px;
-                            color:var(--text-muted)">CRITICAL</div>
+            <div style="background:rgba(255,51,85,0.08);border:1px solid rgba(255,51,85,0.2);border-radius:4px;padding:12px;text-align:center">
+                <div style="font-family:'Orbitron',monospace;font-size:22px;color:var(--critical)" id="vs-act">—</div>
+                <div style="font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--text-muted)">ACT</div>
             </div>
         </div>
         <div class="col-6 col-md-3">
-            <div style="background:rgba(255,140,0,0.08);
-                        border:1px solid rgba(255,140,0,0.2);
-                        border-radius:4px;
-                        padding:12px;
-                        text-align:center">
-                <div style="font-family:'Orbitron',monospace;
-                            font-size:22px;
-                            color:var(--high)"
-                     id="vs-high">—</div>
-                <div style="font-family:'Share Tech Mono',monospace;
-                            font-size:10px;
-                            color:var(--text-muted)">HIGH</div>
+            <div style="background:rgba(255,140,0,0.08);border:1px solid rgba(255,140,0,0.2);border-radius:4px;padding:12px;text-align:center">
+                <div style="font-family:'Orbitron',monospace;font-size:22px;color:var(--high)" id="vs-attend">—</div>
+                <div style="font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--text-muted)">ATTEND</div>
             </div>
         </div>
         <div class="col-6 col-md-3">
-            <div style="background:rgba(255,215,0,0.08);
-                        border:1px solid rgba(255,215,0,0.2);
-                        border-radius:4px;
-                        padding:12px;
-                        text-align:center">
-                <div style="font-family:'Orbitron',monospace;
-                            font-size:22px;
-                            color:var(--medium)"
-                     id="vs-medium">—</div>
-                <div style="font-family:'Share Tech Mono',monospace;
-                            font-size:10px;
-                            color:var(--text-muted)">MEDIUM</div>
+            <div style="background:rgba(255,215,0,0.08);border:1px solid rgba(255,215,0,0.2);border-radius:4px;padding:12px;text-align:center">
+                <div style="font-family:'Orbitron',monospace;font-size:22px;color:var(--medium)" id="vs-track-star">—</div>
+                <div style="font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--text-muted)">TRACK*</div>
             </div>
         </div>
         <div class="col-6 col-md-3">
-            <div style="background:rgba(0,255,136,0.06);
-                        border:1px solid rgba(0,255,136,0.15);
-                        border-radius:4px;
-                        padding:12px;
-                        text-align:center">
-                <div style="font-family:'Orbitron',monospace;
-                            font-size:22px;
-                            color:var(--low)"
-                     id="vs-low">—</div>
-                <div style="font-family:'Share Tech Mono',monospace;
-                            font-size:10px;
-                            color:var(--text-muted)">LOW</div>
+            <div style="background:rgba(0,255,136,0.08);border:1px solid rgba(0,255,136,0.2);border-radius:4px;padding:12px;text-align:center">
+                <div style="font-family:'Orbitron',monospace;font-size:22px;color:var(--low)" id="vs-track">—</div>
+                <div style="font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--text-muted)">TRACK</div>
             </div>
         </div>
     </div>
@@ -118,8 +88,7 @@
                         <th>Zone</th>
                         <th onclick="sortBy('cvss')" style="cursor:pointer">CVSS ↕</th>
                         <th onclick="sortBy('epss')" style="cursor:pointer">EPSS ↕</th>
-                        <th onclick="sortBy('risk_score')" style="cursor:pointer">Risk Score ↕</th>
-                        <th>Tier</th>
+                        <th onclick="sortBy('standards')" style="cursor:pointer" title="CISA SSVC decision (standards-only method)">CISA Decision ↕</th>
                         <th>Device Evidence</th>
                         <th>CIA</th>
                         <th onclick="sortBy('discovered_at')" style="cursor:pointer">Discovered ↕</th>
@@ -130,5 +99,26 @@
             </table>
         </div>
     </div>
+    <!-- "Why" popup for the CISA decision (same native dialog style as the Alerts page) -->
+    <style>
+        #why-detail { max-width:720px; width:calc(100% - 32px); max-height:85vh; overflow:auto; border:1px solid var(--border); border-radius:5px; background:var(--bg-panel); color:var(--text-primary); padding:22px }
+        #why-detail::backdrop { background:rgba(0,0,0,.75) }
+        #why-detail h4 { font-family:'Share Tech Mono',monospace; font-size:11px; letter-spacing:1px; color:var(--accent-cyan); text-transform:uppercase; margin:18px 0 8px }
+        #why-detail table { width:100% }
+        #why-detail td { padding:5px 10px 5px 0; vertical-align:top; font-size:13px; line-height:1.5 }
+        #why-detail td:first-child { width:30%; color:var(--text-muted); font-family:'Share Tech Mono',monospace; font-size:11px }
+        .why-btn { background:none; border:0; padding:0; color:var(--accent-cyan); font-size:11px; cursor:pointer }
+        .why-btn:hover, .why-btn:focus-visible { text-decoration:underline dotted; outline:none }
+    </style>
+    <dialog id="why-detail" aria-labelledby="why-title" onclick="if (event.target === this) closeWhy()">
+        <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start">
+            <div>
+                <div style="font-size:15px;font-weight:600" id="why-title">CISA decision</div>
+                <div id="why-sub" style="font-size:11px;color:var(--text-muted);margin-top:4px"></div>
+            </div>
+            <button class="btn-ot" type="button" onclick="closeWhy()" style="font-size:11px;padding:4px 10px" aria-label="Close">✕</button>
+        </div>
+        <div id="why-body"></div>
+    </dialog>
 {% endblock %}
 {% block scripts %}<script src="/static/pages/vulnerabilities.js"></script>{% endblock %}

@@ -1,6 +1,6 @@
-# Keeps the Docker build context small — engine/Dockerfile only needs
-# cave_monitor.py, attack_path.py, smart_discover.py, cve_discovery.py,
-# model/*.pkl, and docker/engine/ot-rules.rules; nothing else in the repo.
+# Keeps the Docker build context small — engine/Dockerfile only needs the
+# common/, monitoring/, vulnerability_matching/, risk_scoring/ and attack_paths/
+# folders, model/*.pkl, and docker/engine/ot-rules.rules; nothing else in the repo.
 .git/
 .kiro/
 .claude/
@@ -36,9 +36,11 @@ New folder/
 shared folder/
 docker/shared/
 vm_extra/
+archive/
 Assets/
 *.pcap
 *.md
 model/.backup/
 model/rebuild-*/
+!model/*.pkl
 **/__pycache__/

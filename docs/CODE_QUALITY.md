@@ -86,11 +86,11 @@ rerun or relabeled as current model accuracy.
 
 ## Walkthrough order for evaluators
 
-1. `pipeline_paths.py`: configuration and literal environment handling.
+1. `common/pipeline_paths.py`: configuration and literal environment handling.
 2. `snapshot_io.py`: atomic complete-cycle publication and checksum validation.
-3. `smart_discover.py` / `cve_discovery.py`: observations and candidate retrieval.
+3. `monitoring/smart_discover.py` / `vulnerability_matching/cve_discovery.py`: observations and candidate retrieval.
 4. `cve_applicability.py`: source evidence and conservative applicability.
-5. `cvss31.py` / `contextual_risk.py`: standard severity versus custom priority.
+5. `risk_scoring/cvss31.py` / `risk_scoring/contextual_risk.py`: standard severity versus custom priority.
 6. `Database/evidence_store.py`: attestations, stale tokens and reassessment.
 7. `Policy_Compliance/policy_engine.py`: deterministic rules and unknown evidence.
 8. `Dashboard/remediation_api.py`: confirmed eligibility, caching and decisions.

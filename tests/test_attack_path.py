@@ -32,7 +32,7 @@ ASSETS_PATH = os.path.join(ASSETS_DIR, "assets.json")
 RISK_PATH = os.path.join(ASSETS_DIR, "risk_scored_results.json")
 SURICATA_PATH = os.path.join(ASSETS_DIR, "suricata_context.json")
 
-from attack_path import (
+from attack_paths.attack_path import (
     DEVICES,
     ENTRY_POINTS,
     TARGETS,
@@ -166,7 +166,7 @@ def test_no_path_omitted():
     to a target (Filtration_PLC) via an intermediate node. After removing the
     bridging edge, compute_paths must omit that pair from its output.
     """
-    from attack_path import _path_record
+    from attack_paths.attack_path import _path_record
 
     # Build a minimal graph with a guaranteed path from an entry to a target
     graph = nx.DiGraph()
@@ -239,7 +239,7 @@ def test_output_sorted(tmp_path):
     We build an extended comms topology that guarantees real paths from entry
     points to targets, then verify the sort invariant on the compute_paths output.
     """
-    from attack_path import ENTRY_POINTS, TARGETS, _path_record
+    from attack_paths.attack_path import ENTRY_POINTS, TARGETS, _path_record
 
     # Extend COMMS to give each entry point a route to each target
     extended_comms = list(COMMS) + [

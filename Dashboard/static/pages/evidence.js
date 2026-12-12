@@ -31,6 +31,7 @@ function renderEvidenceSummary(asset, findings, latest) {
   const identity = document.getElementById('evidence-identity');
   identity.replaceChildren();
   for (const [label, value] of [
+    ['Device', deviceName(asset)],
     ['Vendor', asset.vendor],
     ['Product', asset.product],
     ['Firmware', asset.firmware],
@@ -377,7 +378,7 @@ async function saveAdvisory(event) {
     for (const a of assets) {
       const o = document.createElement('option');
       o.value = a.id;
-      o.textContent = `${a.device_type || a.product} — ${a.ip}:${a.port}`;
+      o.textContent = `${deviceLabel(a)} — ${a.ip}:${a.port}`;
       document.getElementById('evidence-asset').append(o);
     }
     if (assets.length) await loadEvidence();

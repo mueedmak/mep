@@ -1,3 +1,5 @@
+// Top findings in CISA SSVC order (risk_scoring/standards_priority.py).
+const TOP_CVES_URL = '/api/vulnerabilities?limit=10&order=standards';
 // Index page behavior; shared helpers are provided by base.js.
 window.CaveOT = window.CaveOT || {};
 
@@ -37,8 +39,9 @@ async function loadSummary() {
   document.getElementById('s-active-assets').textContent = d.monitoring_running
     ? `${d.active_assets} recently observed`
     : 'Not monitored — saved scan';
-  countUp(document.getElementById('s-critical'), d.critical_cves);
-  document.getElementById('s-high').textContent = `${d.high_cves} high`;
+  const decisions = d.decisions || {};
+  countUp(document.getElementById('s-act'), decisions.Act || 0);
+  document.getElementById('s-attend').textContent = `${decisions.Attend || 0} Attend`;
   countUp(document.getElementById('s-total-cves'), d.total_cves);
   const kevEl = document.getElementById('s-kev');
   kevEl.textContent = `${d.kev_cves} KEV entries`;
@@ -53,7 +56,7 @@ async function loadSummary() {
         <div style="font-family:'Share Tech Mono',monospace;font-size:10px;margin-top:2px">
             <a href="https://nvd.nist.gov/vuln/detail/${escapeHtml(k.cve_id)}" target="_blank"
                style="color:var(--accent-red);text-decoration:none" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">${escapeHtml(k.cve_id)}</a>
-            <span style="color:var(--text-muted)"> — ${escapeHtml(k.vendor)} ${escapeHtml(k.product)} (${escapeHtml(k.ip)})</span>
+            <span style="color:var(--text-muted)"> — ${escapeHtml(deviceLabel(k))} (${escapeHtml(k.ip)})</span>
         </div>
     `,
     )
@@ -97,53 +100,61 @@ function buildSweepingBarChart(
   return chart;
 }
 
+// CISA SSVC decision colours (same scale as the Vulnerabilities page).
+const DECISION_COLORS = { Act: '#ff3355', Attend: '#ff8c00', 'Track*': '#ffd700', Track: '#00ff88', needs_rating: '#8899aa' };
+function decisionBadge(decision) {
+  if (!decision) return '<span style="font-size:11px;color:var(--accent-orange)">NEEDS RATING</span>';
+  return `<span style="font-family:'Share Tech Mono',monospace;font-size:10px;font-weight:700;color:${DECISION_COLORS[decision]};border:1px solid currentColor;border-radius:3px;padding:1px 5px">${escapeHtml(decision.toUpperCase())}</span>`;
+}
+
 async function loadCharts() {
   ['chart-cves-per-device', 'chart-risk-donut', 'chart-cvss', 'chart-zone'].forEach(destroyChart);
 
   // CVEs per device
   const r1 = await fetch('/api/charts/cves_per_device');
   const devData = await r1.json();
-  const labels = devData.map((d) => {
-    const parts = d.device.split(' ');
-    return parts.slice(-2).join(' ');
-  });
+  // Plant role on the axis ("SCADA Server"); vendor/model shown in the tooltip.
+  const labels = devData.map((d) => deviceName(d));
   buildSweepingBarChart(
     'chart-cves-per-device',
     labels,
     [
       {
-        label: 'Critical',
-        data: devData.map((d) => d.critical),
+        label: 'Act',
+        data: devData.map((d) => d.act),
         backgroundColor: 'rgba(255,51,85,0.8)',
-        borderColor: '#ff3355',
+        borderColor: DECISION_COLORS['Act'],
         borderWidth: 1,
       },
       {
-        label: 'High',
-        data: devData.map((d) => d.high),
+        label: 'Attend',
+        data: devData.map((d) => d.attend),
         backgroundColor: 'rgba(255,140,0,0.8)',
-        borderColor: '#ff8c00',
+        borderColor: DECISION_COLORS['Attend'],
         borderWidth: 1,
       },
       {
-        label: 'Medium',
-        data: devData.map((d) => d.medium),
+        label: 'Track*',
+        data: devData.map((d) => d.track_star),
         backgroundColor: 'rgba(255,215,0,0.7)',
-        borderColor: '#ffd700',
+        borderColor: DECISION_COLORS['Track*'],
         borderWidth: 1,
       },
       {
-        label: 'Low',
-        data: devData.map((d) => d.low),
+        label: 'Track',
+        data: devData.map((d) => d.track),
         backgroundColor: 'rgba(0,255,136,0.6)',
-        borderColor: '#00ff88',
+        borderColor: DECISION_COLORS['Track'],
         borderWidth: 1,
       },
     ],
     {
       responsive: true,
       maintainAspectRatio: false,
-      plugins: { legend: { position: 'top', labels: { boxWidth: 10, padding: 12 } } },
+      plugins: {
+        legend: { position: 'top', labels: { boxWidth: 10, padding: 12 } },
+        tooltip: { callbacks: { title: (items) => deviceLabel(devData[items[0].dataIndex]) } },
+      },
       scales: {
         x: { stacked: true, grid: { color: 'rgba(26,58,80,0.5)' }, ticks: { maxRotation: 30 } },
         y: { stacked: true, grid: { color: 'rgba(26,58,80,0.5)' }, beginAtZero: true },
@@ -151,19 +162,18 @@ async function loadCharts() {
     },
   );
 
-  // Risk donut — a slow, deliberate sweep-in rather than the default snap
-  const r2 = await fetch('/api/charts/risk_distribution');
-  const riskData = await r2.json();
-  const tierColors = { CRITICAL: '#ff3355', HIGH: '#ff8c00', MEDIUM: '#ffd700', LOW: '#00ff88' };
+  // CISA SSVC decision donut — a slow, deliberate sweep-in rather than the default snap
+  const r2 = await fetch('/api/charts/decision_distribution');
+  const decisionData = await r2.json();
   new Chart(document.getElementById('chart-risk-donut'), {
     type: 'doughnut',
     data: {
-      labels: riskData.map((d) => d.tier),
+      labels: decisionData.map((d) => (d.decision === 'needs_rating' ? 'Needs rating' : d.decision)),
       datasets: [
         {
-          data: riskData.map((d) => d.count),
-          backgroundColor: riskData.map((d) => tierColors[d.tier] + '99'),
-          borderColor: riskData.map((d) => tierColors[d.tier]),
+          data: decisionData.map((d) => d.count),
+          backgroundColor: decisionData.map((d) => DECISION_COLORS[d.decision] + '99'),
+          borderColor: decisionData.map((d) => DECISION_COLORS[d.decision]),
           borderWidth: 2,
           hoverOffset: 6,
         },
@@ -220,10 +230,10 @@ async function loadCharts() {
   new Chart(document.getElementById('chart-zone'), {
     type: 'radar',
     data: {
-      labels: ['Total CVEs', 'Avg Risk', 'Critical CVEs'],
+      labels: ['Total CVEs', 'Max severity', 'Act/Attend CVEs'],
       datasets: zoneData.map((z, i) => ({
         label: z.zone,
-        data: [Math.min(z.total_cves / 2, 100), (z.avg_risk || 0) * 10, z.critical],
+        data: [Math.min(z.total_cves / 2, 100), (z.max_severity || 0) * 10, z.act_attend],
         borderColor: i === 0 ? '#ff8c00' : '#00d4ff',
         backgroundColor: i === 0 ? 'rgba(255,140,0,0.1)' : 'rgba(0,212,255,0.1)',
         borderWidth: 2,
@@ -241,8 +251,8 @@ async function loadCharts() {
               const z = zoneData[context.datasetIndex];
               const values = [
                 `${z.total_cves} CVEs`,
-                `${z.avg_risk ?? 'Unavailable'} / 10 average priority`,
-                `${z.critical} critical CVEs`,
+                `${z.max_severity ?? 'Unavailable'} / 10 highest CVSS v3.1 Environmental severity`,
+                `${z.act_attend} CISA Act/Attend CVEs`,
               ];
               return `${z.zone}: ${values[context.dataIndex]}`;
             },
@@ -262,7 +272,7 @@ async function loadCharts() {
 }
 
 async function loadTopCVEs() {
-  const r = await fetch('/api/vulnerabilities?limit=10');
+  const r = await fetch(TOP_CVES_URL);
   const data = await r.json();
   document.getElementById('top-cves-loading').style.display = 'none';
   document.getElementById('top-cves-wrap').style.display = 'block';
@@ -276,15 +286,12 @@ async function loadTopCVEs() {
       (v) => `
         <tr>
             <td><span style="font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--accent-cyan)">${escapeHtml(v.cve_id)}</span></td>
-            <td>
-                <div style="font-weight:600">${escapeHtml(v.vendor)}</div>
-                <div style="font-size:11px;color:var(--text-muted)">${escapeHtml(v.product)} · ${escapeHtml(v.ip)}</div>
-            </td>
+            <td>${deviceCell(v, v.ip)}</td>
             <td><span class="zone-${escapeHtml(v.zone)}">${escapeHtml(v.zone)}</span></td>
             <td><span style="font-family:'Share Tech Mono',monospace;color:${riskColor(v.cvss)}">${v.cvss}</span></td>
             <td><span style="font-family:'Share Tech Mono',monospace;font-size:12px">${(v.epss * 100).toFixed(2)}%</span></td>
-            <td>${riskBar(v.risk_score)}</td>
-            <td>${tierBadge(v.risk_tier)}</td>
+            <td><span style="font-family:'Share Tech Mono',monospace;font-size:12px">${escapeHtml(v.standards?.severity ?? '—')}</span></td>
+            <td>${decisionBadge(v.standards?.decision)}${v.standards?.incident_indicator ? ' <span style="font-size:9px;font-weight:700;color:var(--accent-red)">INCIDENT SIGN</span>' : ''}</td>
         </tr>
     `,
     )
@@ -294,10 +301,10 @@ CaveOT.pollWhenChanged(
   [
     '/api/summary',
     '/api/charts/cves_per_device',
-    '/api/charts/risk_distribution',
+    '/api/charts/decision_distribution',
     '/api/charts/cvss_distribution',
     '/api/charts/zone_risk',
-    '/api/vulnerabilities?limit=10',
+    TOP_CVES_URL,
   ],
   () => {
     loadSummary();

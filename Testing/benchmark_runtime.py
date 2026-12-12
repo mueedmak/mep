@@ -11,8 +11,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import networkx as nx
 
-import attack_path
-from contextual_risk import score_details
+from attack_paths import attack_path
+from risk_scoring.contextual_risk import score_details
 
 
 def benchmark():

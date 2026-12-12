@@ -20,7 +20,8 @@ state = {"running": False, "last_run": None, "refreshed": 0, "changed": 0, "erro
 
 
 def _max_age_days():
-    from validation import number
+    """Number of days an NVD record counts as current (CAVE_OT_SOURCE_MAX_AGE_DAYS, 30 by default)."""
+    from common.validation import number
 
     return number(
         os.environ.get("CAVE_OT_SOURCE_MAX_AGE_DAYS", "30"), "source review interval", 1, 3650
@@ -29,6 +30,7 @@ def _max_age_days():
 
 def _pause_seconds():
     # NVD allows about 5 requests per 30 s without an API key, 50 with one.
+    """Seconds to wait between NVD requests so the public rate limit is respected."""
     return 0.7 if os.environ.get("NVD_API_KEY") else 6.5
 
 
@@ -117,6 +119,9 @@ def start_daily(connect, first_delay=60):
         return None
 
     def loop():
+        """Wait for start-up to settle, then refresh due NVD records once a day for as long as the
+        dashboard runs.
+        """
         time.sleep(first_delay)
         while True:
             try:

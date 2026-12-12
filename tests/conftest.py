@@ -83,7 +83,7 @@ def database():
     from migrate_audit_fixes import migrate
     from psycopg2 import sql
 
-    from pipeline_paths import DB_CONFIG
+    from common.pipeline_paths import DB_CONFIG
 
     schema = "caveot_test_" + uuid.uuid4().hex
     admin = psycopg2.connect(**DB_CONFIG)

@@ -4,10 +4,11 @@ import json
 
 
 def refresh(conn):
+    """Rebuild the attack-path table from the devices and risk scores currently in the database."""
     import networkx as nx
     import psycopg2.extras
 
-    from attack_path import TOPOLOGY_EDGES, compute_paths
+    from attack_paths.attack_path import TOPOLOGY_EDGES, compute_paths
 
     with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
         cur.execute("SELECT * FROM attack_path_nodes")

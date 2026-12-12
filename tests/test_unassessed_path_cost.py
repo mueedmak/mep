@@ -2,7 +2,7 @@
 
 import networkx as nx
 
-from attack_path import _path_record
+from attack_paths.attack_path import _path_record
 
 
 def test_unknown_intermediate_uses_placeholder_but_terminal_is_not_charged():

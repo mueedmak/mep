@@ -27,17 +27,17 @@ import sync_db
 from psycopg2 import sql
 from scapy.all import IP, TCP, Raw, wrpcap
 
-import anomaly_detector
-import attack_path
-import cave_monitor
-import cve_discovery
-import smart_discover
-from pipeline_paths import DB_CONFIG
+from monitoring import anomaly_detector
+from attack_paths import attack_path
+from monitoring import cave_monitor
+from vulnerability_matching import cve_discovery
+from monitoring import smart_discover
+from common.pipeline_paths import DB_CONFIG
 
 app.app.config["AUTH_REQUIRED"] = False  # This replay uses an isolated disposable schema.
 from migrate_audit_fixes import migrate
 
-from snapshot_io import publish_cycle
+from common.snapshot_io import publish_cycle
 
 
 def create_fixture_models(folder):

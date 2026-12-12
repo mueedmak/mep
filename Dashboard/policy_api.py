@@ -8,7 +8,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from pipeline_paths import DB_CONFIG
+from common.pipeline_paths import DB_CONFIG
 
 # Add Policy_Compliance to path
 sys.path.append(os.path.join(os.path.dirname(__file__), "..", "Policy_Compliance"))
@@ -24,6 +24,9 @@ _predictor_error = None
 
 
 def _get_predictor():
+    """Load the machine-learning policy predictor once and reuse it; remember the error if it
+    cannot be loaded so the page can explain why.
+    """
     global _predictor_instance, _predictor_error
     if _predictor_instance is not None:
         return _predictor_instance, None
@@ -211,6 +214,9 @@ def policy_assets():
 
 @policy_bp.route("/check/<int:asset_id>", methods=["POST"])
 def check_asset_compliance(asset_id):
+    """Run the eight policy rules for one device (the Evaluate button) and return the saved
+    results.
+    """
     from policy_service import run_checks
 
     conn = None
@@ -238,6 +244,7 @@ def check_asset_compliance(asset_id):
 
 @policy_bp.route("/check/all", methods=["POST"])
 def check_all_compliance():
+    """Run the eight policy rules for every device and return a summary."""
     from policy_service import run_checks
 
     conn = None
@@ -293,7 +300,7 @@ def get_violations():
         cur.execute("""
             SELECT 
                 pv.*,
-                a.vendor, a.product, a.ip, a.port, a.zone, a.service,
+                a.vendor, a.product, a.device_type, a.ip, a.port, a.zone, a.service,
                 pc.compliance_score
             FROM policy_violations pv
             JOIN policy_compliance pc ON pv.compliance_id = pc.id
@@ -335,6 +342,9 @@ def register_policy_api(app):
 
 @policy_bp.route("/review/<int:asset_id>", methods=["GET", "POST"])
 def analyst_review(asset_id):
+    """Read (GET) or record (POST) an analyst's manual review of a device's policy result. A review
+    is refused if the device's evidence changed since the page was opened.
+    """
     import psycopg2.extras
     from policy_reviews import EvidenceChanged, assess, public_review, save_review
 
@@ -369,6 +379,7 @@ def analyst_review(asset_id):
         return jsonify(
             asset={
                 "id": asset["id"],
+                "device_type": asset.get("device_type"),
                 "vendor": asset.get("vendor"),
                 "product": asset.get("product"),
                 "ip": asset["ip"],

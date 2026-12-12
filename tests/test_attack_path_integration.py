@@ -65,7 +65,7 @@ def test_full_pipeline_produces_json():
             if os.path.exists(src):
                 shutil.copy(src, os.path.join(tmpdir, filename))
 
-        import attack_path  # Note: import inside test for clarity
+        from attack_paths import attack_path  # Note: import inside test for clarity
 
         with (
             patch.object(attack_path, "CAVE_DIR", tmpdir),

@@ -1,8 +1,17 @@
 // Vulnerabilities page behavior; shared helpers are provided by base.js.
 let allVulns = [];
-let sortKey = 'risk_score';
+let sortKey = 'standards';
 let sortAsc = false;
-let currentTier = '';
+let currentDecision = '';
+
+// Standards-only ranking (risk_scoring/standards_priority.py), computed by the API.
+const DECISION_RANK = { Act: 3, Attend: 2, 'Track*': 1, Track: 0 };
+const DECISION_COLOR = {
+  Act: 'var(--critical)',
+  Attend: 'var(--high)',
+  'Track*': 'var(--medium)',
+  Track: 'var(--text-muted)',
+};
 
 // Cards and table use the same response, including stored historical findings.
 loadVulns();
@@ -11,12 +20,44 @@ CaveOT.onScanState((running, changed) => {
 });
 
 function loadSummaryStats() {
-  for (const tier of ['CRITICAL', 'HIGH', 'MEDIUM', 'LOW']) {
-    document.getElementById('vs-' + tier.toLowerCase()).textContent = allVulns.filter(
-      (v) => v.risk_tier === tier,
+  const ids = { Act: 'vs-act', Attend: 'vs-attend', 'Track*': 'vs-track-star', Track: 'vs-track' };
+  for (const [decision, id] of Object.entries(ids))
+    document.getElementById(id).textContent = allVulns.filter(
+      (v) => v.standards?.decision === decision,
     ).length;
-  }
-  document.getElementById('applicability-counts').textContent = `${allVulns.length} CVE findings`;
+  const unrated = allVulns.filter((v) => v.standards && !v.standards.decision).length;
+  document.getElementById('applicability-counts').textContent =
+    `${allVulns.length} CVE findings` + (unrated ? ` · ${unrated} on devices that need a standards rating` : '');
+  document.getElementById('ssvc-counts').textContent =
+    'Ranked by CISA SSVC decision → NIST SP 800-61 incident signs → CVSS v3.1 Environmental (FIPS 199) → EPSS';
+}
+
+function setDecision(decision, button) {
+  currentDecision = decision;
+  activate(button);
+  applyVulnFilters();
+}
+// Highlight one button within its own filter bar only.
+function activate(button) {
+  if (!button) return;
+  button.parentElement.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+  button.classList.add('active');
+}
+// Same order as standards_priority.priority_key: decision, incident indicator,
+// CVSS Environmental severity, EPSS, then CVE id and device. Unrated rows last.
+function standardsCompare(a, b) {
+  const key = (v) => {
+    const s = v.standards || {};
+    const rank = s.decision ? DECISION_RANK[s.decision] : -1;
+    return [rank, s.incident_indicator ? 1 : 0, s.severity ?? -1, s.epss ?? -1];
+  };
+  const ka = key(a),
+    kb = key(b);
+  for (let i = 0; i < ka.length; i++) if (ka[i] !== kb[i]) return kb[i] - ka[i];
+  return (
+    String(a.cve_id).localeCompare(String(b.cve_id)) ||
+    String(a.device_type).localeCompare(String(b.device_type))
+  );
 }
 
 async function loadVulns() {
@@ -24,7 +65,7 @@ async function loadVulns() {
   const wrap = document.getElementById('vuln-table-wrap');
   loading.style.display = 'block';
   try {
-    const response = await fetch('/api/vulnerabilities?limit=1000');
+    const response = await fetch('/api/vulnerabilities?limit=1000&order=standards');
     const data = await response.json();
     if (!response.ok || !Array.isArray(data))
       throw new Error(data.error || 'Unable to load CVE associations');
@@ -40,12 +81,6 @@ async function loadVulns() {
   }
 }
 
-function setTier(tier, button) {
-  currentTier = tier;
-  document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
-  button.classList.add('active');
-  applyVulnFilters();
-}
 function searchVulns() {
   applyVulnFilters();
 }
@@ -65,42 +100,83 @@ function applyVulnFilters() {
   const rows = allVulns.filter((v) => {
     const day = (v.discovered_at || '').substring(0, 10);
     return (
-      (!currentTier || v.risk_tier === currentTier) &&
+      (!currentDecision || v.standards?.decision === currentDecision) &&
       (!from || (day && day >= from)) &&
       (!to || (day && day <= to)) &&
-      [v.cve_id, v.vendor, v.product].some((text) => (text || '').toLowerCase().includes(query))
+      [v.cve_id, deviceLabel(v)].some((text) => (text || '').toLowerCase().includes(query))
     );
   });
   const empty = sortKey === 'discovered_at' || sortKey === 'cve_id' ? '' : 0;
+  if (sortKey === 'standards') {
+    rows.sort((a, b) => (sortAsc ? -standardsCompare(a, b) : standardsCompare(a, b)));
+    return renderVulns(rows);
+  }
   rows.sort((a, b) => {
-    const av =
-        (sortKey === 'risk_score' ? (a.priority_total ?? a.risk_score) : a[sortKey]) ?? empty,
-      bv = (sortKey === 'risk_score' ? (b.priority_total ?? b.risk_score) : b[sortKey]) ?? empty;
+    const av = a[sortKey] ?? empty,
+      bv = b[sortKey] ?? empty;
     const cmp = typeof av === 'string' ? av.localeCompare(String(bv)) : av - bv;
     return sortAsc ? cmp : -cmp;
   });
   renderVulns(rows);
 }
 
-// Project priority = CVSS x criticality factor + EPSS/KEV + recent IDS + confirmed anomaly,
-// capped at 10 (contextual_risk.py / risk_policy.py). Shows each stored contribution.
-function priorityBreakdown(v) {
-  const e = v.risk_evidence || {};
-  const c = e.contributions;
-  const fmt = (x) => (typeof x === 'number' ? x.toFixed(2) : 'n/a');
-  const severity =
-    e.cvss_environmental != null
-      ? `CVSS v3.1 Environmental ${e.cvss_environmental}`
-      : `Reported CVSS ${v.cvss} (no full v3.1 vector)`;
-  if (!c) return `<div>Stored before score breakdown was recorded.</div>`;
+let shownRows = []; // rows currently in the table, for the "Why" popup
+
+function decisionBadge(decision, size = 12) {
+  return `<span style="font-family:'Share Tech Mono',monospace;font-size:${size}px;font-weight:700;color:${DECISION_COLOR[decision]};border:1px solid currentColor;border-radius:3px;padding:2px 6px">${escapeHtml(decision.toUpperCase())}</span>`;
+}
+
+function decisionCell(v, index) {
+  const s = v.standards;
+  if (!s) return '<span style="color:var(--text-muted)">—</span>';
+  if (!s.decision)
+    return `<span style="font-size:11px;color:var(--accent-orange)" title="${escapeHtml(s.message || '')}">NEEDS RATING</span>`;
   return `
-    <div>Severity basis: ${escapeHtml(severity)}</div>
-    <div>Severity × asset criticality (${escapeHtml(v.criticality ?? 'n/a')}): +${fmt(c.base)}</div>
-    <div>Exploit signals (EPSS${v.kev ? ' + KEV' : ''}): +${fmt(c.exploitation)}</div>
-    <div>Recent IDS alerts: +${fmt(c.ids)}</div>
-    <div>Confirmed traffic anomaly: +${fmt(c.confirmed_anomaly)}</div>
-    <div>Total ${fmt(v.priority_total)} → shown ${escapeHtml(v.risk_score)} (capped at 10)</div>
-    <div style="opacity:.75">Project-defined weights (${escapeHtml(e.policy_version || v.score_version || 'n/a')}), not a standard formula.</div>`;
+    ${decisionBadge(s.decision)}
+    ${s.incident_indicator ? `<span style="margin-left:4px;font-size:9px;font-weight:700;color:var(--accent-red)" title="${escapeHtml((s.incident_indicators || []).join('; '))}">INCIDENT SIGN</span>` : ''}
+    <div style="font-family:'Share Tech Mono',monospace;font-size:11px;margin-top:4px">Severity ${escapeHtml(s.severity)}</div>
+    <button type="button" class="why-btn" onclick="showWhy(${index})" aria-haspopup="dialog">Why?</button>`;
+}
+
+// Full explanation of one CISA decision, shown in a popup instead of inside the row.
+function showWhy(index) {
+  const v = shownRows[index];
+  const s = v?.standards;
+  if (!s?.decision) return;
+  const d = s.ssvc || {};
+  const fips = s.fips199 || {};
+  const row = (label, value, basis) =>
+    `<tr><td>${label}</td><td><b>${escapeHtml(value)}</b>${basis ? `<div style="color:var(--text-muted);font-size:12px">${escapeHtml(basis)}</div>` : ''}</td></tr>`;
+  document.getElementById('why-title').innerHTML =
+    `${escapeHtml(v.cve_id)} &nbsp; ${decisionBadge(s.decision, 11)}`;
+  document.getElementById('why-sub').textContent =
+    `${deviceName(v)} · ${v.vendor || ''} ${v.product || ''} · ${v.ip}:${v.port} · severity ${s.severity}`;
+  document.getElementById('why-body').innerHTML = `
+    <h4>CISA SSVC decision</h4>
+    <table>
+      ${row('Timeline', s.timeline)}
+      ${row('Exploitation', d.exploitation, d.exploitation_basis)}
+      ${row('Automatable', d.automatable, d.automatable_basis)}
+      ${row('Technical impact', d.technical_impact, d.technical_impact_basis)}
+      ${row('Mission & well-being', d.mission_and_well_being, `${d.mission_prevalence} mission, ${d.public_well_being} well-being (CISA SSVC Tables 5, 6, 8)`)}
+    </table>
+    <h4>Tie-breakers</h4>
+    <table>
+      ${row('Incident indicators', s.incident_indicators?.length ? s.incident_indicators.join('; ') : 'none', 'NIST SP 800-61r2 §3.2.2')}
+      ${row('Severity', s.severity, s.severity_basis)}
+      ${row('EPSS', `${(Number(s.epss ?? v.epss) * 100).toFixed(2)}%`, 'FIRST EPSS exploit probability (30 days)')}
+    </table>
+    <h4>Device rating</h4>
+    <table>
+      ${row('FIPS 199', `C ${fips.C}, I ${fips.I}, A ${fips.A}`)}
+      ${row(`Profile (${s.profile_version}, draft)`, s.profile_reason)}
+    </table>`;
+  const dialog = document.getElementById('why-detail');
+  if (!dialog.open) dialog.showModal();
+}
+
+function closeWhy() {
+  document.getElementById('why-detail').close();
 }
 
 function renderVulns(data) {
@@ -108,12 +184,13 @@ function renderVulns(data) {
     `Showing ${data.length} of ${allVulns.length} loaded CVE associations`;
   const tbody = document.getElementById('vuln-tbody');
   if (!data.length) {
-    tbody.innerHTML = `<tr><td colspan="10" class="text-center py-5" style="color:var(--text-muted);font-family:'Share Tech Mono',monospace;font-size:12px">NO VULNERABILITIES FOUND</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="9" class="text-center py-5" style="color:var(--text-muted);font-family:'Share Tech Mono',monospace;font-size:12px">NO VULNERABILITIES FOUND</td></tr>`;
     return;
   }
+  shownRows = data;
   tbody.innerHTML = data
     .map(
-      (v) => `
+      (v, index) => `
         <tr>
             <td>
                 <a href="https://nvd.nist.gov/vuln/detail/${escapeHtml(v.cve_id)}" target="_blank"
@@ -124,10 +201,7 @@ function renderVulns(data) {
                 </a>
                 ${v.kev ? `<span style="margin-left:6px;font-family:'Share Tech Mono',monospace;font-size:9px;font-weight:700;color:var(--accent-red);background:rgba(255,51,85,0.15);border:1px solid rgba(255,51,85,0.4);border-radius:2px;padding:2px 5px" title="CISA Known Exploited Vulnerabilities catalog — actively being exploited in the wild">KEV</span>` : ''}
             </td>
-            <td>
-                <div style="font-weight:600;font-size:13px">${escapeHtml(v.vendor)}</div>
-                <div style="font-size:11px;color:var(--text-muted)">${escapeHtml(v.product)} · ${escapeHtml(v.ip)}:${v.port}</div>
-            </td>
+            <td>${deviceCell(v, `${v.ip}:${v.port}`)}</td>
             <td><span class="zone-${escapeHtml(v.zone)}">${escapeHtml(v.zone)}</span></td>
             <td>
                 <span style="font-family:'Share Tech Mono',monospace;font-size:13px;font-weight:600;color:${riskColor(v.cvss)}">${v.cvss}</span>
@@ -136,13 +210,7 @@ function renderVulns(data) {
                 <div style="font-family:'Share Tech Mono',monospace;font-size:12px">${(v.epss * 100).toFixed(2)}%</div>
                 <div style="font-size:10px;color:var(--text-muted)">exploit prob</div>
             </td>
-            <td style="min-width:140px">${riskBar(v.risk_score)}
-                <details style="font-size:11px;color:var(--text-muted)">
-                    <summary>Priority evidence</summary>
-                    ${priorityBreakdown(v)}
-                </details>
-            </td>
-            <td>${tierBadge(v.risk_tier)}</td><td style="min-width:220px;max-width:360px">
+            <td style="min-width:150px">${decisionCell(v, index)}</td><td style="min-width:220px;max-width:360px">
                 <details style="margin-top:5px;font-size:11px;color:var(--text-muted)">
                     <summary style="cursor:pointer;color:var(--accent-cyan)">Product &amp; firmware evidence</summary>
                     <div style="margin-top:6px;white-space:normal;line-height:1.5">${escapeHtml(v.applicability_evidence || 'Applicability evidence is unavailable; verification required.')}</div>
@@ -169,4 +237,4 @@ function renderVulns(data) {
     )
     .join('');
 }
-CaveOT.pollWhenChanged(['/api/vulnerabilities?limit=1000'], loadVulns);
+CaveOT.pollWhenChanged(['/api/vulnerabilities?limit=1000&order=standards'], loadVulns);

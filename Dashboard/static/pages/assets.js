@@ -40,7 +40,7 @@ function renderAssets(assets) {
       return `
         <div class="col-12 col-md-6 col-xl-4 asset-card-wrap"
              data-status="${a.status}" data-zone="${escapeHtml(a.zone)}"
-             data-search="${escapeHtml((a.vendor + ' ' + a.product + ' ' + a.ip).toLowerCase())}">
+             data-search="${escapeHtml((deviceLabel(a) + ' ' + a.ip).toLowerCase())}">
             <div class="panel h-100" style="cursor:pointer;transition:border-color 0.2s"
                  onmouseenter="this.style.borderColor='var(--border-glow)'"
                  onmouseleave="this.style.borderColor='var(--border)'"
@@ -50,9 +50,9 @@ function renderAssets(assets) {
                 <div class="panel-header" style="background:var(--bg-dark)">
                     <div>
                         <div style="font-family:'Orbitron',monospace;font-size:12px;color:var(--text-primary);font-weight:700">
-                            ${escapeHtml(a.vendor)}
+                            ${escapeHtml(deviceName(a))}
                         </div>
-                        <div style="font-size:13px;color:var(--text-muted);margin-top:2px">${escapeHtml(a.product)}</div>
+                        <div style="font-size:13px;color:var(--text-muted);margin-top:2px">${escapeHtml(deviceModel(a))}</div>
                     </div>
                     <div class="text-end">
                         <span class="zone-${escapeHtml(a.zone)}">${escapeHtml(a.zone)}</span>
@@ -80,15 +80,11 @@ function renderAssets(assets) {
                         </div>
                     </div>
 
-                    <!-- Firmware / Device type -->
+                    <!-- Firmware (role and vendor/model are in the card header) -->
                     <div class="row g-2 mb-3">
-                        <div class="col-6">
+                        <div class="col-12">
                             <div style="font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--text-muted);letter-spacing:1px">FIRMWARE</div>
                             <div style="font-size:13px">${escapeHtml(a.firmware || '—')}</div>
-                        </div>
-                        <div class="col-6">
-                            <div style="font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--text-muted);letter-spacing:1px">TYPE</div>
-                            <div style="font-size:12px;color:var(--text-muted)">${escapeHtml((a.device_type || '—').replace(/_/g, ' '))}</div>
                         </div>
                     </div>
 
@@ -155,7 +151,7 @@ function applyFilters() {
 
 async function openAsset(id, name) {
   const selected = allAssets.find((a) => a.id === id);
-  name = name || (selected ? `${selected.vendor} ${selected.product}` : 'Asset detail');
+  name = name || (selected ? deviceLabel(selected) : 'Asset detail');
   document.getElementById('modal-asset-title').textContent = name.toUpperCase();
   document.getElementById('modal-cves-loading').style.display = 'block';
   document.getElementById('modal-cves-wrap').style.display = 'none';

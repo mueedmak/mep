@@ -12,9 +12,9 @@ for p in (ROOT, ROOT / "Policy_Compliance", ROOT / "Dashboard", ROOT / "Remediat
     sys.path.insert(0, str(p))
 from policy_engine import DEFAULT_RULES, evaluate
 
-from contextual_risk import score_details
-from cve_applicability import evaluate as applicability
-from snapshot_io import FILES, load_cycle, publish_cycle
+from risk_scoring.contextual_risk import score_details
+from vulnerability_matching.cve_applicability import evaluate as applicability
+from common.snapshot_io import FILES, load_cycle, publish_cycle
 
 ASSET = {
     "ip": "192.0.2.1",
@@ -254,7 +254,7 @@ def test_approval_requires_json_object():
 
 
 def test_constant_anomaly_baseline_and_sustained_spike(tmp_path, monkeypatch):
-    import anomaly_detector as detector
+    from monitoring import anomaly_detector as detector
 
     source = tmp_path / "assets.json"
     history = tmp_path / "history.json"

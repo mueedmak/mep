@@ -39,7 +39,13 @@ RUN (pip3 download --no-index --only-binary=:all: --find-links=/tmp/wheelhouse -
 
 # App code lives at the same path the VM used, so no in-code path changes needed
 WORKDIR /home/caveot/cave_ot_test
-COPY cave_monitor.py attack_path.py smart_discover.py cve_discovery.py anomaly_detector.py pipeline_paths.py validation.py contextual_risk.py cvss31.py risk_policy.py ids_context.py cve_applicability.py snapshot_io.py ./
+# Engine code keeps the project's feature folders; PYTHONPATH lets them import each other.
+COPY common/ ./common/
+COPY monitoring/ ./monitoring/
+COPY vulnerability_matching/ ./vulnerability_matching/
+COPY risk_scoring/ ./risk_scoring/
+COPY attack_paths/ ./attack_paths/
+ENV PYTHONPATH=/home/caveot/cave_ot_test
 COPY model/ ./model/
 
 # Suricata expects its log dir
@@ -75,4 +81,4 @@ RUN python3 /tmp/configure_suricata.py /etc/suricata/suricata.yaml \
 
 ENV CAVE_OT_DOCKER=1
 
-CMD ["python3", "/home/caveot/cave_ot_test/cave_monitor.py"]
+CMD ["python3", "/home/caveot/cave_ot_test/monitoring/cave_monitor.py"]

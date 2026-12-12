@@ -113,6 +113,10 @@ def test_new_remediation_generation_cache_and_approval(database, monkeypatch):
             pass
 
     monkeypatch.setattr(remediation_api, "get_db_connection", lambda: ConnectionProxy())
+    # Generation normally fetches the NVD record first; keep this test offline.
+    from Remediation import source_refresh
+
+    monkeypatch.setattr(source_refresh, "ensure_current", lambda conn, cve_id: False)
     recommendation = remediation_advisor.RemediationOutput(
         recommendation="Review vendor patch and restrict engineering access using firewall segmentation.",
         rationale="Addresses confirmed issue.",
@@ -202,7 +206,10 @@ def test_dashboard_keeps_historical_candidates_visible(database, monkeypatch):
 
     aid = asset(database)
     with database.cursor() as cur:
-        cur.execute("UPDATE assets SET status='INACTIVE' WHERE id=%s", (aid,))
+        # A device rated in risk_scoring/standards_profile.json, so the CISA decision is assessed.
+        cur.execute(
+            "UPDATE assets SET status='INACTIVE',device_type='Dosing_Pump_PLC' WHERE id=%s", (aid,)
+        )
         cur.execute(
             "INSERT INTO vulnerabilities(asset_id,cve_id,cvss,epss,kev,risk_score,risk_tier,applicability) VALUES (%s,'CVE-2020-9999',9.8,.1,FALSE,9.0,'CRITICAL','POTENTIAL')",
             (aid,),
@@ -221,10 +228,15 @@ def test_dashboard_keeps_historical_candidates_visible(database, monkeypatch):
     client = app.app.test_client()
     data = client.get("/api/summary").json
     assert data["data_mode"] == "HISTORICAL" and data["active_assets"] == 0
-    assert data["total_cves"] == 1 and data["critical_cves"] == 1
+    # Historical candidates keep their CISA SSVC decision (no old risk tiers).
+    assert data["total_cves"] == 1 and sum(data["decisions"].values()) == 1
+    assert data["decisions"]["needs_rating"] == 0
     assert data["potential_cves"] == 1 and data["confirmed_cves"] == 0
+    assert "critical_cves" not in data
     assert sum(x["total"] for x in client.get("/api/charts/cves_per_device").json) == 1
-    assert sum(x["count"] for x in client.get("/api/charts/risk_distribution").json) == 1
+    assert sum(x["count"] for x in client.get("/api/charts/decision_distribution").json) == 1
+    zones = client.get("/api/charts/zone_risk").json
+    assert sum(z["total_cves"] for z in zones) == 1 and all("avg_risk" not in z for z in zones)
 
 
 def test_alert_asset_count_uses_all_asset_ids_not_ips_or_limited_feed(database, monkeypatch):

@@ -145,10 +145,7 @@ function renderAlerts() {
                 <button class="al-sig" type="button" onclick="openAlertDetail(${alertRows.indexOf(a)})" title="Show signature details">${escapeHtml(a.alert_signature || '—')}</button>
                 <div style="font-size:11px;color:var(--text-muted)">${escapeHtml(a.alert_category || '')}</div>
             </td>
-            <td>
-                <div style="font-weight:600">${escapeHtml(a.vendor || '—')}</div>
-                <div style="font-size:11px;color:var(--text-muted)">${escapeHtml(a.product || '')} · ${escapeHtml(a.ip || '')}${a.asset_port != null ? ':' + escapeHtml(String(a.asset_port)) : ''}</div>
-            </td>
+            <td>${deviceCell(a, `${a.ip || ''}${a.asset_port != null ? ':' + a.asset_port : ''}`)}</td>
             <td><span class="zone-${escapeHtml(a.zone)}">${escapeHtml(a.zone || '—')}</span></td>
             <td><span style="font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--accent-orange)">${a.protocol || '—'}</span></td>
             <td><span style="font-family:'Share Tech Mono',monospace;font-size:11px">${a.src_ip || '—'}${a.src_port ? ':' + a.src_port : ''}</span></td>
@@ -207,9 +204,8 @@ const detailList = (items) =>
 function alertFacts(a) {
   const endpoint = `${a.ip || '—'}${a.asset_port != null ? ':' + a.asset_port : ''}`;
   return `<h4>This alert</h4>${detailRows([
-    ['Asset', escapeHtml(`${a.vendor || '—'} ${a.product || ''}`)],
+    ['Asset', escapeHtml(deviceLabel(a))],
     ['Endpoint', escapeHtml(endpoint)],
-    ['Device role', escapeHtml((a.device_type || '').replace(/_/g, ' '))],
     ['Zone', escapeHtml(a.zone || '—')],
     ['Protocol', escapeHtml(a.protocol || '—')],
     isIdsAlert(a)
@@ -218,6 +214,20 @@ function alertFacts(a) {
     ['Count (last 5 min)', escapeHtml(a.alert_count ?? 0)],
     ['Last detected', escapeHtml(a.detected_at || '—')],
   ])}`;
+}
+
+/** "Standards basis" section: the official documents this custom rule group is justified against. */
+function standardsBasis(rule) {
+  const basis = rule.basis;
+  if (!basis || !basis.documents?.length) return '';
+  const rows = basis.documents.map((d) => [
+    escapeHtml(d.name),
+    `<a href="${escapeHtml(d.url)}" target="_blank" rel="noopener" style="color:var(--accent-cyan)">${escapeHtml(d.clause)}</a>` +
+      `<div style="font-size:11px;color:var(--text-muted)">${escapeHtml(d.use)}</div>`,
+  ]);
+  return `
+    <h4>Standards basis — ${escapeHtml(basis.group)}</h4>${detailRows(rows)}
+    <p class="ad-note">Custom CAVE-OT rule written for this testbed, not an official ruleset. The standards require OT traffic monitoring; they do not prescribe these ports, priorities or thresholds.</p>`;
 }
 
 function suricataDetail(a) {
@@ -236,6 +246,7 @@ function suricataDetail(a) {
       : '';
   return `
     <h4>What this rule detects</h4>${detailList(rule.conditions)}
+    ${standardsBasis(rule)}
     ${rule.notes.length ? `<h4>Why the rule exists</h4>${detailList(rule.notes)}` : ''}
     ${alertFacts(a)}
     <h4>Rule</h4>${detailRows([
